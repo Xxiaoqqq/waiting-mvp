@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src https:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="当你要解决一个新问题，找回曾经听过的一段方法。用一次菜单改价，体验从岗位需求回到播客原音。">
+<meta name="theme-color" content="#f9faff">
+<title>听见之后 · 找回听过的方法</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#151831;--muted:#66718a;--blue:#414df0;--pale:#eef1ff;--line:#e2e6f2;--quiet:#f5f7fc;--ok:#00785e;--warm:#ae4327;color-scheme:light;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#f8faff;-webkit-font-smoothing:antialiased}
+body,blockquote,h1,h2,h3,p{margin:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 84% 10%,#eaf0ff 0,transparent 55%) no-repeat center top/100% 750px}
+button,input,textarea{appearance:none;-webkit-appearance:none;color:inherit;font:inherit;border:0;outline-offset:4px;background:none;padding:0;margin:0;min-width:0}
+button,a,summary{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:560;text-align:left;color:inherit;text-decoration:none;transition:color .15s,background-color .15s,box-shadow .2s}
+button:disabled{opacity:.35;cursor:default}button:active:not(:disabled){transform:translateY(1px)}
+:focus-visible{outline:3px solid #8a9aff;outline-offset:2px}
+svg{width:19px;height:19px;flex-shrink:0;vertical-align:middle}
+p,blockquote,h1,h2,h3,.itembody,.grow,small{overflow-wrap:anywhere;min-width:0}
+small,.muted,.fine,.hint{color:var(--muted);font-weight:400}small,.fine{font-size:13px;display:block}
+.muted,.hint{font-size:14px;line-height:1.75}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.35}
+h1{font-size:clamp(31px,3.2vw,42px);font-weight:740}h1 span{color:var(--blue)}h2{font-size:23px;font-weight:680}h3{font-size:17px;font-weight:630}
+.shell{width:min(90%,1112px);margin:auto}
+header{background:#ffffffed;border-bottom:1px solid var(--line)}
+.mast,nav,.inline,.spread,.sheetfoot,.dialogtop,.titlebar,.boundary,.pod,.transport,.catalogline{display:flex;align-items:center}
+.mast,.spread,.sheetfoot,.dialogtop,.titlebar,.boundary,.catalogline{justify-content:space-between}
+.grow,.itembody,.podbody{flex:1;min-width:0}
+.inline{flex-wrap:wrap;gap:12px}
+.mast{height:76px;position:relative}
+.brand{font-size:22px;letter-spacing:-.055em;font-weight:760;gap:10px}
+.brand svg{width:31px;height:31px;color:var(--blue)}
+nav{gap:36px;height:100%;position:absolute;left:50%;transform:translateX(-50%)}
+nav a{height:100%;font-size:15px;color:#59627b;position:relative;white-space:nowrap}
+nav a[aria-current],nav a:hover,.quiet:hover,.about:hover,.bare:hover,.bare[aria-pressed=true]{color:var(--blue)}
+nav a[aria-current]:after{content:"";height:3px;border-radius:4px;background:var(--blue);position:absolute;bottom:-1px;left:0;right:0}
+.about{color:#4b5470;gap:8px;font-size:14px}.about span{font-size:17px;color:var(--blue)}
+main{padding:42px 0 90px}
+.titlebar{margin:0 0 29px;gap:14px;align-items:center}
+.kicker{gap:15px;margin-bottom:13px}.kicker span{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:620;color:#485375}
+.kicker .quiet{padding-left:16px;position:relative}.kicker .quiet:before{content:"";height:14px;width:1px;background:#ced4e4;position:absolute;left:0}
+.intro{color:#626e88;margin-top:10px;font-size:16px}
+.spread,.sheetfoot,.boundary,.dialogtop{gap:10px}
+.outline,.primary,.chip,.jump{line-height:1.45;min-height:42px;border-radius:13px;padding:10px 17px}
+.outline{background:white;box-shadow:0 2px 5px #4657a105;border:1px solid #dce1ef;white-space:nowrap}
+.outline:hover,.chip:hover,.jump:hover{border-color:#b1bcfa;background:#e8edff;color:var(--blue)}
+.primary{background:var(--blue);color:white;box-shadow:0 4px 8px #3e49d41a}
+.primary:hover,.roundplay:hover{background:#303adc;box-shadow:0 5px 18px #4453cf33}
+.link,.quiet{font-weight:540;min-height:30px;font-size:13px;gap:4px;white-space:nowrap}
+.quiet{color:var(--muted)}.quiet svg,.link svg{width:15px;height:15px}
+.link{color:var(--blue)}.link:hover{color:#212ec0;text-decoration:underline;text-underline-offset:4px}
+.bare{border-radius:50%;color:#596482;width:35px;height:35px;flex-shrink:0}
+.bare:hover{background:var(--pale)}
+.bare svg{width:21px;height:21px}
+.stretch{width:100%;height:49px;font-size:16px;gap:12px}
+.casegrid,.two{display:grid;gap:22px;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start}
+.two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.card,.item,.boundary{border-radius:23px;background:#fff;border:1px solid var(--line);min-width:0;box-shadow:0 6px 26px #35499205}
+.card{padding:25px 28px}
+.casegrid>.card{min-height:446px;display:flex;flex-direction:column}
+.casegrid:not(.listenlayout){align-items:stretch}
+.leading{position:relative;overflow:hidden;background:linear-gradient(160deg,#fff 29%,#fdfdff 100%)}
+.eyebrow,.cap{display:inline-flex;align-items:center;font-size:14px;font-weight:630;gap:9px;color:var(--blue)}
+.eyebrow i{font-size:13px;display:inline-grid;place-items:center;width:27px;height:27px;background:#ecf0ff;border-radius:9px;font-style:normal;font-variant-numeric:tabular-nums}
+.cover{display:block;position:relative;width:55px;height:55px;flex:none;border-radius:15px;background:radial-gradient(circle at 86% 104%,var(--c),transparent 69%),linear-gradient(140deg,var(--a),var(--b));overflow:hidden}
+.cover svg{width:100%;height:100%}
+.pod .cover{width:66px;height:66px;border-radius:17px;box-shadow:0 4px 14px #344be318}
+.pod{gap:15px;margin:19px 0 13px}
+.pod h3{font-size:19px}.pod small{margin-top:5px;font-variant-numeric:tabular-nums}
+.transport{gap:15px;margin:14px 0}
+.roundplay{color:white;background:var(--blue);width:47px;height:47px;border-radius:50%;flex-shrink:0;box-shadow:0 5px 13px #4555d333}
+.roundplay svg{width:20px;height:20px}
+.sound{position:relative;flex:1;min-width:0;height:53px}
+.wave{position:absolute;inset:0;display:flex;align-items:center;gap:2px;background:none}
+.wave i{flex:1;background:#adb9fc;border-radius:5px}
+.wave i:nth-child(-n+4){background:#7182f8}
+.sound input{position:absolute;inset:0;cursor:pointer;opacity:0;width:100%;height:100%}
+.sound:focus-within{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.elapsed{font-size:13px;letter-spacing:.01em;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
+blockquote{line-height:1.85;color:#262c45;font-size:16px}
+mark{background:#ebeeff;color:#3442df;font-weight:640;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px}
+.player blockquote{margin-top:9px}
+.msg:not(:empty){font-size:13px;color:var(--muted);margin:8px 0}
+.meta{margin:6px 0 15px}.meta .link:first-child{color:var(--muted)}
+.takeaway,.reason,.success,.warn,.boundary{border-radius:15px;padding:14px 17px}
+.takeaway,.reason{background:#f2f5ff;margin-top:auto;color:#303b66;font-size:14px}
+.takeaway .inline{color:var(--blue);font-size:13px;font-weight:650;gap:7px;margin-bottom:4px}
+.takeaway p{line-height:1.7}.skip-lab{display:none}.intro.short{display:none}
+#lab{scroll-margin-top:14px}
+#lab h2{margin:22px 0 8px;font-size:25px}
+#lab>.spread{min-height:30px}
+.order{margin:16px 0 15px}
+.product{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.product:last-child{border:0}
+.food{position:relative;background:#fff5e7;border-radius:15px;width:65px;height:61px;display:grid;place-items:center;flex-shrink:0}
+.food .burger{width:82%;height:auto;filter:drop-shadow(0 2px 2px #da852528)}
+.combo{background:#fff1eb}
+.combo .burger{position:absolute;bottom:5px;left:3px;width:72%}
+.combo .fries{width:45%;height:auto;position:absolute;right:2px;top:7px;transform:rotate(7deg)}
+.product strong{font-size:16px;font-weight:640}
+.product small{margin-top:3px}
+.stepper{display:flex;align-items:center;gap:5px;border-radius:13px;background:#f2f5fc;padding:3px}
+.stepper .bare{width:30px;height:30px;background:#fff;border-radius:10px;font-size:18px;color:var(--blue);box-shadow:0 2px 5px #11194110}
+.stepper b,.price{font-size:18px;font-variant-numeric:tabular-nums}
+.stepper b{min-width:41px;text-align:center}
+.price{font-weight:620;display:flex;align-items:center;gap:6px;padding-right:5px}
+.price svg{color:var(--ok)}
+.price del{color:var(--muted);font-size:13px;font-weight:450}
+.bad{color:var(--warm)}
+.labaction{margin-top:auto}.hint{margin:0 0 13px;text-align:center;font-size:13px}
+.warn,.success{font-size:14px;font-weight:530;margin-bottom:12px;background:#fff3ee;color:var(--warm);padding:11px 14px}
+.success{background:#eaf9f4;color:var(--ok)}
+.minihead{font-size:15px;font-weight:600}
+.trace{margin:10px 0;display:grid;gap:7px}
+.line{display:flex;justify-content:space-between;border-radius:12px;gap:9px;background:var(--quiet);padding:11px;text-align:left;width:100%;font-weight:500;font-size:14px}
+.line span{min-width:95px;color:#586382}.line b{flex:1;font-weight:550}
+.line svg{width:15px}.line:hover,.track:hover{background:var(--pale)}.line.wrong{background:#fff4ef}.line.correct{color:var(--ok);background:#e6faf5}
+.proof{display:grid;grid-template-columns:1fr auto;gap:6px;margin:10px 0 18px;font-size:14px}.proof b{font-weight:500}
+.related{margin-top:37px}.related .muted{margin:3px 0}
+.related .two,.catalog{margin:16px 0}
+.item{display:flex;gap:16px;padding:22px;align-items:flex-start;border-radius:18px}
+.item h3{margin:5px 0}.item .inline{margin-top:11px}
+.jump{background:var(--pale);color:var(--blue);padding:7px 13px;min-height:35px;font-size:13px}
+.jump svg{width:14px;height:14px}
+.boundary{background:#edf2ff;margin-top:22px;padding:24px;border:0}
+.boundary p{margin-top:6px;font-size:14px;color:#525e7d}.boundary .outline{flex:none}
+.feature p{margin:13px 0}.feature .inline>div:last-child{flex:1;min-width:150px}
+.search{display:flex;align-items:center;border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px 16px;gap:12px;color:var(--muted);margin:15px 0}
+.search input{flex:1;color:var(--ink)}
+.search input:focus{outline:none}
+.search:focus-within,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
+.chip{color:#606a81;background:#ecf0fa;min-height:37px;padding:9px 14px;border-radius:20px;font-size:13px}
+.chip[aria-pressed=true]{background:var(--blue);color:white}
+.catalogline{padding:19px 4px;border-bottom:1px solid var(--line)}
+.catalogline h3{font-weight:580;font-size:16px;margin-top:5px}
+.more{display:flex;margin:32px auto}
+.pair{margin:12px 0 22px}.pair h2{margin:8px 0}
+.pair .two>div{background:var(--quiet);border-radius:14px;padding:18px}
+.pair blockquote,.duty blockquote{margin-bottom:10px;font-size:15px}
+.pair .two{margin-top:17px}
+.fine{margin:28px 0}
+.listenlayout .leading h2{margin-top:13px}
+.listenlayout .leading{position:sticky;top:18px}
+.listenlayout .player blockquote{font-size:19px}
+.foot{margin:20px 0 0;border-top:1px solid var(--line);padding-top:16px}
+.playlist .spread{margin-bottom:16px}
+.track{display:flex;width:100%;text-align:left;justify-content:start;gap:12px;padding:13px 10px;border-radius:10px}
+.track>span{font-size:13px;color:var(--blue);font-variant-numeric:tabular-nums}
+.track small{font-size:12px;margin-top:2px}
+.track.on{background:var(--pale);color:var(--blue)}
+.jd,.duty,#results{max-width:850px;margin-left:auto;margin-right:auto}
+textarea{display:block;width:100%;resize:vertical;background:#f8faff;padding:16px;border:1px solid var(--line);border-radius:15px;margin:12px 0 17px}
+.jd .spread{flex-wrap:wrap}
+#results{scroll-margin-top:20px}
+.duty{margin-top:18px}
+.duty h3{margin:9px 0 12px;line-height:1.65}
+.empty-state{padding:50px 22px;background:white;border-radius:18px;text-align:center;color:var(--muted)}
+.locked{overflow:hidden}
+dialog{border:0;outline:none;padding:0 27px 27px;width:min(calc(100% - 26px),660px);max-height:88vh;max-height:88dvh;border-radius:24px;color:var(--ink);box-shadow:0 22px 130px #1222582e;overscroll-behavior:contain}
+dialog::backdrop{background:#1620484a;backdrop-filter:blur(7px)}
+.dialogtop{position:sticky;top:0;background:#fff;z-index:1;padding:19px 0 13px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.dialogtop h2{font-size:20px}
+dialog>h3{margin-top:22px}.cap{display:flex;flex-wrap:wrap}.casegrid>.card{min-width:0}.play-alert{background:var(--pale);border-radius:14px;padding:16px;margin:14px 0}.play-alert .link{display:flex;margin-top:5px}dialog p,li{font-size:15px;line-height:1.8;margin:7px 0}dialog ol{padding-left:20px}
+dialog .player{margin-top:12px}
+dialog .reason{margin:16px 0}
+.raw{white-space:pre-line;font-size:14px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+details+p{margin-top:17px}
+summary{font-size:15px;font-weight:570}
+.sheetfoot{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
+.evidence{padding:7px 0;margin:10px 0}
+.evidence>div{display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid var(--line);padding:9px 0;font-size:14px}
+.evidence>div>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.evidence b,.evidence small{font-weight:500;color:var(--muted);font-size:13px;flex:none}
+.evidence .partial{color:var(--blue);font-weight:600}
+.leadAudio{display:block;width:100%;margin:24px 0 10px}
+#status:not(:empty){position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:10px 17px;border-radius:18px;font-size:14px;z-index:10;white-space:nowrap}
+@media(min-width:851px) and (max-width:1040px){.shell{width:94%}.card{padding:20px}.casegrid{gap:16px}.product{gap:10px}.stepper{gap:1px}.food{width:54px;height:54px}.price{gap:4px}.product strong{font-size:15px}.mast nav{gap:24px}}
+@media(max-width:850px){
+ .shell{max-width:690px}.casegrid{grid-template-columns:minmax(0,1fr);gap:15px}
+ .casegrid>.card{min-height:unset}.listenlayout .leading{position:static}
+ main{padding-top:26px;padding-bottom:120px}.mast{height:62px}.brand{font-size:19px}.brand svg{width:26px}
+ nav{position:fixed;top:auto;bottom:0;left:0;right:0;transform:none;justify-content:space-around;gap:0;z-index:4;box-shadow:0 -1px 0 var(--line);background:#fff;padding:0 2vw env(safe-area-inset-bottom,0px);height:calc(65px + env(safe-area-inset-bottom,0px))}
+ nav a{flex:1;flex-direction:column;gap:3px;font-size:12px}nav a[aria-current]:after{display:none}
+ .titlebar{position:relative;display:block;margin-bottom:19px}
+ .titlebar>div{flex:1}.titlebar>.outline{margin-top:12px;font-size:13px;padding:8px 12px;min-height:36px}
+ .titlebar:has(.kicker)>.outline{position:absolute;top:-3px;right:0;margin:0}
+ .kicker{margin-bottom:14px;gap:10px}.kicker .quiet{padding-left:10px}
+ .intro{font-size:14px;line-height:1.7;margin-top:8px}
+ .skip-lab{display:inline-flex;white-space:nowrap;margin-left:auto;min-height:22px;font-size:12px}
+ .titlebar .intro.long{display:none}.titlebar .intro.short{display:block}
+ .boundary{align-items:flex-start;flex-direction:column}
+ .two{grid-template-columns:1fr;gap:12px}
+ #lab{scroll-margin-top:12px}
+}
+@media(max-width:550px){
+ .shell{width:91%}.brand{gap:7px}.about{font-size:13px}
+ .titlebar:has(.kicker)>.outline{font-size:12px;min-height:31px;padding:6px 11px;gap:4px}
+ .titlebar:has(.kicker)>.outline svg{display:none}
+ .kicker span{font-size:12px;gap:5px}.kicker .quiet{font-size:12px;gap:0}.kicker span svg{width:16px}
+ h1{font-size:clamp(24px,6.9vw,32px);line-height:1.36;letter-spacing:-.035em}h1 span{display:block}
+ h2{font-size:20px}.intro{font-size:14px}
+ .card,.item,dialog{border-radius:18px}.card{padding:17px 18px}
+ .eyebrow{font-size:13px;gap:6px}.eyebrow i{width:24px;height:24px;font-size:12px}
+ .quiet{font-size:12px}.spread{gap:6px}
+ .pod .cover{width:51px;height:51px;border-radius:13px}.pod{gap:10px;margin:12px 0 8px}.pod h3{font-size:16px}.pod small{font-size:12px;margin-top:2px}
+ .transport{gap:12px;margin:9px 0}.roundplay{width:41px;height:41px}.wave{gap:1px}
+ .player blockquote{font-size:15px;line-height:1.75}.meta{margin-bottom:10px}
+ .player .sound{height:46px}.takeaway{font-size:14px;padding:12px 14px}.takeaway .inline{margin-bottom:2px}
+ #lab h2{font-size:21px;margin:13px 0 7px}.order{margin:4px 0 13px}.food{width:50px;height:50px}
+ .product{gap:10px}.product strong{font-size:15px}.product small{font-size:12px}.stepper{gap:1px}.stepper b,.price{font-size:16px}.stepper b{min-width:35px}
+ .stepper .bare{width:28px;height:28px}.price{gap:3px}.price del{font-size:12px}
+ .related{margin-top:26px}.related .spread{flex-wrap:wrap}.item{gap:10px;padding:16px}.item h3{font-size:16px}
+ .cover{width:42px;height:42px;border-radius:11px}
+ .boundary{padding:18px}.boundary .outline{white-space:normal}
+ .chip{padding:7px 10px;font-size:12px}.filters{gap:4px}
+ .jd .primary{width:100%;margin-top:8px}.evidence>div{gap:9px}.evidence .jump{padding:8px;font-size:12px}.evidence .jump svg{display:none}
+ dialog{padding:0 19px 18px}dialog h2,.dialogtop h2{font-size:18px}.sheetfoot .outline,.sheetfoot .primary{font-size:13px;padding:9px 12px}
+ .search input{font-size:16px}.search{padding:11px 12px}
+ .line{font-size:13px;padding:11px 8px;gap:4px}.line span{min-width:88px}.line svg{width:13px}
+}
+@media(max-width:360px){.card{padding:14px}.kicker{gap:5px}.kicker .quiet{padding-left:4px}.takeaway .inline{font-size:12px}.skip-lab svg{display:none}.titlebar:has(.kicker)>.outline{padding:5px 7px}.evidence .jump{max-width:100px}.food{width:40px;height:43px}.product{gap:6px}.stepper .bare{width:24px;height:25px}.primary{padding:10px 12px}.spread .jump{white-space:normal}.price del{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes up{0%{opacity:.12;transform:translateY(5px)}100%{opacity:1;transform:translateY(0)}}
+ dialog[open],.trace,.proof,.success,.warn{animation:up .18s ease-out}
+}
+</style></head>
+<body>
+<header><div class="mast shell"><a class="brand" href="#case" aria-label="听见之后 · 案例首页"><svg viewBox="0 0 34 34" width="32" height="32"><path d="M3 15v5M10 8v18M17 3v28M24 9v16M31 14v6" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round"/></svg>听见之后</a><nav aria-label="主导航"></nav><button class="about" data-do="about">设计与验证 <span>↗</span></button></div></header>
+<main id="app" class="shell"></main>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<audio id="media" preload="none"></audio>
+<div id="status" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const D={"shows":[{"name":"十字路口","speaker":"Kevin Ding","subject":"当 Agent 真正进入生产环境","color":"blue","audio":"https://media.xyzcdn.net/60502e253c92d4f62c2a9577/lsQ-rKE8nfRBI5xaLGst3A8uncfD.m4a","url":"https://www.xiaoyuzhoufm.com/episode/6a90fc5e1352af56ff3d48af","title":"AI 下半场，不会只剩一个超级模型｜对谈 Kevin Ding：Pyromind 创始人/CEO"},{"name":"42章经","speaker":"浩哲","subject":"从投资决策到行动","color":"mint","audio":"https://media.xyzcdn.net/648b0b641c48983391a63f98/luZ0EizpK9v3NZ94IuUtP1Z9Xj25.m4a","url":"https://www.xiaoyuzhoufm.com/episode/6ab71039195d838e2aea294a","title":"AI Trading —— 决策便宜，行动很贵"},{"name":"42章经","speaker":"逯雨鑫","subject":"用小预算训练模型","color":"peach","audio":"https://dts-api.xiaoyuzhoufm.com/track/648b0b641c48983391a63f98/6a8ed6e7ef65145dfcc5d249/media.xyzcdn.net/648b0b641c48983391a63f98/lpXxRnwDHgNSrxuyHrfrv5t1lOjT.m4a","url":"https://www.xiaoyuzhoufm.com/episode/6a8ed6e7ef65145dfcc5d249","title":"一个人、两周、数百美元，如何训出登顶 Hugging Face 的模型 | 对谈研究员逯雨鑫"},{"name":"42章经","speaker":"Albert","subject":"从自己用到有人付费","color":"violet","audio":"https://media.xyzcdn.net/648b0b641c48983391a63f98/ltgaLbpl0P41D33VvSBACZqrCBdI.m4a","url":"https://www.xiaoyuzhoufm.com/episode/6a059d321b7bd50295257a5e","title":"当软件容易被创作，新时代的产品长什么样？"},{"name":"42章经","speaker":"曲凯","subject":"再看 AI 产品的需求","color":"amber","audio":"https://dts-api.xiaoyuzhoufm.com/track/648b0b641c48983391a63f98/6a5b98a66356eb2d9be4ad2c/media.xyzcdn.net/648b0b641c48983391a63f98/lgTuy-EszlCI5YaGUocYNdIgwmLX.m4a","url":"https://www.xiaoyuzhoufm.com/episode/6a5b98a66356eb2d9be4ad2c","title":"AI 发展了 4 年，把应用发展没了？｜AI 年中复盘"}],"clips":[{"show":0,"time":477.4,"end":500.84,"text":"EchoMind 这款产品，则是把刚才所说的整个 RSI 流程都包在背后。我们对用户透出的是一个 Proxy，也就是一个代理 URL。这个 URL 只要插入到某个 Agent 里面，就可以源源不断地抓取 Agent 的运行轨迹，形成一个相对整齐的数据集。","title":"怎么查出 Agent 在哪一步出错？","anchor":"抓取 Agent 的运行轨迹","terms":"收集 日志 智能体 失败 排查 工作流 工具调用 追踪 执行过程","take":"保留每一步的输入和输出，回头找第一次出现偏差的地方。"},{"show":0,"time":558.8,"end":575.32,"text":"第二个指标是，工业场景除了数据丰富之外，企业自己对精益生产有明确的定义。这样一来，收集上来的数据往往已经有相对明确的好坏标签，标注问题天然就被解决了。","title":"谁来定义一个结果的好坏？","anchor":"明确的好坏标签","terms":"判断标准 标注 样本 质量 验收","take":"先弄清业务里谁能判定好坏，再选可以复用的历史样本。"},{"show":1,"time":769.82,"end":778.1,"text":"区别更多在于我们刚才提到的可审计、可验证，以及能够重新运行的一整套流程。","title":"同一笔操作，能重新跑一遍吗？","anchor":"可审计、可验证","terms":"重跑 回放 可复现 审计 操作记录","take":"保留初始状态和操作记录，方便重新执行并对照结果。"},{"show":2,"time":1185.3,"end":1203.26,"text":"所以我觉得，关注大家真实的使用情况，比锚定 benchmark 更重要。当然，对于很多 AI 公司来说，benchmark 只是一次考试，他们的目标和大众、应用公司的目标其实完全不同。","title":"跑分很高，用户真的用得上吗？","anchor":"关注大家真实的使用情况","terms":"真实场景 评测 效果 用户行为 模型评估 跑分","take":"选一个真实使用情境，检查工具有没有把那件事做好。"},{"show":0,"time":2911.38,"end":2924.44,"text":"这个认可的 MLS 衡量基准，可以看它在生产场景里是不是真的解决了一些固定问题，而不只是 benchmark。毕竟这是我们长期关注的方向。","title":"怎样判断模型在生产环境里有用？","anchor":"解决了一些固定问题","terms":"业务价值 模型评测 评估 真实任务 benchmark","take":"围绕固定问题持续复查，确认模型在真实环境中的表现。"},{"show":3,"time":210.04,"end":223.28,"text":"我觉得要服务市场上的用户，还是有很多挑战和难度的，包括运营、增长这些问题。但是如果只是服务我们自己内部遇到的小问题，我觉得现在是很容易的。","title":"内部好用，能直接做成生意吗？","anchor":"运营、增长这些问题","terms":"产品 商业化 付费 外部用户 市场 增长 变现 收费","take":"分开评估内部使用和对外服务，后者还要验证获客与运营。"},{"show":0,"time":575.32,"end":585.64,"text":"与此同时，毕竟这还是一个商业行为，我们还要衡量 ROI。三个条件都满足的工业客户，可能就是比较好的客户画像。","title":"哪些客户值得先投入？","anchor":"衡量 ROI","terms":"商业化 投入产出 回报 成本 客户筛选","take":"除了技术可行性，还需核对客户能否获得相应回报。"},{"show":0,"time":401.94,"end":429.68,"text":"到了第二期，我们把 GUI 方向的奖励做出来之后，发现这个 loop 其实可以自动化地跑起来。只要末端部署的 Agent 能够源源不断地收集用户在真实环境下的反馈，我们就可以让它自主循环起来。所以第二期我们就把 EchoMind 这个产品推给了他。","title":"怎么用真实反馈改进 Agent？","anchor":"收集用户在真实环境下的反馈","terms":"用户反馈 迭代 闭环 数据回流 智能体","take":"先问部署后的产品能留下什么反馈，才有下一轮改进的依据。"},{"show":1,"time":183.24,"end":200.34,"text":"所以，如果作为一个开源项目，想让更多人用起来，我觉得就需要辅助用户进行主观投资，把 AI 的研究变成他能够讲清楚的理由：这家公司的现金流怎么样，催化剂是什么，风险在哪里。最后是否采取行动，还是由他自己决定。","title":"AI 给了建议，人凭什么相信？","anchor":"能够讲清楚的理由","terms":"可解释性 决策依据 人工判断 投资 风险","take":"把建议拆成当事人能讲清楚、也能反驳的理由。"},{"show":3,"time":443.7,"end":462.9,"text":"感受 AI 逐渐变强的过程。我们没有什么积累，也不能说完全没有积累。更多的积累还是在于，能不能把基建做好，让每个人都能快速做一个产品、快速实现自己的想法，快速利用 coding agent 在生产环节中提效。","title":"个人开发者需要怎样的基础工具？","anchor":"快速实现自己的想法","terms":"开发效率 编程 提效 软件创作 原型","take":"检查工具能否缩短从一个想法到做出原型的时间。"},{"show":4,"time":113.52,"end":130.76,"text":"而且我记得 2024 年 4 月 GPT-4o 发布的时候，其实市场的反应挺一般的，大家都觉得好像这个模型没有什么特别大的进步。当然今天我们回头看，才知道 4o 对开启推理和 Agent 具有跨时代的意义。","title":"发布时的反应能代表长期价值吗？","anchor":"市场的反应挺一般","terms":"模型 发布 市场反应 产品演变","take":"同时保留发布时的反馈和后来出现的用途，两者可以很不同。"},{"show":0,"time":644.34,"end":657.3,"text":"初次进入时，我们需要理解客户场景里的数据、知识和评价基准，同时把我们自己的奖励 Agent 或 Reward Model 适配到这个场景上，这个过程比较花时间。","title":"进入一个新场景，先核对什么？","anchor":"数据、知识和评价基准","terms":"业务场景 基准 评测 适配 客户","take":"先了解场景已有的数据和评价基准，再估计适配工作量。"}],"discovery":[{"title":"Vol.35 和一线AI产品经理聊聊：评测、商业化与入行","show":"灰度上线","url":"https://podcasts.apple.com/cn/podcast/vol-35-%E5%92%8C%E4%B8%80%E7%BA%BFai%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86%E8%81%8A%E8%81%8A-%E8%AF%84%E6%B5%8B-%E5%95%86%E4%B8%9A%E5%8C%96%E4%B8%8E%E5%85%A5%E8%A1%8C/id1608769205?i=1000805193584&uo=4"},{"title":"53. 赵莉：服务腾讯15年，这家用户研究公司的创始人开始用AI做高质量用户访谈","show":"灯下白 AI真人访谈节目","url":"https://podcasts.apple.com/cn/podcast/53-%E8%B5%B5%E8%8E%89-%E6%9C%8D%E5%8A%A1%E8%85%BE%E8%AE%AF15%E5%B9%B4-%E8%BF%99%E5%AE%B6%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E5%85%AC%E5%8F%B8%E7%9A%84%E5%88%9B%E5%A7%8B%E4%BA%BA%E5%BC%80%E5%A7%8B%E7%94%A8ai%E5%81%9A%E9%AB%98%E8%B4%A8%E9%87%8F%E7%94%A8%E6%88%B7%E8%AE%BF%E8%B0%88/id1883429226?i=1000788811341&uo=4"},{"title":"对话Eva：从剪映，AI初创，到硬件品牌，软硬件出海拼什么？","show":"出海两面谈","url":"https://www.xiaoyuzhoufm.com/episode/6b1ac13e1cf81347ed8c02d0"},{"title":"做商业访谈需要专业与理性 那咱们把机器关了聊聊人与心","show":"井户端会议","url":"https://www.xiaoyuzhoufm.com/episode/6712b175db2cf827574615da"},{"title":"2025.10.15 | 像素级自监督ViT刷新生成基准；多智能体评测网文翻译新标尺","show":"HuggingFace 每日AI论文速递","url":"https://www.xiaoyuzhoufm.com/episode/68efc5e92265473020b0cdbe"},{"title":"那些年的 SaaS 创业者，今天怎么样了？ | 对谈订单来了创始人爱翔","show":"42章经","url":"https://www.xiaoyuzhoufm.com/episode/6b1aae398b841ef58e5ea55a"},{"title":"160. 齐俊元第二次创业的4小时访谈：洁癖、赛车、最乖的和最叛逆的、Personal Agent爆发脉络和新的网络","show":"张小珺Jùn｜商业访谈录","url":"https://www.xiaoyuzhoufm.com/episode/6b1ac8891cf81347ed8c0e05"},{"title":"OpenAI 与 Anthropic 罕见联手预警之后：AI 安全是一门好生意吗？｜对话戴嘉润","show":"十字路口Crossing","url":"https://www.xiaoyuzhoufm.com/episode/6b1e858a8b841ef58e62a960"},{"title":"NO.04 用户研究不只是数据的堆砌，更是对人性的理解与尊重。","show":"文科毕业后","url":"https://www.xiaoyuzhoufm.com/episode/68da3aea522b40626ccf1406"},{"title":"中国品牌出海，卖得越好越没底？安全感到底从哪来？| Vol.153 和蓝标聊聊出海营销新解法","show":"温柔一刀","url":"https://www.xiaoyuzhoufm.com/episode/6b1ab3f51cf81347ed8bea85"},{"title":"【第668期】Agents’ Last Exam：工业级通用AI智能体评测基准","show":"Seventy3","url":"https://www.xiaoyuzhoufm.com/episode/6a682bb3b581962ce2bc9550"},{"title":"EP50｜AI产品成败关键：如何评估AI产品表现","show":"硅谷声研所","url":"https://www.xiaoyuzhoufm.com/episode/69c149f45058f5000ce06ecd"},{"title":"#8 串台 | 北大毕业，在大厂和外企做了15年用户研究后，转型为职业占星师：聊职场转型与人生选择","show":"裂隙燃光","url":"https://www.xiaoyuzhoufm.com/episode/65d5e6163af97665af21df3f"},{"title":"一家风电公司开始收集海洋声音，出海品牌还能这么讲故事？","show":"东西聊东西 | 出海营销","url":"https://www.xiaoyuzhoufm.com/episode/6afcece2fe62f8f52c4ccd84"},{"title":"EP204 · 淘宝校准线上评测、Anthropic 解耦智能体、Meta 利用闲置推理","show":"BestBlogs","url":"https://www.xiaoyuzhoufm.com/episode/6acd68e6195d838e2af0e780"},{"title":"对话YouMind增长工程师：AI产品增长和PH打榜的实战经验","show":"AI Odyssey","url":"https://www.xiaoyuzhoufm.com/episode/69bac706690ca3160f3bac09"},{"title":"Vol.7 UX设计师做用户研究时的八百个心眼子","show":"Design Click 设计点","url":"https://www.xiaoyuzhoufm.com/episode/6467a60f53a5e5ea1486cc1a"},{"title":"当出海营销公司有了 CTO：AI 能做什么，人的价值在哪里？","show":"出海合伙人","url":"https://podcasts.apple.com/cn/podcast/%E5%BD%93%E5%87%BA%E6%B5%B7%E8%90%A5%E9%94%80%E5%85%AC%E5%8F%B8%E6%9C%89%E4%BA%86-cto-ai-%E8%83%BD%E5%81%9A%E4%BB%80%E4%B9%88-%E4%BA%BA%E7%9A%84%E4%BB%B7%E5%80%BC%E5%9C%A8%E5%93%AA%E9%87%8C/id1675433286?i=1000800695500&uo=4"},{"title":"27.如何让「用户研究」助力决策及创新？｜通用技能","show":"落羽敬斋 | 设计师的日常","url":"https://www.xiaoyuzhoufm.com/episode/642c3a7a9361a4e7c3a8dc9c"},{"title":"12. 出海机会很多，但你手里有什么牌？","show":"出海创业现场","url":"https://www.xiaoyuzhoufm.com/episode/6ae08decc96c8942ec131cd7"},{"title":"36.「访谈」对话AI产品经理Zara：没有技术背景如何抓住AI时代机遇","show":"职场药丸","url":"https://podcasts.apple.com/cn/podcast/36-%E8%AE%BF%E8%B0%88-%E5%AF%B9%E8%AF%9Dai%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86zara-%E6%B2%A1%E6%9C%89%E6%8A%80%E6%9C%AF%E8%83%8C%E6%99%AF%E5%A6%82%E4%BD%95%E6%8A%93%E4%BD%8Fai%E6%97%B6%E4%BB%A3%E6%9C%BA%E9%81%87/id1542373285?i=1000703401717&uo=4"},{"title":"11 | 从用户研究的视角看相亲，仿佛在聊一种很新的天【三脚猫青年】","show":"三脚猫青年","url":"https://www.xiaoyuzhoufm.com/episode/63fc7e8ce6c6bfd55a077492"},{"title":"EP23 吴晓波谈出海：注意力稀缺的时代，如何让消费者多看你两秒？","show":"跨海电波","url":"https://www.xiaoyuzhoufm.com/episode/6ad0a7b70e4e410a05bd5fd1"},{"title":"一个AI产品的非典型成长：Chat2API幕后揭秘","show":"产品二姐的AGI产品经理手册","url":"https://www.xiaoyuzhoufm.com/episode/677f97411962f0b751825f67"},{"title":"13. 马晴燕：在医院工作的人类学家，电子医疗产品与用户研究","show":"辟客 EPICLE","url":"https://www.xiaoyuzhoufm.com/episode/62e42d6e88a3150c3ae351ab"},{"title":"79. 不止“卖货”：出海平台如何成为品牌全球化“新基建”？","show":"出海进行时","url":"https://www.xiaoyuzhoufm.com/episode/69e6138b1d989496e713102e"},{"title":"对话产品二姐：AI产品经理怎么做产品","show":"AI炼金术","url":"https://podcasts.apple.com/cn/podcast/%E5%AF%B9%E8%AF%9D%E4%BA%A7%E5%93%81%E4%BA%8C%E5%A7%90-ai%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86%E6%80%8E%E4%B9%88%E5%81%9A%E4%BA%A7%E5%93%81/id1671502201?i=1000663315144&uo=4"},{"title":"E14 对话“机械Boy”：国产自主品牌车企，如何做用户研究","show":"不止投资","url":"https://podcasts.apple.com/cn/podcast/e14-%E5%AF%B9%E8%AF%9D-%E6%9C%BA%E6%A2%B0boy-%E5%9B%BD%E4%BA%A7%E8%87%AA%E4%B8%BB%E5%93%81%E7%89%8C%E8%BD%A6%E4%BC%81-%E5%A6%82%E4%BD%95%E5%81%9A%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6/id1559366741?i=1000547205650&uo=4"},{"title":"如何打造高溢价出海品牌？","show":"一人出海播客","url":"https://www.xiaoyuzhoufm.com/episode/697fc583b4be4c149b85da6c"},{"title":"Vol.13 你的用户到底要什么？资深用户研究师有话说","show":"一窍不通","url":"https://podcasts.apple.com/cn/podcast/vol-13-%E4%BD%A0%E7%9A%84%E7%94%A8%E6%88%B7%E5%88%B0%E5%BA%95%E8%A6%81%E4%BB%80%E4%B9%88-%E8%B5%84%E6%B7%B1%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E5%B8%88%E6%9C%89%E8%AF%9D%E8%AF%B4/id1557919155?i=1000787763569&uo=4"},{"title":"AI产品经理之路：Prompt是新时代的SQL？","show":"AI产品经理之路","url":"https://podcasts.apple.com/cn/podcast/ai%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86%E4%B9%8B%E8%B7%AF-prompt%E6%98%AF%E6%96%B0%E6%97%B6%E4%BB%A3%E7%9A%84sql/id1827384710?i=1000731404132&uo=4"},{"title":"EP05. 从机器人中理解人，在剧场之中寻找光：用户研究&戏剧创作者Rachel","show":"非做不可 | FeMake It","url":"https://www.xiaoyuzhoufm.com/episode/685a4ab42a38b4d9793fc59c"},{"title":"对话前字节跳动用户研究员王默默——从用户行为角度解剖体育饭圈","show":"体育产业独立评论","url":"https://podcasts.apple.com/cn/podcast/%E5%AF%B9%E8%AF%9D%E5%89%8D%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E5%91%98%E7%8E%8B%E9%BB%98%E9%BB%98-%E4%BB%8E%E7%94%A8%E6%88%B7%E8%A1%8C%E4%B8%BA%E8%A7%92%E5%BA%A6%E8%A7%A3%E5%89%96%E4%BD%93%E8%82%B2%E9%A5%AD%E5%9C%88/id1549450182?i=1000706663169&uo=4"},{"title":"20-创新的价值与用户研究的挑战深度剖析 -创研0112直播切片","show":"创研说 第二季","url":"https://podcasts.apple.com/cn/podcast/20-%E5%88%9B%E6%96%B0%E7%9A%84%E4%BB%B7%E5%80%BC%E4%B8%8E%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E7%9A%84%E6%8C%91%E6%88%98%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90-%E5%88%9B%E7%A0%940112%E7%9B%B4%E6%92%AD%E5%88%87%E7%89%87/id1330880931?i=1000698572403&uo=4"},{"title":"每周出海机会Top10｜2026年12月7日–13日","show":"出海要闻速递","url":"https://www.xiaoyuzhoufm.com/episode/6b1fa3af1cf81347ed91677a"},{"title":"每日AI产品解析#4-40倍收入增长！Paraform凭什么成为AI产品黑马？","show":"每日AI产品解析","url":"https://www.xiaoyuzhoufm.com/episode/6875085760f8f77d40796254"},{"title":"27. 换方向，过去的积累就白费了吗？从生物学、风投到出海求职","show":"义乌听见","url":"https://www.xiaoyuzhoufm.com/episode/6ad9cd11c96c8942ec109bbf"},{"title":"OpenAI 秋季或将推出新 AI 产品，农夫山泉饮用水收入下滑","show":"声动早咖啡","url":"https://podcasts.apple.com/cn/podcast/openai-%E7%A7%8B%E5%AD%A3%E6%88%96%E5%B0%86%E6%8E%A8%E5%87%BA%E6%96%B0-ai-%E4%BA%A7%E5%93%81-%E5%86%9C%E5%A4%AB%E5%B1%B1%E6%B3%89%E9%A5%AE%E7%94%A8%E6%B0%B4%E6%94%B6%E5%85%A5%E4%B8%8B%E6%BB%91/id1573189055?i=1000740989096&uo=4"},{"title":"我们如何从用户研究中获得对产品设计的启发？","show":"时尚商业问题深度讨论（免费） | 冷芸时尚圈","url":"https://podcasts.apple.com/cn/podcast/%E6%88%91%E4%BB%AC%E5%A6%82%E4%BD%95%E4%BB%8E%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E4%B8%AD%E8%8E%B7%E5%BE%97%E5%AF%B9%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1%E7%9A%84%E5%90%AF%E5%8F%91/id1548952374?i=1000598024098&uo=4"},{"title":"39.Dynabridge 姚遥、Yasen | 让中国品牌真正打入欧美市场","show":"EqualOcean出海全球化会客厅","url":"https://www.xiaoyuzhoufm.com/episode/6b1fb8c78b841ef58e644e36"},{"title":"第1讲：AI不是科幻片","show":"AI产品实战20讲：普通人的AI提效课","url":"https://podcasts.apple.com/cn/podcast/%E7%AC%AC1%E8%AE%B2-ai%E4%B8%8D%E6%98%AF%E7%A7%91%E5%B9%BB%E7%89%87/id6813115559?i=1000790371326&uo=4"},{"title":"vol.28 用户研究：厚脸皮的市场狙击手|有点正经","show":"瞎吵吵-zone time","url":"https://podcasts.apple.com/cn/podcast/vol-28-%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6-%E5%8E%9A%E8%84%B8%E7%9A%AE%E7%9A%84%E5%B8%82%E5%9C%BA%E7%8B%99%E5%87%BB%E6%89%8B-%E6%9C%89%E7%82%B9%E6%AD%A3%E7%BB%8F/id1576299578?i=1000566613041&uo=4"},{"title":"The Xiaomi Playbook: Anatomy of a Successful Case in US Courts","show":"GanBei干杯-高端商业访谈","url":"https://podcasts.apple.com/cn/podcast/the-xiaomi-playbook-anatomy-of-a-successful-case/id1523403762?i=1000667665927&uo=4"},{"title":"第004期：互联网公司的用户研究是怎样的一种体验","show":"Robust: 程序员的 TALK PLACE","url":"https://podcasts.apple.com/cn/podcast/%E7%AC%AC004%E6%9C%9F-%E4%BA%92%E8%81%94%E7%BD%91%E5%85%AC%E5%8F%B8%E7%9A%84%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E6%98%AF%E6%80%8E%E6%A0%B7%E7%9A%84%E4%B8%80%E7%A7%8D%E4%BD%93%E9%AA%8C/id1502792444?i=1000665998752&uo=4"},{"title":"76. 一个邀请码炒到15万！Manus刷屏 中国AI再突破","show":"AI产品观察","url":"https://www.xiaoyuzhoufm.com/episode/67c98c02e924d4525abd75b1"},{"title":"UXFM | 用户研究工作流程","show":"UXFM | 设计电台","url":"https://podcasts.apple.com/cn/podcast/uxfm-%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B/id1492214201?i=1000667545697&uo=4"},{"title":"#23：用户研究的落幕","show":"infoier | 设计乘数","url":"https://podcasts.apple.com/cn/podcast/23-%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E7%9A%84%E8%90%BD%E5%B9%95/id1255742135?i=1000576928510&uo=4"},{"title":"腾讯用户研究方法论——首付游产品合伙人·王梦溪","show":"【新媒体运营】运营、增粉、转化、活动、案例","url":"https://podcasts.apple.com/cn/podcast/%E8%85%BE%E8%AE%AF%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95%E8%AE%BA-%E9%A6%96%E4%BB%98%E6%B8%B8%E4%BA%A7%E5%93%81%E5%90%88%E4%BC%99%E4%BA%BA-%E7%8E%8B%E6%A2%A6%E6%BA%AA/id1101569609?i=1000667266709&uo=4"},{"title":"S02-38.用户研究到底在干啥？（嘉宾：用研）","show":"波仔/明姨","url":"https://podcasts.apple.com/cn/podcast/s02-38-%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E5%88%B0%E5%BA%95%E5%9C%A8%E5%B9%B2%E5%95%A5-%E5%98%89%E5%AE%BE-%E7%94%A8%E7%A0%94/id892274432?i=1000339933602&uo=4"},{"title":"67. 对世界抱有健康的怀疑精神 （赵璇 · Robinhood 高级用户体验研究员）","show":"UX Coffee 设计咖","url":"https://podcasts.apple.com/cn/podcast/67-%E5%AF%B9%E4%B8%96%E7%95%8C%E6%8A%B1%E6%9C%89%E5%81%A5%E5%BA%B7%E7%9A%84%E6%80%80%E7%96%91%E7%B2%BE%E7%A5%9E-%E8%B5%B5%E7%92%87-robinhood-%E9%AB%98%E7%BA%A7%E7%94%A8%E6%88%B7%E4%BD%93%E9%AA%8C%E7%A0%94%E7%A9%B6%E5%91%98/id1099551615?i=1000626521030&uo=4"},{"title":"389 小红书男性用户增长研究","show":"严肃喧哗","url":"https://www.xiaoyuzhoufm.com/episode/6a85baa0ef65145dfcc22803"},{"title":"Vol.221 大单品小心“人群定位”陷阱：越细分、越难卖！如何落地大单品用户策略？|HBG大单品体系化100讲","show":"HBG品牌增长研究院","url":"https://www.xiaoyuzhoufm.com/episode/6988140f66e2c30377621970"},{"title":"一个普通人，零经验做跨境电商，第一步到底该做什么？","show":"杜克出海|Duke International","url":"https://podcasts.apple.com/cn/podcast/%E4%B8%80%E4%B8%AA%E6%99%AE%E9%80%9A%E4%BA%BA-%E9%9B%B6%E7%BB%8F%E9%AA%8C%E5%81%9A%E8%B7%A8%E5%A2%83%E7%94%B5%E5%95%86-%E7%AC%AC%E4%B8%80%E6%AD%A5%E5%88%B0%E5%BA%95%E8%AF%A5%E5%81%9A%E4%BB%80%E4%B9%88/id1859558875?i=1000801545513&uo=4"},{"title":"157. 复盘Personal Agent集体诞生背后：和蔡伟聊AI产品史、需求真伪、入口与未来想象","show":"张小珺Jùn｜商业访谈录","url":"https://www.xiaoyuzhoufm.com/episode/6afd12c6a4a79edf137afd61"},{"title":"佛经倒着读，遍地是需求｜对谈 Raphael AI 创始人刘小排","show":"42章经","url":"https://www.xiaoyuzhoufm.com/episode/6b07e403d234c4df1007d91e"},{"title":"159. 对数学家邓煜的3小时访谈：你会是最后的“纯人类”菲尔兹奖得主吗？我想恐怕是的","show":"张小珺Jùn｜商业访谈录","url":"https://www.xiaoyuzhoufm.com/episode/6b0b07524f8498e1dc57b4d1"},{"title":"【年终复盘④】对话卡兹克：伟大的乐趣、惊魂的三天、特别的十个瞬间","show":"十字路口Crossing","url":"https://www.xiaoyuzhoufm.com/episode/6b1105341cf81347ed7f857a"},{"title":"中美 AI 创投的真实差异｜对谈 Leonis Capital 合伙人 Jenny","show":"42章经","url":"https://www.xiaoyuzhoufm.com/episode/694e181744647f77684bb4f1"},{"title":"「热爱一个行业15年的理由是什么？」｜对谈汪天凡：我要投真正的快乐、投最纯的愿景、投人性的光辉【公路播客】","show":"十字路口Crossing","url":"https://www.xiaoyuzhoufm.com/episode/6a6eb9e71b5e24969ce77ab5"},{"title":"2026.08.18 | 智能体化评测让世界模型可诊断；多模态三维生成仍有瓶颈","show":"HuggingFace 每日AI论文速递","url":"https://www.xiaoyuzhoufm.com/episode/6a8461b38156bf33621a593c"}],"chapters":[{"name":"硅谷101","url":"https://www.xiaoyuzhoufm.com/episode/6ac821ae848a38b151b0d593","audio":"https://media.xyzcdn.net/5e5c52c9418a84a04625e6cc/ljALJ_GM_fRJQDGty6_5_SS08cQg.mp3","title":"E255｜模型越来越强，为什么用户没感觉？再访阿里国际站总裁张阔","chapter":{"time":1229,"title":"用真实经营任务做评测"}},{"name":"灯下白","url":"https://www.xiaoyuzhoufm.com/episode/6aa24fbc9d3264778166f4da","audio":"https://media.xyzcdn.net/69a44f5aa19c08db64bbd8a7/ltOa6ssM2VPva1vZRKPrSFtjJ4ti.m4a","title":"53. 赵莉：服务腾讯15年，这家用户研究公司的创始人开始用AI做高质量用户访谈","chapter":{"time":3314,"title":"印尼的设备与游戏测试"}}],"rows":[{"id":"d1","text":"参与菜单 Agent研究。 围绕商家通过对话创建和修改菜单的场景，梳理从需求提交、信息补全、商家确认到执行反馈的流程，与产品、研发一起推进原型验证、试点和上线；","coverage":[{"action":"参与菜单 Agent研究","level":"empty","gap":"暂未找到具体依据。"},{"action":"围绕商家通过对话创建和修改菜单的场景，梳理从需求提交、信息补全、商家确认到执行反馈的流程","level":"partial","gap":"只提供其中一个可借用的步骤，仍需核实具体执行条件。"},{"action":"与产品、研发一起推进原型验证、试点和上线","level":"empty","gap":"暂未找到具体依据。"}],"queries":["如何设计一个能覆盖商家常见菜单修改场景的对话流程验证方案？","在商家端通过对话提交菜单需求时，如何通过用户测试发现信息遗漏或理解偏差？","当商家通过自然语言表达菜单变更时，系统如何判断意图是否准确并避免误操作？","在试点阶段，如何通过小范围用户反馈快速识别对话式菜单创建中的关键卡点？","如何在菜单Agent中实现需求反馈的自动标签化？","这一步能借用哪些前提或核查做法？围绕商家通过对话创建和修改菜单的场景，梳理从需求提交、信息补全、商家确认到执行反馈的流程"],"rounds":3,"cards":[{"i":0,"action":"围绕商家通过对话创建和修改菜单的场景，梳理从需求提交、信息补全、商家确认到执行反馈的流程","use":"检查 Agent 运行轨迹是否能反映从需求提交到执行反馈的全流程问题节点","level":"partial"}]},{"id":"d2","text":"用 AI 工具分析一线案例，把商家诉求转化为产品需求。 快速梳理商家反馈和建菜、改菜工单，识别高频需求与异常场景，明确 Agent 需要收集哪些信息、遵循哪些业务规则，以及什么情况下需要转人工；","coverage":[{"action":"用 AI 工具分析一线案例","level":"empty","gap":"暂未找到具体依据。"},{"action":"把商家诉求转化为产品需求","level":"empty","gap":"暂未找到具体依据。"},{"action":"快速梳理商家反馈和建菜、改菜工单","level":"empty","gap":"暂未找到具体依据。"},{"action":"识别高频需求与异常场景","level":"empty","gap":"暂未找到具体依据。"},{"action":"明确 Agent 需要收集哪些信息、遵循哪些业务规则，以及什么情况下需要转人工","level":"empty","gap":"暂未找到具体依据。"}],"queries":["如何在每天处理300条商家反馈时，通过标签化分类和频率统计快速识别出高频需求与异常场景？","当商家反馈涉及多个业务环节时，如何设计一个可复用的检查清单来确保信息采集完整且符合业务规则？","在跨部门协作中，如何判断一个需求是否需要转人工处理，避免自动化流程误判？","当面对不同区域商家的差异化诉求时，如何建立一套通用的场景识别模型来发现潜在的系统盲区？","这一步能借用哪些前提或核查做法？明确 Agent 需要收集哪些信息、遵循哪些业务规则，以及什么情况下需要转人工"],"rounds":2,"cards":[]},{"id":"d3","text":"搭建和迭代 Agent 原型。 编写和调试提示词，编排工作流，接入业务工具或接口，将原型部署到测试环境。用真实案例验证任务完成率和执行准确率，分析失败原因并推动改进；","coverage":[{"action":"搭建和迭代 Agent 原型","level":"empty","gap":"暂未找到具体依据。"},{"action":"编写和调试提示词","level":"empty","gap":"暂未找到具体依据。"},{"action":"编排工作流","level":"partial","gap":"只提供其中一个可借用的步骤，仍需核实具体执行条件。"},{"action":"接入业务工具或接口","level":"empty","gap":"暂未找到具体依据。"},{"action":"将原型部署到测试环境","level":"empty","gap":"暂未找到具体依据。"},{"action":"用真实案例验证任务完成率和执行准确率","level":"empty","gap":"暂未找到具体依据。"},{"action":"分析失败原因","level":"empty","gap":"暂未找到具体依据。"},{"action":"推动改进","level":"empty","gap":"暂未找到具体依据。"}],"queries":["如何通过小范围真实任务测试验证 Agent 原型的任务完成率和执行准确率？","在没有明确业务反馈的情况下，如何设计检查点来发现工作流中的关键执行断点？","当多工具调用出现错误时，如何通过日志链路追踪定位接口调用失败的根源？","如何在跨团队协作中建立统一的失败案例归因机制以推动流程优化？","这一步能借用哪些前提或核查做法？用真实案例验证任务完成率和执行准确率"],"rounds":2,"cards":[{"i":0,"action":"编排工作流","use":"借用运行轨迹检查，查看Agent在编排工作流中哪一步出错","level":"partial"}]},{"id":"d4","text":"协助探索商家经营诊断。 结合菜单和经营数据，验证 AI 能否识别商家经营中的常见问题，并给出商家能理解、能执行的建议。","coverage":[{"action":"协助探索商家经营诊断","level":"empty","gap":"暂未找到具体依据。"},{"action":"结合菜单和经营数据，验证 AI 能否识别商家经营中的常见问题","level":"empty","gap":"暂未找到具体依据。"},{"action":"给出商家能理解、能执行的建议","level":"empty","gap":"暂未找到具体依据。"}],"queries":["如何通过分析菜单定价与销售数据的匹配度，判断餐厅是否存在菜品结构失衡问题？","在没有明确经营目标的情况下，如何通过销售趋势和客群反馈交叉验证，发现连锁门店的潜在运营盲区？","当用户反馈频繁出现服务投诉时，如何通过服务记录与订单数据的关联分析，定位服务流程中的关键断点？","在缺乏历史数据支持时，如何通过新老顾客消费频次对比，识别出门店客群流失的早期信号？","如何在餐饮场景中部署实时反馈代理以检测顾客真实评价？","这一步能借用哪些前提或核查做法？结合菜单和经营数据，验证 AI 能否识别商家经营中的常见问题"],"rounds":3,"cards":[]}],"model":"Qwen3 4B · BGE 中文检索","elapsed":189,"count":876,"raw":"日常实习-产品运营实习生-国际事业群IBG【MJ020980】\n职位描述：\n【岗位职责】\n1. 参与菜单 Agent研究。 围绕商家通过对话创建和修改菜单的场景，梳理从需求提交、信息补全、商家确认到执行反馈的流程，与产品、研发一起推进原型验证、试点和上线；\n2. 用 AI 工具分析一线案例，把商家诉求转化为产品需求。 快速梳理商家反馈和建菜、改菜工单，识别高频需求与异常场景，明确 Agent 需要收集哪些信息、遵循哪些业务规则，以及什么情况下需要转人工；\n3. 搭建和迭代 Agent 原型。 编写和调试提示词，编排工作流，接入业务工具或接口，将原型部署到测试环境。用真实案例验证任务完成率和执行准确率，分析失败原因并推动改进；\n4. 协助探索商家经营诊断。 结合菜单和经营数据，验证 AI 能否识别商家经营中的常见问题，并给出商家能理解、能执行的建议。\n\n【任职资格 】\n1. 本科及以上学历在读，有互联；\n2. 熟练使用 AI 工具进行案例归类、信息提取和需求整理，能核对模型输出，并把零散反馈整理成清晰的需求说明和测试用例；\n3. 有动手搭建 Agent 或 LLM 工作流的经验，了解提示词、结构化输出、工具调用和基础评测。能用代码或低代码平台搭出可运行的原型，并了解如何部署到测试环境和排查常见问题。课程项目、个人项目和实习项目均可；\n4. 具备良好的英语读写能力，能阅读海外业务资料和技术文档。可连续实习 3 个月及以上，每周出勤 5 天；\n5. 熟练使用SQL；\n6. 加分项：有 Agent 实际部署和持续迭代经验，熟悉 Python 或 SQL，或有外卖、电商商家侧产品经验。有葡语基础优先。\n\n其他说明：\n1. 参与公司战略业务；\n2. 国际化团队，氛围好；\n3. 非纯分析实习生，日常工作主要围绕国际化外卖商家侧的商品与菜单业务展开。你将结合一线案例和业务数据梳理商家需求，重点参与菜单 Agent 的原型搭建、测试和落地迭代，并有机会参与商家经营诊断等 AI 应用场景的探索。\n","parsed":{"title":"日常实习-产品运营实习生-国际事业群IBG【MJ020980】","duties":[{"id":"d1","text":"参与菜单 Agent研究。 围绕商家通过对话创建和修改菜单的场景，梳理从需求提交、信息补全、商家确认到执行反馈的流程，与产品、研发一起推进原型验证、试点和上线；","actions":["参与菜单 Agent研究","围绕商家通过对话创建和修改菜单的场景，梳理从需求提交、信息补全、商家确认到执行反馈的流程","与产品、研发一起推进原型验证、试点和上线"],"line":4},{"id":"d2","text":"用 AI 工具分析一线案例，把商家诉求转化为产品需求。 快速梳理商家反馈和建菜、改菜工单，识别高频需求与异常场景，明确 Agent 需要收集哪些信息、遵循哪些业务规则，以及什么情况下需要转人工；","actions":["用 AI 工具分析一线案例","把商家诉求转化为产品需求","快速梳理商家反馈和建菜、改菜工单","识别高频需求与异常场景","明确 Agent 需要收集哪些信息、遵循哪些业务规则，以及什么情况下需要转人工"],"line":5},{"id":"d3","text":"搭建和迭代 Agent 原型。 编写和调试提示词，编排工作流，接入业务工具或接口，将原型部署到测试环境。用真实案例验证任务完成率和执行准确率，分析失败原因并推动改进；","actions":["搭建和迭代 Agent 原型","编写和调试提示词","编排工作流","接入业务工具或接口","将原型部署到测试环境","用真实案例验证任务完成率和执行准确率","分析失败原因","推动改进"],"line":6},{"id":"d4","text":"协助探索商家经营诊断。 结合菜单和经营数据，验证 AI 能否识别商家经营中的常见问题，并给出商家能理解、能执行的建议。","actions":["协助探索商家经营诊断","结合菜单和经营数据，验证 AI 能否识别商家经营中的常见问题","给出商家能理解、能执行的建议"],"line":7}],"qualifications":["本科及以上学历在读，有互联；","熟练使用 AI 工具进行案例归类、信息提取和需求整理，能核对模型输出，并把零散反馈整理成清晰的需求说明和测试用例；","有动手搭建 Agent 或 LLM 工作流的经验，了解提示词、结构化输出、工具调用和基础评测。能用代码或低代码平台搭出可运行的原型，并了解如何部署到测试环境和排查常见问题。课程项目、个人项目和实习项目均可；","具备良好的英语读写能力，能阅读海外业务资料和技术文档。可连续实习 3 个月及以上，每周出勤 5 天；","熟练使用SQL；","加分项：有 Agent 实际部署和持续迭代经验，熟悉 Python 或 SQL，或有外卖、电商商家侧产品经验。有葡语基础优先。"],"notes":["参与公司战略业务；","国际化团队，氛围好；","非纯分析实习生，日常工作主要围绕国际化外卖商家侧的商品与菜单业务展开。你将结合一线案例和业务数据梳理商家需求，重点参与菜单 Agent 的原型搭建、测试和落地迭代，并有机会参与商家经营诊断等 AI 应用场景的探索。"],"skipped":[]}};
+// Preserve source text and line numbers. Retrieval and relevance decisions live elsewhere.
+const headings = {
+  title: /^(?:职位名称|岗位名称|岗位|职位|招聘岗位|职务|job title|position|role|title)$/i,
+  duties: /^(?:(?:工作|岗位|职位|主要|核心|任职)?职责(?:描述|要求)?|(?:岗位|工作|职位)(?:内容|描述|说明)|你将(?:负责|做什么)|工作任务|(?:key |main |job |core |your )?(?:responsibilities|duties)|job description|what you(?:’ll|'ll| will) do|the role|about the role|your role|day[ -]to[ -]day|responsibilities (?:and|&) duties)$/i,
+  qualifications: /^(?:(?:任职|招聘|岗位|职位|应聘|能力|基本|技能|经验|人员)?(?:要求|条件|资格)|任职资格要求|加分项|优先条件|我们希望你|(?:minimum |basic |required |preferred |key |job |desired )?(?:requirements|qualifications|skills|experience)|what you(?:’ll|'ll| will) (?:need|bring)|what we(?:'re|’re| are) looking for|who you are|nice.to.haves?|must.haves?|bonus(?: points)?)$/i,
+  notes: /^(?:(?:其他|其它|补充|特别|岗位|实习|招聘|投递)?(?:信息|说明|事项)|备注|注意事项|(?:业务|部门|项目|团队|公司)(?:简介|介绍|背景)|关于我们|福利(?:待遇)?|薪酬(?:福利|待遇)?|薪资(?:待遇)?|投递(?:方式|须知|渠道|邮箱|链接)|申请(?:方式|流程)|联系方式|工作(?:时间|地点|地址)|地点|about (?:us|the company|the team)|company overview|additional information|notes?|what we offer|benefits|compensation|how to apply|application process|location)$/i,
+};
+
+const listMarker = /^(?:[-–—*+•●▪◆·◦►✓]+|[①-⑳]|[（(][一二三四五六七八九十\d]+[）)]|(?:\d+|[一二三四五六七八九十]+)(?:[.．](?!\d)|[、)）:：]))\s*/u;
+const inlineItems = /(?<=[\s；;。])(?=(?:\d+[、)）]|\d+[.．](?!\d)|[（(]\d+[）)]|[①-⑳]|[•●▪◆]))/u;
+const noteLine = /^(?:https?:\/\/|(?:工作地点|办公地点|工作时间|工作城市|实习地点|实习时间|实习时长|岗位地点|薪资|待遇|邮箱|地址|部门|更新日期|发布时间|职位编号|招聘人数|截止时间|联系方式|投递方式|注|备注|location|salary|duration|contact|deadline|apply by)\s*[:：])/i;
+const question = /[？?]$|^(?:如何|怎么|怎样|为什么|请问|能否|how\b|what\b|why\b)/i;
+const jobName = /(?:实习生?|岗位|工程师|分析师|设计师|产品经理|运营|专员|负责人|研究员|助理|顾问|\b(?:intern(?:ship)?|manager|analyst|engineer|developer|designer|researcher|scientist|associate|specialist|lead|director)\b)/i;
+
+function sectionHeader(text) {
+  // Brackets and Markdown may enclose just the label, with text on the same line.
+  const match = text.match(/^(?:【([^】]+)】|\[([^\]]+)\]|([^：:]{1,55})(?=[:：]|$))\s*[:：]?\s*(.*)$/);
+  if (!match) return null;
+  const label = (match[1] || match[2] || match[3]).replace(/[:：*]/g, '').trim();
+  const key = Object.keys(headings).find(key => headings[key].test(label));
+  return key && { key, rest: match[4].replace(/^\*\*/, '').trim() };
+}
+
+// Recruiter pages sometimes paste an entire description on one physical line.
+// Only break at a known section label. Every piece keeps its original line number.
+function sourceRows(raw) {
+  const rows = [];
+  for (const [index, line] of String(raw ?? '').split(/\r\n?|\n/).entries()) {
+    const text = line.trim().replace(/^#{1,6}\s*/, '').replace(/^\*\*(.*?)\*\*$/, '$1');
+    let start = 0;
+    const add = end => {
+      const row = text.slice(start, end).trim();
+      if (row) rows.push({ row, line: index + 1 });
+      start = end;
+    };
+    const labels = /【[^】]{1,40}】|\[[^\]]{1,40}\]|(?<=[；;。\s:：])(?:[\u4e00-\u9fff]{2,12}|[a-z][a-z ’']{1,32})[:：]/gi;
+    for (const match of text.matchAll(labels)) {
+      if (match.index === start || !sectionHeader(match[0])) continue;
+      // Carry a preceding list number into the next section (e.g. "6. 加分项：").
+      const prefix = text.slice(start, match.index).trimEnd();
+      const last = prefix.split(/\s+/).at(-1);
+      const boundary = last && !last.replace(listMarker, '') ? start + prefix.length - last.length : match.index;
+      if (boundary > start) add(boundary);
+    }
+    add(text.length);
+  }
+  return rows;
+}
+
+// Split actions at clause boundaries without splitting lists of objects, numbers or quotations.
+function actionsOf(text) {
+  const actions = [];
+  let start = 0;
+  const push = end => {
+    const action = text.slice(start, end).trim();
+    if (action) actions.push(action);
+  };
+  const separators = /（[^）]*）|\([^)]*\)|“[^”]*”|"[^"]*"|[。！？；;!?]|\.(?=\s|$)|，|并(?:且)?(?=[\u4e00-\u9fff])|,?\s+and\s+(?=(?:build|design|validate|measure|test|analy[sz]e|improve|develop|implement|manage|drive|lead|evaluate|review|deliver|report|maintain|monitor|support|identify|run|create|optimi[sz]e)\b)/gi;
+  for (const { index, 0: token } of text.matchAll(separators)) {
+    if (/^[（(“"]/.test(token)) continue;
+    if (token === '，' && (/^(?:围绕|在|通过|根据|针对|基于|结合|依托|为了)[^，]*$/.test(text.slice(start, index).trim())
+        || /^(?:以及|包括|例如|如|或)/.test(text.slice(index + 1).trim()))) continue;
+    if (token.startsWith('并') && (/^[非不行发列]/.test(text[index + token.length] || '') ||
+        /[合兼归]/.test(text[index - 1] || ''))) continue;
+    push(index);
+    start = index + token.length;
+  }
+  push(text.length);
+  return actions.length ? actions : [text];
+}
+
+function parseJD(raw) {
+  const result = { title: '', duties: [], qualifications: [], notes: [], skipped: [] };
+  let section = '';
+  const rows = sourceRows(raw);
+  for (const [index, { row, line }] of rows.entries()) {
+    if (/^[-_*=—\s]+$/.test(row)) { result.skipped.push(row); continue; }
+    let text = row.replace(listMarker, '');
+    if (noteLine.test(text) && !/[:：]$/.test(text)) {
+      result.notes.push(text);
+      continue;
+    }
+    const header = sectionHeader(text);
+    if (header) {
+      if (header.key === 'title') {
+        if (header.rest) result.title = header.rest;
+        else section = 'title';
+        continue;
+      }
+      section = header.key;
+      if (!header.rest) continue;
+      if (listMarker.test(header.rest) || (header.key !== 'notes' && !listMarker.test(row))) text = header.rest;
+    } else if (section === 'title' || (index === 0 && !listMarker.test(row) && !question.test(text)
+        && text.length <= 90 && !/[，。；;！!]/.test(text)
+        && !/^(?:负责|参与|协助|协同|支持|搭建|管理|制定|推动|开展|设计|优化|分析|完成|跟进|build |design |manage |work |support |lead (?:the|a) )/i.test(text)
+        && (jobName.test(text) || sectionHeader(rows[index + 1]?.row || '')?.key === 'duties'))) {
+      result.title = text;
+      section = '';
+      continue;
+    }
+    if (!text) { result.skipped.push(row); continue; }
+    for (const item of text.split(inlineItems)) {
+      const body = item.trim().replace(listMarker, '');
+      if (!body) { result.skipped.push(item); continue; }
+      if (section === 'notes' || section === 'qualifications') {
+        result[section].push(body);
+      } else if (!section && !question.test(body) && /^(?:本科|硕士|大专|学历|具备|熟悉|熟练|精通|至少\d+年|\d+\+?\s*(?:年|years?\b)|bachelor|master's|proficiency in)/i.test(body)) {
+        result.qualifications.push(body);
+      } else {
+        result.duties.push({ id: 'd' + (result.duties.length + 1), text: body, actions: actionsOf(body), line });
+      }
+    }
+  }
+  return result;
+}
+
+const $=s=>document.querySelector(s), main=$('#app'), modal=$('#sheet'), audio=$('#media')
+const {clips,shows,rows}=D
+const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
+const time=s=>[Math.floor(s/60),Math.floor(s%60)].map(x=>String(x).padStart(2,'0')).join(':')
+const paths={
+ compass:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M16 8l-2.6 5.4L8 16l2.6-5.4Z',phones:'M3 16v-4a9 9 0 0 1 18 0v4 M3 13h4v7H5a2 2 0 0 1-2-2z M21 13h-4v7h2a2 2 0 0 0 2-2z',book:'M4 5v14 M9 5v14 M14 5v14 M17 5l4 14',
+ shapes:'M4 14h6v6H4z M12 3 7.5 10h9z M21 17a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+ down:'M6 9l6 6 6-6',chev:'M9 5l7 7-7 7',arrow:'M4 12h16m-6-6 6 6-6 6',back:'M20 12H4m6-6-6 6 6 6',save:'M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z',
+ play:'M7 4v16l13-8z',pause:'M6 5h4v14H6zM14 5h4v14h-4z',close:'M5 5l14 14M5 19 19 5',seek:'M9.8 3a6.8 6.8 0 1 1 0 13.6 6.8 6.8 0 1 1 0-13.6M15 15l6 6',
+ wave:'M2 10v4m5-8v12m5-15v18m5-14v10m5-7v4',chain:'M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2 M14 11a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2',check:'M4 13l5 5L20 6',
+ bag:'M4 7h16a1 1 0 0 1 1 1v11H3V8a1 1 0 0 1 1-1M9 7V4h6v3M3 11q9 4 18 0M12 12v3',
+ swap:'M3 7h17l-4-4M21 17H4l4 4',restart:'M3 5v6h6M3 11a9 9 0 1 1 2 7',pen:'M4 16l12-12 4 4-12 12-5 1zM13 7l4 4',doc:'M6 3h9l4 4v14H5V3zM14 3v5h5M9 12h6M9 16h6',ext:'M13 4h7v7M20 4 9 15M10 5H4v15h15v-6'
+}
+function icon(k,fill=false){return `<svg viewBox="0 0 24 24" fill="${fill||['play','pause'].includes(k)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`}
+const nav=[['discover','compass','发现'],['listen','phones','收听'],['library','book','知识库'],['case','shapes','用起来']]
+$('nav').innerHTML=nav.map(([id,k,n])=>`<a href="#${id}">${icon(k)}${n}</a>`).join('')
+const btn=(doit,label,style='link',attrs='')=>`<button type="button" class="${style}" data-do="${doit}" ${attrs}>${label}</button>`
+const link=(url,label)=>`<a class="link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label} ${icon('ext')}</a>`
+let route,which=0,playing=null,started=false,position=0,stopAtEnd=true,layer='',savedScroll=0,savedFocus,notifyTimer
+const saved=new Set(),heard=new Set(),moments=new Map()
+function flash(t){$('#status').textContent=t;clearTimeout(notifyTimer);notifyTimer=setTimeout(()=>$('#status').textContent='',2300)}
+function cover(n){
+ const theme=[['#151eb9','#6f88ff','#63f4ea'],['#005555','#2bb997','#ecff7c'],['#fa6948','#ffb480','#ffe8ea'],['#6b38c0','#c996ff','#a3ebff'],['#c36616','#ffc063','#fffc92']][n%5]
+ const lines=Array.from({length:25},(_,j)=>`<path d="M -20 ${72+j*1.5} C 30 ${-8+j*3}, 47 ${130-j*3.9}, 121 ${13+j*1.4}" stroke="${j%4?'#fff':theme[2]}" stroke-opacity="${.2+.65*j/25}" stroke-width="1.05" fill="none"/>`).join('')
+ return `<div class="cover c${n}" style="--a:${theme[0]};--b:${theme[1]};--c:${theme[2]}" aria-hidden="true"><svg viewBox="0 0 100 100"><g transform="rotate(${[0,60,150,270,315][n%5]} 50 50)">${lines}</g><circle cx="26" cy="26" r="10" fill="${theme[2]}"/><circle cx="33" cy="26" r="10" fill="#fff" fill-opacity=".76"/></svg></div>`
+}
+function saveBtn(i){
+ return btn('save',icon('save',saved.has(i)),'bare save','data-i="'+i+'" aria-pressed="'+saved.has(i)+'" title="'+(saved.has(i)?'取消收藏':'收藏这段')+'" aria-label="'+(saved.has(i)?'取消收藏':'收藏这段')+'"')
+}
+function quote(i){
+ const s=clips[i]
+ return esc(s.text).replace(esc(s.anchor),'<mark>'+esc(s.anchor)+'</mark>')
+}
+function peek(i,name){
+ const s=clips[i]
+ return btn('peek',icon('play')+(name||esc(shows[s.show].speaker))+' · '+time(s.time),'jump','data-i="'+i+'"')
+}
+function clipItem(i,note=''){
+ const c=clips[i],show=shows[c.show]
+ return `<div class="item">${cover(c.show)}<div class="itembody"><small>${esc(show.name)} · ${esc(show.speaker)} ${heard.has(i)?' · 已听完本段':''}</small>
+ <h3>${esc(c.title)}</h3>${note?'<p class="muted">'+esc(note)+'</p>':''}<div class="inline">${peek(i,'听原音')}${saveBtn(i)}</div></div></div>`
+}
+function openSheet(title,content,kind='plain'){
+ if(!modal.open){savedFocus=document.activeElement;savedScroll=scrollY}
+ layer=kind
+ modal.innerHTML=`<div class="dialogtop"><h2 id="sheetTitle">${title}</h2>${btn('close',icon('close'),'bare','aria-label="关闭"')}</div>${content}`
+ if(!modal.open)modal.showModal()
+ document.body.classList.add('locked');modal.scrollTop=0
+}
+function closeSheet(){
+ if(layer==='listen')silence()
+ const leadAudio=$('.leadAudio')
+ if(leadAudio){leadAudio.onerror=leadAudio.onloadedmetadata=null;leadAudio.pause();leadAudio.removeAttribute('src');leadAudio.load()}
+ modal.close();layer='';document.body.classList.remove('locked')
+ if(savedFocus?.isConnected)savedFocus.focus({preventScroll:true})
+ scrollTo(0,savedScroll)
+}
+modal.addEventListener('cancel',e=>{e.preventDefault();closeSheet()})
+modal.onclick=e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeSheet()}}
+const bars=Array.from({length:83},(_,i)=>{
+ const height=Math.round(8+11*(Math.sin(i*.61)+1)+26*Math.abs(Math.sin(i*.27))*Math.abs(Math.cos(i*.31))+17*Math.abs(Math.sin(i*5.783)))
+ return '<i style="height:'+height+'%"></i>'
+}).join('')
+function player(i){
+ const c=clips[i],e=shows[c.show]
+ return `<div class="player" data-clip="${i}"><div class="pod">${cover(c.show)}<div class="podbody">
+ <div class="spread"><div><h3>${esc(e.name)} · ${esc(e.speaker)}</h3><small>${time(c.time)} – ${time(c.end)}　·　${Math.round(c.end-c.time)} 秒</small></div>${saveBtn(i)}</div>
+ </div></div>
+ <div class="transport">${btn('toggle',icon('play'),'roundplay','data-i="'+i+'" aria-label="从 '+time(c.time)+' 播放原音"')}
+ <div class="sound"><div class="wave">${bars}</div><input type="range" min="0" max="1000" value="0" aria-label="片段播放位置" data-seek="${i}"></div><span class="elapsed">${time(c.time)}</span></div>
+ <div class="msg" aria-live="polite"></div><blockquote>${quote(i)}</blockquote>
+ <div class="spread meta">${link(e.url,'节目原页')}${btn('full','继续听上下文 '+icon('arrow'),'link','data-i="'+i+'"')}</div></div>`
+}
+function playSheet(i,autoplay=true){
+ silence()
+ const c=clips[i];which=i
+ openSheet('回听原音',player(i)+`<div class="sheetfoot">${btn('close',icon('back')+'返回刚才的位置','outline')}<small>音频来自节目方</small></div>`,'listen')
+ if(autoplay)startAudio(i)
+}
+function silence(){
+ audio.pause();audio.onloadedmetadata=null;audio.onerror=null;audio.removeAttribute('src');audio.load();playing=null;position=0;started=false
+ sync()
+}
+function audioMessage(msg){for(const el of document.querySelectorAll('.player'))el.querySelector('.msg').textContent=String(playing)===el.dataset.clip?msg:''}
+function startAudio(i,offset=0,full=false){
+ silence()
+ playing=i;stopAtEnd=!full;which=i;position=offset
+ const c=clips[i],e=shows[c.show]
+ audioMessage('正在定位到 '+time(c.time+offset)+'…')
+ audio.onerror=()=>audioMessage('原音暂时无法加载。可读下方转写，或从节目原页收听。')
+ audio.onloadedmetadata=()=>{
+   if(playing!==i)return
+   audio.currentTime=c.time+offset;started=true
+   audioMessage(full?'已打开连续收听，可随时暂停。':'')
+   if(audio.paused)audio.play().catch(()=>audioMessage('请点播放键继续收听。'))
+ }
+ audio.src=e.audio
+ audio.play().catch(err=>{if(err.name!=='AbortError'&&playing===i&&started)audioMessage('请点播放键继续收听，或访问节目原页。')})
+ sync()
+}
+function toggleAudio(i){
+ if(playing!==i||audio.error)return startAudio(i)
+ const c=clips[i]
+ if(!audio.paused){audio.pause();return}
+ if(!started||audio.currentTime>=c.end-.08||audio.currentTime<c.time)return startAudio(i)
+ audio.play().catch(()=>audioMessage('播放失败，请打开节目原页。'))
+}
+function sync(){
+ for(const el of document.querySelectorAll('.player')){
+   const idx=+el.dataset.clip,c=clips[idx],active=idx===playing,btn=el.querySelector('.roundplay')
+   const at=active&&started?audio.currentTime:c.time
+   const pc=Math.min(1,Math.max(0,(at-c.time)/(c.end-c.time)))
+   const label=active&&!audio.paused?'pause':'play'
+   if(btn.dataset.icon!==label){btn.innerHTML=icon(label);btn.dataset.icon=label;btn.setAttribute('aria-label',label==='play'?'播放原音':'暂停播放')}
+   const range=el.querySelector('input')
+   if(document.activeElement!==range||!range.matches(':active'))range.value=pc*1000
+   el.querySelector('.elapsed').textContent=time(at)
+   el.querySelector('.wave').style.setProperty('--pct',(100*pc)+'%')
+   const wave=el.querySelector('.wave')
+   for(let j=0;j<wave.children.length;j++)wave.children[j].style.backgroundColor=j<pc*wave.children.length?'#414df0':''
+ }
+}
+let lastClock=null
+audio.onpause=audio.onplay=audio.onseeking=()=>{lastClock=null;sync()}
+audio.ontimeupdate=()=>{
+ if(playing===null||!started||audio.seeking)return
+ const c=clips[playing],now=audio.currentTime
+ if(!audio.paused&&audio.readyState>=2&&lastClock!=null&&now>lastClock&&now-lastClock<1.6){
+   const bucket=moments.get(playing)||new Set()
+   for(let t=Math.max(0,Math.ceil((lastClock-c.time)*10));t<Math.min((now-c.time)*10,(c.end-c.time)*10);t++)bucket.add(t)
+   moments.set(playing,bucket)
+   if(bucket.size>=(c.end-c.time)*8.5)heard.add(playing)
+ }
+ lastClock=now
+ if(stopAtEnd&&now>=c.end&&!audio.paused){audio.pause();audioMessage('片段已结束。可以继续听上下文。')}
+ sync()
+}
+document.addEventListener('input',e=>{
+ if(e.target.dataset.seek==null)return
+ const i=+e.target.dataset.seek,offset=(clips[i].end-clips[i].time)*e.target.value/1000
+ if(i!==playing||!started)startAudio(i,offset)
+ else{lastClock=null;stopAtEnd=true;audio.currentTime=clips[i].time+offset;audioMessage('')}
+})
+
+// The receipt and traces below are generated by the practice, never by a real vendor.
+let price=22,phase='ready',fault=1,guess=-1,result
+const stages=['确认需求','传给工具','写回菜单']
+const burger=`<svg viewBox="0 0 76 66" class="burger" aria-hidden="true">
+<ellipse cx="38" cy="58" rx="30" ry="4" fill="#372100" opacity=".09"/>
+<path d="M10 43h56q2 14-11 14H21Q9 57 10 43" fill="#e7963a"/><path d="M10 43h56q-2 10-12 10H19q-7 0-9-10" fill="#ffbf5c"/>
+<rect x="8" y="33" width="60" height="14" rx="7" fill="#74392a"/>
+<path d="M9 33l57-2-10 13-16-6-13 4Z" fill="#ffcb31"/>
+<rect x="11" y="28" width="53" height="8" rx="4" fill="#fb6541"/>
+<path d="M6 29Q6 24 17 25h45q9 3 6 8t-12-1q-5-3-12 1t-15-1q-4-5-11 0T6 29" fill="#76be58"/>
+<path d="M9 25Q11 6 37 6t30 19q1 4-6 4H14q-6 0-5-4" fill="#ee9e3f"/>
+<path d="M10 24Q12 6 37 6t29 18Z" fill="#ffbb5a"/>
+<path d="M19 19l3-2m5-4h3m15-2 2 2m8 4 2 2m-21 0 3-2" stroke="#fff5c7" stroke-width="2.3" stroke-linecap="round"/></svg>`
+const fries=`<svg viewBox="0 0 52 65" class="fries" aria-hidden="true">
+<g fill="#ffbd43" stroke="#f5a22d" stroke-width="1.2"><rect x="6" y="9" width="7" height="32" rx="2" transform="rotate(-8 6 9)"/><rect x="15" y="3" width="7" height="40" rx="2"/><rect x="22" y="14" width="7" height="26" rx="2"/><rect x="32" y="6" width="7" height="38" rx="2" transform="rotate(5 32 6)"/><rect x="41" y="11" width="7" height="33" rx="2" transform="rotate(12 41 11)"/></g>
+<path d="M5 23q20 13 42 0l-5 35H10Z" fill="#f9654b"/><path d="m22 31 4 16 4-16" stroke="white" stroke-width="3" fill="none" opacity=".6"/></svg>`
+function simulate(fail){
+ const change=price-20
+ let scope='单品'
+ const trace=stages.map((step,i)=>{
+   if(fail===i)scope='全部'
+   return scope==='单品'?'只改经典汉堡':'单品和套餐都改'
+ })
+ return {single:20+change,set:32+(scope==='全部'?change:0),trace}
+}
+function shop(){
+ const ready=phase==='ready',fixed=phase==='fixed'
+ const rows=['经典汉堡','汉堡薯条套餐'].map((name,i)=>{
+   const value=i?32:20,after=i?result?.set:result?.single
+   const wrong=i&&!ready&&!fixed
+   return `<div class="product"><div class="food ${i?'combo':''}">${i?fries:''}${burger}</div><div class="grow"><strong>${name}</strong><small>${ready?i?'本次不改价':'原价 ¥20':i?'应保持 ¥32':'应改为 ¥'+price}</small></div>
+    ${ready&&!i?`<div class="stepper">${btn('minus','−','bare','aria-label="降低一元" '+(price===21?'disabled':''))}<b>¥${price}</b>${btn('plus','+','bare','aria-label="增加一元" '+(price===29?'disabled':''))}</div>`:
+    `<span class="price ${wrong?'bad':''}">${!ready&&value!==after?'<del>¥'+value+'</del>':''} ¥${ready?value:after}${!ready&&!wrong?icon('check'):''}</span>`}</div>`
+ }).join('')
+ let action=''
+ if(ready)action=`<div class="hint">这是一次模拟，试着找出预设的改价错误。</div>${btn('run','模拟执行改价 '+icon('arrow'),'primary stretch')}`
+ else if(phase==='ran')action=`<div class="warn">回执写着「成功」，但套餐也涨了 ${price-20} 元。</div>${btn('inspect','查看运行轨迹 '+icon('arrow'),'primary stretch')}`
+ else if(phase==='trace'){
+    action=`<p class="minihead">哪一步最先偏离了商家的要求？</p><div class="trace">${stages.map((stage,i)=>btn('guess',`<span>${i+1}　${stage}</span><b>${result.trace[i]}</b>${guess===i&&guess===fault?icon('check'):icon('chev')}`,'line '+(guess===i?i===fault?'correct':'wrong':''),'data-i="'+i+'"')).join('')}</div>
+    ${guess<0?'':guess===fault?`<p class="success">找到了！${stages[fault]}时，改价范围扩到了套餐。</p>${btn('fix','限定只改单品，重新执行 '+icon('arrow'),'primary stretch')}`:
+    `<p class="warn">${guess<fault?'这里的范围还是对的，往下一步看看。':'这里已经错了。再往前看，范围是从哪一步变的？'}</p>`}`
+ }else action=`<div class="success">单品已改，套餐价格没动。两项都通过了。</div>
+ <div class="proof"><b>如果只看「成功」回执</b><span>两次都通过</span><b>对照菜单实际写入</b><span>仅第二次通过</span></div>
+ <div class="inline">${btn('again',icon('restart')+'换个错误再试','outline')}${btn('audit','看 JD 分析 '+icon('arrow'))}</div>`
+ return `<div class="spread"><span class="eyebrow"><i>02</i>用在手头的任务</span>${ready?'<small>模拟练习</small>':btn('reset',icon('restart')+'重置','quiet')}</div>
+ <h2>单品改到 ¥${price}，套餐不动</h2>
+ <p class="muted">${ready?'你可以调整目标价，让菜单 Agent 执行一次。':fixed?'按修正后的范围，重新写入原始菜单。':'商家只确认了单品改价。下面是执行后的菜单。'}</p>
+ <div class="order">${rows}</div><div class="labaction">${action}</div>`
+}
+function setShop(a,i){
+ if(a==='minus'||a==='plus')price=Math.max(21,Math.min(29,price+(a==='plus'?1:-1)))
+ if(a==='run'){result=simulate(fault);phase='ran'}
+ if(a==='inspect')phase='trace'
+ if(a==='guess')guess=i
+ if(a==='fix'&&guess===fault){result=simulate(-1);phase='fixed'}
+ if(a==='again'||a==='reset'){if(a==='again')fault=(fault+1)%3;else{price=22;fault=1}guess=-1;phase='ready';result=null}
+ const box=$('#lab')
+ box.innerHTML=shop()
+ const next={run:'inspect',inspect:'guess',guess:guess===fault?'fix':'guess',fix:'again',again:'run',reset:'run'}[a]||a
+ const target=box.querySelector(`[data-do="${next}"]:not([disabled])`)
+ target?.focus({preventScroll:true})
+ if(!['minus','plus'].includes(a)){
+   const r=box.getBoundingClientRect()
+   if(r.bottom>innerHeight-72||r.top<0)box.scrollIntoView({block:'start',behavior:'instant'})
+ }
+}
+function casePage(){
+ return `<div class="titlebar"><div><div class="inline kicker"><span>${icon('bag')} 滴滴 · AI 产运实习</span>${btn('original','看 JD 原文 '+icon('chev'),'quiet')}</div>
+ <h1>Agent 说改好了，<span>怎么知道它改对了？</span></h1>
+ <p class="intro long">从一条岗位要求出发，找回以前听过、今天用得上的那段播客。</p><p class="intro short">听一段播客，再试着找出菜单改错的那一步。</p></div>
+ <a href="#jd" class="outline">${icon('pen')} 换一份 JD</a></div>
+ <div class="casegrid"><section class="card leading">
+ <div class="spread"><span class="eyebrow"><i>01</i>找回一段思路</span>${btn('audit','回看模型分析 '+icon('chev'),'quiet')}</div>
+ ${player(0)}
+ <div class="takeaway"><div class="inline">${icon('wave')} 可以借用的一步 ${btn("to-lab","试着改价 "+icon("down"),"link skip-lab")}</div><p>把操作逐步记下来，沿着记录找出第一次改错价格的地方。</p></p></div>
+ </section>
+ <section class="card" id="lab" aria-live="polite">${shop()}</section></div>
+ <section class="related"><div class="spread"><h2>还有两段，可以一起听</h2><a class="link" href="#library">去知识库 ${icon('arrow')}</a></div>
+ <p class="muted">编辑选段 · 把「先定标准」和「重新验证」接到这次改价里。</p>
+ <div class="two">${clipItem(1,'什么算改对？先把商家确认的两项要求写清楚。')}${clipItem(2,'保留原菜单，修正后拿同一笔请求再跑一次。')}</div></section>
+ <section class="boundary"><div><h3>这段播客还回答不了什么？</h3><p>轨迹能帮助定位错误。任务完成率怎么算、转人工是否算成功，还需要业务方给出口径。</p></div>${btn('lead','补听《硅谷101》 · 20:29 '+icon('arrow'),'outline','data-i="0"')}</section>`
+}
+function audit(original=false){
+ const first=rows[2]
+ openSheet('JD Agent · 分析记录',`<div class="cap">已保存的本机实跑 · 本页不会调用模型</div>
+ <h3>滴滴国际业务 · 产品运营实习生</h3><p class="muted">原始 JD 拆出 4 条职责、6 条资格和 3 条说明。只对职责检索播客。</p>
+ <details ${original?'open':''}><summary>查看原始 JD</summary><p class="raw">${esc(D.raw)}</p></details>
+ <h3>职责 03 里，哪一步有依据？</h3>
+ <p class="muted">${esc(first.text)}</p><div class="evidence">${first.coverage.map(t=>`<div><span>${esc(t.action)}</span><b class="${t.level}">${t.level==='partial'?'部分有依据':'缺少依据'}</b></div>`).join('')}</div>
+ <p class="reason"><b>模型给出的迁移建议</b><br>${esc(first.cards[0].use)}。原文只讲了怎样采集轨迹。</p>
+ <details><summary>模型查过哪些问题？</summary><ol>${first.queries.map(q=>'<li>'+esc(q)+'</li>').join('')}</ol></details>
+ <details><summary>其余三条职责的结果</summary>${rows.filter(r=>r.id!=='d3').map((r,j)=>`<p>${esc(r.text)}</p><p class="muted">${r.cards.length?'部分有依据 · 同一段 07:57 · '+esc(r.cards[0].use):'没有找到充分依据。'}</p>`).join('')}</details>
+ <p>19 个动作里，2 个得到部分支持，引用了同一段原音。其余 17 个留空。</p>
+ <small>${esc(D.model)} · 5 期 / ${D.count} 段可引用文稿 · ${D.elapsed} 秒</small>
+ <div class="sheetfoot">${btn('close',icon('back')+'回到刚才的位置','outline')}<a class="link" href="#jd">自己拆一份 JD ${icon('arrow')}</a></div>`)
+}
+function about(){
+ const sample='收集 Agent 的运行轨迹'
+ const exact=clips.filter(c=>compact(c.text).includes(compact(sample)))
+ const result=rank(sample)
+ openSheet('设计与验证',`<p class="cap">听见之后　/　播客知识回听工具</p>
+ <h3>起点是一次没搜到</h3><p>以前听过的方法，到了准备面试时却想不起原话。测试时，搜「收集 Agent 的运行轨迹」漏掉了真正有用的一段。回去一看，嘉宾用的词是「抓取」。</p>
+ <div class="play-alert"><b>用同一组 12 段文稿现场对照</b><p>查「${sample}」</p><div class="proof"><b>原文逐字查找</b><span>${exact.length} 段</span><b>加入索引词查找</b><span>${result.length} 段</span></div>${btn('memory','去知识库验证 '+icon('arrow'))}</div>
+ <h3>我改了三个地方</h3>
+ <div class="reason"><b>先拆清需求</b><p>岗位标题、资格和说明不再混进职责。长 JD 按原行拆分，测试到 31 条职责，末条也保留。</p>
+ <b>原话与应用分开</b><p>个人版让模型提出检索问题，找到候选后再查原文。引用和时间由程序从文稿还原，模型只解释能借用哪一步。</p>
+ <b>允许找不到</b><p>「从用户需求和场景出发」听起来相关，却没有告诉我怎么检查一次改价。缺少具体操作就留空，另列可补听的章节。</p></div>
+ <h3>怎么检验推荐有没有帮助？</h3>
+ <p>我把播客里的做法改成一道能动手验证的题。菜单模拟会在需求、参数或写入环节引入一处错误。只看「成功」回执，两次都会通过。核对真实写入的字段，才会发现套餐被误改了。</p>
+ <p class="muted">这验证了检查方法能抓住预设的错误。它无法证明真实业务的错误率下降了多少。</p>
+ <h3>从个人版到这里</h3><p>个人版可自动搜集节目，在本机转写听过的片段，找跨期联系，并回查之前的 JD。一次实测从雨鑫 19:45 找到 Kevin 48:31。</p>
+ <p class="muted">网页保留了这份分析和选段。输入新 JD 时，浏览器会重新拆分并按关键词查找，不会调用模型。菜单数据为教学模拟。目录来自一次公开节目搜索，播放时连接原音源。</p>
+ <div class="sheetfoot">${btn('audit','看实跑明细','outline')}${btn('pairs','看跨期联系 '+icon('arrow'),'primary')}</div>`)
+}
+
+let query='',scope=0,term='',jdText='',parsedJD=null,shown=8
+const compact=s=>s.toLowerCase().normalize('NFKC').replace(/[\s\p{P}\p{S}]/gu,'')
+const generic=new Set('一个 什么 哪些 是否 怎样 情况 需要 进行 怎么 如何 可以 负责 可能 比较 时候 一下 这个 需要 协助 实习 参与 负责 相关 工作 产品 用户 使用 通过 场景 公司 问题 团队 情况 有些 之前 我想 有没有 这个 具体 应该 真实 围绕 要求 做好 这些'.split(' '))
+function tokens(text){
+ const keys=new Set()
+ for(const token of text.normalize('NFKC').toLowerCase().match(/[a-z0-9]+|[\u4e00-\u9fff]+/g)||[]){
+   if(/^[a-z]/.test(token)){if(token.length>1)keys.add(token);continue}
+   for(let j=0;j<token.length-1;j++)if(!generic.has(token.slice(j,j+2)))keys.add(token.slice(j,j+2))
+ }
+ return keys
+}
+const index=clips.map(c=>({text:tokens(c.text),terms:tokens(c.terms+' '+c.title+' '+c.take),anchor:tokens(c.anchor)}))
+function rank(q,forJD=false){
+ const t=compact(q),keys=[...tokens(q)]
+ if(!t)return []
+ return clips.flatMap((c,i)=>{
+   const s=shows[c.show],hit=index[i]
+   const exact=t.length>=2&&(compact(c.text).includes(t)||compact(c.anchor).includes(t))
+   const person=!forJD&&t.length>=2&&compact(s.speaker+s.name).includes(t)
+   const shared=keys.filter(k=>hit.text.has(k)||hit.terms.has(k))
+   const useful=shared.filter(k=>!['ai','agent','怎么','案例','模型','数据','判断','结果','应用','分析','工具','方法','明确','业务','需要','环境','信息','进行','内容','执行','部署','要求','按照'].includes(k))
+   const score=shared.reduce((a,k)=>a+(hit.anchor.has(k)?3:hit.text.has(k)?1.5:1),0)
+   if(!exact&&!person){
+     if(!useful.length||score<(t.length<=4&&!forJD?1:3))return []
+     if(forJD&&(useful.length<2||!useful.some(k=>hit.text.has(k))&&useful.length<4))return []
+     if(t.length>9&&useful.length<2)return []
+     if(/(?:准确率|完成率|转化率|成功率)/.test(t)&&!/(?:准确率|完成率|转化率|成功率)/.test(c.text))return []
+   }
+   const why=exact?'原文出现这组词':person?'节目或嘉宾名称匹配':'原文或索引词匹配 · '+shared.filter(k=>useful.includes(k)).slice(0,4).join('、')
+   return [{i,score:score+(exact?30:person?20:0),why}]
+ }).sort((a,b)=>b.score-a.score)
+}
+function header(title,desc,el=''){return `<div class="titlebar"><div><h1>${title}</h1><p class="intro">${desc}</p></div>${el}</div>`}
+function searchInput(name,val,placeholder){return `<label class="search">${icon('seek')}<input type="search" id="${name}" aria-label="${placeholder}" placeholder="${placeholder}" value="${esc(val)}" maxlength="220"></label>`}
+function blank(s){return `<div class="empty-state">${s}</div>`}
+function library(){
+ return header('知识库','用一个关键词或一位嘉宾的名字，找回那段原音。')+
+ searchInput('query',query,'搜原文与索引词，比如「运行轨迹」')+
+ `<div id="library-results">${libraryResults()}</div><p class="fine">网页收录 5 期节目的 12 段精选原文。收藏与已听状态仅保留在本次打开的页面中。</p>`
+}
+function libraryResults(){
+ const bar=`<div class="filters">${['全部片段','已收藏 '+saved.size,'听过的片段','跨期联系'].map((n,i)=>btn('filter',n,'chip','data-i="'+i+'" aria-pressed="'+(scope===i)+'"')).join('')}</div>`
+ const hits=query.trim()?rank(query):clips.map((c,i)=>({i}))
+ if(scope===3){
+   const pairs=[
+    [3,4,'考得好，真的用得好吗？','雨鑫质疑只看跑分，Kevin 进一步问，放到生产环境后究竟解决了什么固定问题。','个人版自动整理 · 实测回看'],
+    [5,6,'内部工具怎样走向市场？','Albert 提醒你考虑增长和运营，Kevin 补充了客户投入能否换来回报。','编辑整理'],
+    [1,2,'为什么要保留修改前的菜单？','先确定好坏的业务标准，再让同一套操作可复现。这样才能区分改对了和碰巧没出错。','编辑整理']
+   ]
+   return bar+(pairs.filter(([a,b])=>hits.some(h=>[a,b].includes(h.i))).map(([a,b,title,why,label])=>`<div class="card pair"><div class="eyebrow">${icon('chain')} ${label}</div><h2>${title}</h2><p>${why}</p><div class="two">${[a,b].map(i=>`<div><blockquote>${quote(i)}</blockquote>${peek(i)}</div>`).join('')}</div></div>`).join('')||blank('这几组联系中没有匹配内容。'))
+ }
+ const valid=hits.filter(({i})=>scope===0||(scope===1?saved:heard).has(i))
+ const html=valid.map(({i,why})=>clipItem(i,why||clips[i].take)).join('')
+ return bar+(html?'<div class="two catalog">'+html+'</div>':blank(query.trim()?'没找到有具体关联的片段。换一个关键词，或试试搜「运行轨迹」。':scope===1?'点播客旁的书签，就能在这里找到它。':'听完一段原音的大部分，再回来看看。'))
+}
+function listenPage(){
+ const c=clips[which],e=shows[c.show]
+ return header('收听','循着时间点回到原音。遇到可能用得上的片段，可以先收藏。')+
+ `<div class="casegrid listenlayout"><section class="card leading"><div class="eyebrow">${icon('wave')} 原音跟读</div><h2>${esc(c.title)}</h2>${player(which)}
+ <p class="muted">${esc(e.title)}</p><div class="spread foot">${btn('prev',icon('back')+'上一段','quiet','disabled'.repeat(which===0?1:0))}${btn('speed','1×','outline','aria-label="切换语速"')}${btn('next','下一段'+icon('arrow'),'quiet',which===clips.length-1?'disabled':'')}</div></section>
+ <section class="card playlist"><div class="spread"><h2>选段</h2><small>5 期 · 12 段</small></div>${clips.map((s,i)=>btn('select',`<span>${time(s.time)}</span><div class="grow">${esc(s.title)}<small>${esc(shows[s.show].speaker)}</small></div>`,'track '+(i===which?'on':''),'data-i="'+i+'"')).join('')}</section></div>`
+}
+function discover(){
+ return header('发现','把正在想的问题，带去下一期播客。')+
+ `<div class="two">${D.chapters.map((e,i)=>`<section class="card feature"><div class="inline">${cover(3+i)}<div><small>${esc(e.name)} · 章节选听</small><h3>${esc(e.chapter.title)}</h3></div></div><p class="muted">${esc(e.title)}</p>${btn('lead',icon('play')+'从 '+time(e.chapter.time)+' 听起','jump','data-i="'+i+'"')}</section>`).join('')}</div>
+ <section class="related"><h2>还可以听什么？</h2><p class="muted">个人版从公开目录搜集的 60 集节目快照。这里按标题和栏目查找，节目介绍不计入 JD 依据。</p>
+ ${searchInput('term',term,'搜节目或主题，例如「用户研究」')}<div id="discovery">${discoveryList()}</div></section>`
+}
+function discoveryList(){
+ const pool=D.discovery.filter(e=>compact(e.title+e.show).includes(compact(term)))
+ return (pool.slice(0,shown).map(e=>`<div class="catalogline"><div class="grow"><small>${esc(e.show)}</small><h3>${esc(e.title)}</h3></div>${link(e.url,'节目原页')}</div>`).join('')||blank('这批节目里暂时没有找到。'))+(shown<pool.length?btn('more','再看一些 '+icon('down'),'outline more'):'')
+}
+function lead(i){
+ silence()
+ const e=D.chapters[i]
+ openSheet('补听 · '+esc(e.name),`<p class="cap">章节推荐 · 尚未计入依据</p><h3>${time(e.chapter.time)}　${esc(e.chapter.title)}</h3><p class="muted">${esc(e.title)}</p><audio class="leadAudio" controls preload="metadata"></audio><p id="leadMsg" class="muted">正在定位原音…</p><div class="sheetfoot">${btn('close',icon('back')+'返回','outline')}${link(e.url,'节目原页')}</div>`,'chapter')
+ const a=$('.leadAudio'),msg=$('#leadMsg')
+ a.onerror=()=>msg.textContent='此音源暂时无法读取，可以打开节目原页。'
+ a.onloadedmetadata=()=>{if(!modal.open||!a.isConnected)return;a.currentTime=e.chapter.time;msg.textContent='可以继续听前后文。';a.play().catch(()=>msg.textContent='点播放键开始收听。')}
+ a.src=e.audio;a.load()
+}
+function jdPage(){
+ return header('换一份 JD 试试','拆出工作任务，再去 12 段真实选段里找线索。','<a class="outline" href="#case">'+icon('back')+'回到示例</a>')+
+ `<section class="card jd"><div class="spread"><label for="raw"><strong>岗位描述或一个问题</strong></label>${btn('fill','填入滴滴原文')}</div>
+ <textarea id="raw" rows="6" maxlength="16000" placeholder="比如，怎么收集 Agent 运行轨迹，排查工作流在哪一步出错？">${esc(jdText)}</textarea><div class="spread"><small>网页按原文和索引词检索。输入只在当前页面处理，不调用模型。</small>${btn('parse','拆分并查找 '+icon('arrow'),'primary')}</div></section>
+ <div id="results">${parsedJD?jdResults():''}</div>`
+}
+function jdResults(){
+ const p=parsedJD
+ if(!p.duties.length)return blank('还没有找到可分析的职责，试试粘贴具体工作内容。')
+ const list=p.duties.map((d,i)=>{
+    const actions=d.actions.map(action=>({action,hit:rank(action,true)[0]}))
+    const candidates=[...new Set(actions.filter(x=>x.hit).map(x=>x.hit.i))]
+    return `<section class="card duty"><div class="eyebrow">职责 ${i+1}　·　${d.actions.length} 个动作</div>
+    <h3>${esc(d.text)}</h3><div class="evidence">${actions.map(x=>`<div><span>${esc(x.action)}</span>${x.hit?peek(x.hit.i):'<small>未找到线索</small>'}</div>`).join('')}</div>
+    ${candidates.length?'<small>关键词相近的原文 · 需要回听核对</small>'+candidates.map(k=>'<blockquote>'+quote(k)+'</blockquote>').join(''):'<p class="muted">本次没有找到具体线索，保留空白。</p>'}</section>`
+ }).join('')
+ const other=(name,items)=>items.length?'<details><summary>'+name+' · '+items.length+'</summary>'+items.map(v=>'<p>'+esc(v)+'</p>').join('')+'</details>':''
+ return `<section class="related"><span class="cap">本页即时拆分 · 关键词线索</span><h2>${esc(p.title||'拆分结果')}</h2><p>${p.duties.length} 条职责 · ${p.qualifications.length} 条资格 · ${p.notes.length} 条说明</p>${jdText.trim()===D.raw.trim()?'<div class="play-alert">这份 JD 还有一份之前保留的模型分析，可与下方关键词结果对照。'+btn('audit','看已保存的模型分析 '+icon('arrow'))+'</div>':''}${other('资格',p.qualifications)}${other('说明',p.notes)}${other('忽略的行',p.skipped)}</section>${list}`
+}
+
+const pages={case:casePage,listen:listenPage,library:library,discover,jd:jdPage}
+function render(){
+ const id=location.hash.slice(1)
+ route=Object.hasOwn(pages,id)?id:'case'
+ document.querySelectorAll('nav a').forEach(a=>{
+   if(a.hash==='#'+(route==='jd'?'case':route))a.setAttribute('aria-current','page')
+   else a.removeAttribute('aria-current')
+ })
+ main.innerHTML=pages[route]()
+ sync()
+}
+function go(id){if('#'+id===location.hash)changePage();else location.hash=id}
+function changePage(){
+ if(modal.open)closeSheet()
+ silence();audio.defaultPlaybackRate=audio.playbackRate=1;render();scrollTo(0,0)
+}
+history.scrollRestoration='manual'
+window.addEventListener('hashchange',changePage)
+document.addEventListener('input',e=>{
+ if(e.target.id==='query'){query=e.target.value;$('#library-results').innerHTML=libraryResults()}
+ if(e.target.id==='term'){term=e.target.value;shown=8;$('#discovery').innerHTML=discoveryList()}
+ if(e.target.id==='raw'){jdText=e.target.value;parsedJD=null;$('#results').innerHTML=''}
+})
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[href^="#"]')
+ if(link){event.preventDefault();go(link.hash.slice(1));return}
+ const b=event.target.closest('[data-do]')
+ if(!b||b.disabled)return
+ const a=b.dataset.do,i=Number(b.dataset.i)
+ if(['minus','plus','run','inspect','guess','fix','again','reset'].includes(a))return setShop(a,i)
+ if(a==='about'){silence();about()}
+ if(a==='close')closeSheet()
+ if(a==='audit'||a==='original'){silence();audit(a==='original')}
+ if(a==='pairs'){query='';scope=3;go('library')}
+ if(a==='memory'){query='收集 Agent 的运行轨迹';scope=0;go('library')}
+ if(a==='save'){
+   if(saved.has(i))saved.delete(i);else saved.add(i)
+   for(const el of document.querySelectorAll('.save[data-i="'+i+'"]'))el.outerHTML=saveBtn(i)
+   if(route==='library')$('#library-results').innerHTML=libraryResults()
+   flash(saved.has(i)?'已收藏到本次知识库':'已取消收藏')
+ }
+ if(a==='to-lab')$('#lab').scrollIntoView({block:'start'})
+ if(a==='toggle')toggleAudio(i)
+ if(a==='full'){
+   if(playing!==i||audio.error||!started||audio.currentTime>clips[i].end+1)startAudio(i,0,true)
+   else{stopAtEnd=false;audioMessage('已打开连续收听，可随时暂停。');audio.play().catch(()=>audioMessage('请点播放键继续。'))}
+ }
+ if(a==='peek')playSheet(i)
+ if(a==='lead')lead(i)
+ if(a==='speed'){const next=audio.playbackRate===1?1.25:audio.playbackRate===1.25?1.5:audio.playbackRate===1.5?2:1;audio.defaultPlaybackRate=audio.playbackRate=next;b.textContent=next+'×'}
+ if(['select','prev','next'].includes(a)){
+   const at=a==='select'?i:which+(a==='prev'?-1:1)
+   which=Math.min(clips.length-1,Math.max(0,at))
+   silence();render();audio.defaultPlaybackRate=audio.playbackRate=1;startAudio(which)
+   if(innerWidth<850)main.querySelector('.leading').scrollIntoView()
+   else $('.track.on')?.scrollIntoView({block:'nearest'})
+ }
+ if(a==='filter'){scope=i;$('#library-results').innerHTML=libraryResults()}
+ if(a==='more'){shown+=12;$('#discovery').innerHTML=discoveryList()}
+ if(a==='fill'){
+   if(jdText.trim()&&jdText!==D.raw&&!confirm('用滴滴原文替换当前内容？'))return
+   jdText=D.raw;parsedJD=null;$('#raw').value=jdText;$('#results').innerHTML=''
+ }
+ if(a==='parse'){
+   if(!jdText.trim()){flash('请先输入岗位描述或一个问题');$('#raw').focus();return}
+   parsedJD=parseJD(jdText)
+   $('#results').innerHTML=jdResults();$('#results').scrollIntoView({block:'start'})
+ }
+})
+render()
+
+</script></body></html>
