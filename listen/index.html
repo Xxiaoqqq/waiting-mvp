@@ -226,6 +226,31 @@ summary{font-size:15px;font-weight:570}
  @keyframes up{0%{opacity:.12;transform:translateY(5px)}100%{opacity:1;transform:translateY(0)}}
  dialog[open],.trace,.proof,.success,.warn{animation:up .18s ease-out}
 }
+.read-text .word{display:inline;font:inherit;color:var(--blue);cursor:pointer;text-decoration:underline dotted #8792ff;text-underline-offset:.21em;overflow-wrap:anywhere}
+.read-text .word.again{color:inherit;text-decoration:none}
+.read-text .word:hover,.read-text .word[aria-expanded=true]{background:var(--pale);border-radius:4px;color:var(--blue)}
+.read-text mark{padding-inline:0}
+.word-tools{margin:10px 0 5px;flex-wrap:wrap;gap:3px 10px}
+.word-tools small{font-size:12px}
+.gloss{position:fixed;width:min(285px,calc(100vw - 20px));max-height:calc(100dvh - 98px);overflow:auto;overscroll-behavior:contain;background:white;padding:14px 16px;border:1px solid #dce2fe;border-radius:16px;z-index:12;box-shadow:0 12px 34px #19249020,0 2px 6px #1522870a;overflow-wrap:anywhere;text-align:left}
+.gloss strong{color:var(--blue);font-size:16px}
+.gloss .bare{width:28px;height:28px;margin:-5px -6px -4px 0}
+.gloss .bare svg{width:16px;height:16px}
+.gloss p{font-size:14px;line-height:1.65;margin:7px 0;color:#252b45}
+.gloss .english{font-size:13px;margin-top:2px;color:#566182}
+.gloss small{font-size:12px}
+.gloss .meaning{font-size:14px;margin-top:3px;font-weight:600}
+.gloss .link{margin:4px 0 -5px}
+.gloss input{padding:7px 9px;font-size:14px;background:#f4f6fc;border-radius:8px;width:100%;margin:10px 0}
+.word-options{display:flex;flex-wrap:wrap;max-height:min(32dvh,214px);overflow:auto;gap:5px}
+.term-chip{border-radius:8px;font-size:13px;padding:5px 8px;background:#f3f5fc;color:#404c93}
+.term-chip.nearby,.term-chip:hover{background:#e8ebff;color:var(--blue)}
+.read-demo+.fine{margin:18px 0}
+#draft-preview{margin-top:18px}
+#draft-preview .read-text{white-space:pre-wrap;line-height:1.85;font-size:17px;max-height:55dvh;overflow:auto;margin:14px 0;overflow-wrap:anywhere}
+.read-demo .card{align-self:start}
+@media(max-width:550px){.gloss input{font-size:16px}.listenlayout .player blockquote{font-size:17px}.word-tools small{font-size:12px}}
+
 </style></head>
 <body>
 <header><div class="mast shell"><a class="brand" href="#case" aria-label="听见之后 · 案例首页"><svg viewBox="0 0 34 34" width="32" height="32"><path d="M3 15v5M10 8v18M17 3v28M24 9v16M31 14v6" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round"/></svg>听见之后</a><nav aria-label="主导航"></nav><button class="about" data-do="about">设计与验证 <span>↗</span></button></div></header>
@@ -235,7 +260,7 @@ summary{font-size:15px;font-weight:570}
 <div id="status" role="status" aria-live="polite"></div>
 <script>
 'use strict';
-const D={"shows":[{"name":"十字路口","speaker":"Kevin Ding","subject":"当 Agent 真正进入生产环境","color":"blue","audio":"https://media.xyzcdn.net/60502e253c92d4f62c2a9577/lsQ-rKE8nfRBI5xaLGst3A8uncfD.m4a","url":"https://www.xiaoyuzhoufm.com/episode/6a90fc5e1352af56ff3d48af","title":"AI 下半场，不会只剩一个超级模型｜对谈 Kevin Ding：Pyromind 创始人/CEO"},{"name":"42章经","speaker":"浩哲","subject":"从投资决策到行动","color":"mint","audio":"https://media.xyzcdn.net/648b0b641c48983391a63f98/luZ0EizpK9v3NZ94IuUtP1Z9Xj25.m4a","url":"https://www.xiaoyuzhoufm.com/episode/6ab71039195d838e2aea294a","title":"AI Trading —— 决策便宜，行动很贵"},{"name":"42章经","speaker":"逯雨鑫","subject":"用小预算训练模型","color":"peach","audio":"https://dts-api.xiaoyuzhoufm.com/track/648b0b641c48983391a63f98/6a8ed6e7ef65145dfcc5d249/media.xyzcdn.net/648b0b641c48983391a63f98/lpXxRnwDHgNSrxuyHrfrv5t1lOjT.m4a","url":"https://www.xiaoyuzhoufm.com/episode/6a8ed6e7ef65145dfcc5d249","title":"一个人、两周、数百美元，如何训出登顶 Hugging Face 的模型 | 对谈研究员逯雨鑫"},{"name":"42章经","speaker":"Albert","subject":"从自己用到有人付费","color":"violet","audio":"https://media.xyzcdn.net/648b0b641c48983391a63f98/ltgaLbpl0P41D33VvSBACZqrCBdI.m4a","url":"https://www.xiaoyuzhoufm.com/episode/6a059d321b7bd50295257a5e","title":"当软件容易被创作，新时代的产品长什么样？"},{"name":"42章经","speaker":"曲凯","subject":"再看 AI 产品的需求","color":"amber","audio":"https://dts-api.xiaoyuzhoufm.com/track/648b0b641c48983391a63f98/6a5b98a66356eb2d9be4ad2c/media.xyzcdn.net/648b0b641c48983391a63f98/lgTuy-EszlCI5YaGUocYNdIgwmLX.m4a","url":"https://www.xiaoyuzhoufm.com/episode/6a5b98a66356eb2d9be4ad2c","title":"AI 发展了 4 年，把应用发展没了？｜AI 年中复盘"}],"clips":[{"show":0,"time":477.4,"end":500.84,"text":"EchoMind 这款产品，则是把刚才所说的整个 RSI 流程都包在背后。我们对用户透出的是一个 Proxy，也就是一个代理 URL。这个 URL 只要插入到某个 Agent 里面，就可以源源不断地抓取 Agent 的运行轨迹，形成一个相对整齐的数据集。","title":"怎么查出 Agent 在哪一步出错？","anchor":"抓取 Agent 的运行轨迹","terms":"收集 日志 智能体 失败 排查 工作流 工具调用 追踪 执行过程","take":"保留每一步的输入和输出，回头找第一次出现偏差的地方。"},{"show":0,"time":558.8,"end":575.32,"text":"第二个指标是，工业场景除了数据丰富之外，企业自己对精益生产有明确的定义。这样一来，收集上来的数据往往已经有相对明确的好坏标签，标注问题天然就被解决了。","title":"谁来定义一个结果的好坏？","anchor":"明确的好坏标签","terms":"判断标准 标注 样本 质量 验收","take":"先弄清业务里谁能判定好坏，再选可以复用的历史样本。"},{"show":1,"time":769.82,"end":778.1,"text":"区别更多在于我们刚才提到的可审计、可验证，以及能够重新运行的一整套流程。","title":"同一笔操作，能重新跑一遍吗？","anchor":"可审计、可验证","terms":"重跑 回放 可复现 审计 操作记录","take":"保留初始状态和操作记录，方便重新执行并对照结果。"},{"show":2,"time":1185.3,"end":1203.26,"text":"所以我觉得，关注大家真实的使用情况，比锚定 benchmark 更重要。当然，对于很多 AI 公司来说，benchmark 只是一次考试，他们的目标和大众、应用公司的目标其实完全不同。","title":"跑分很高，用户真的用得上吗？","anchor":"关注大家真实的使用情况","terms":"真实场景 评测 效果 用户行为 模型评估 跑分","take":"选一个真实使用情境，检查工具有没有把那件事做好。"},{"show":0,"time":2911.38,"end":2924.44,"text":"这个认可的 MLS 衡量基准，可以看它在生产场景里是不是真的解决了一些固定问题，而不只是 benchmark。毕竟这是我们长期关注的方向。","title":"怎样判断模型在生产环境里有用？","anchor":"解决了一些固定问题","terms":"业务价值 模型评测 评估 真实任务 benchmark","take":"围绕固定问题持续复查，确认模型在真实环境中的表现。"},{"show":3,"time":210.04,"end":223.28,"text":"我觉得要服务市场上的用户，还是有很多挑战和难度的，包括运营、增长这些问题。但是如果只是服务我们自己内部遇到的小问题，我觉得现在是很容易的。","title":"内部好用，能直接做成生意吗？","anchor":"运营、增长这些问题","terms":"产品 商业化 付费 外部用户 市场 增长 变现 收费","take":"分开评估内部使用和对外服务，后者还要验证获客与运营。"},{"show":0,"time":575.32,"end":585.64,"text":"与此同时，毕竟这还是一个商业行为，我们还要衡量 ROI。三个条件都满足的工业客户，可能就是比较好的客户画像。","title":"哪些客户值得先投入？","anchor":"衡量 ROI","terms":"商业化 投入产出 回报 成本 客户筛选","take":"除了技术可行性，还需核对客户能否获得相应回报。"},{"show":0,"time":401.94,"end":429.68,"text":"到了第二期，我们把 GUI 方向的奖励做出来之后，发现这个 loop 其实可以自动化地跑起来。只要末端部署的 Agent 能够源源不断地收集用户在真实环境下的反馈，我们就可以让它自主循环起来。所以第二期我们就把 EchoMind 这个产品推给了他。","title":"怎么用真实反馈改进 Agent？","anchor":"收集用户在真实环境下的反馈","terms":"用户反馈 迭代 闭环 数据回流 智能体","take":"先问部署后的产品能留下什么反馈，才有下一轮改进的依据。"},{"show":1,"time":183.24,"end":200.34,"text":"所以，如果作为一个开源项目，想让更多人用起来，我觉得就需要辅助用户进行主观投资，把 AI 的研究变成他能够讲清楚的理由：这家公司的现金流怎么样，催化剂是什么，风险在哪里。最后是否采取行动，还是由他自己决定。","title":"AI 给了建议，人凭什么相信？","anchor":"能够讲清楚的理由","terms":"可解释性 决策依据 人工判断 投资 风险","take":"把建议拆成当事人能讲清楚、也能反驳的理由。"},{"show":3,"time":443.7,"end":462.9,"text":"感受 AI 逐渐变强的过程。我们没有什么积累，也不能说完全没有积累。更多的积累还是在于，能不能把基建做好，让每个人都能快速做一个产品、快速实现自己的想法，快速利用 coding agent 在生产环节中提效。","title":"个人开发者需要怎样的基础工具？","anchor":"快速实现自己的想法","terms":"开发效率 编程 提效 软件创作 原型","take":"检查工具能否缩短从一个想法到做出原型的时间。"},{"show":4,"time":113.52,"end":130.76,"text":"而且我记得 2024 年 4 月 GPT-4o 发布的时候，其实市场的反应挺一般的，大家都觉得好像这个模型没有什么特别大的进步。当然今天我们回头看，才知道 4o 对开启推理和 Agent 具有跨时代的意义。","title":"发布时的反应能代表长期价值吗？","anchor":"市场的反应挺一般","terms":"模型 发布 市场反应 产品演变","take":"同时保留发布时的反馈和后来出现的用途，两者可以很不同。"},{"show":0,"time":644.34,"end":657.3,"text":"初次进入时，我们需要理解客户场景里的数据、知识和评价基准，同时把我们自己的奖励 Agent 或 Reward Model 适配到这个场景上，这个过程比较花时间。","title":"进入一个新场景，先核对什么？","anchor":"数据、知识和评价基准","terms":"业务场景 基准 评测 适配 客户","take":"先了解场景已有的数据和评价基准，再估计适配工作量。"}],"discovery":[{"title":"Vol.35 和一线AI产品经理聊聊：评测、商业化与入行","show":"灰度上线","url":"https://podcasts.apple.com/cn/podcast/vol-35-%E5%92%8C%E4%B8%80%E7%BA%BFai%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86%E8%81%8A%E8%81%8A-%E8%AF%84%E6%B5%8B-%E5%95%86%E4%B8%9A%E5%8C%96%E4%B8%8E%E5%85%A5%E8%A1%8C/id1608769205?i=1000805193584&uo=4"},{"title":"53. 赵莉：服务腾讯15年，这家用户研究公司的创始人开始用AI做高质量用户访谈","show":"灯下白 AI真人访谈节目","url":"https://podcasts.apple.com/cn/podcast/53-%E8%B5%B5%E8%8E%89-%E6%9C%8D%E5%8A%A1%E8%85%BE%E8%AE%AF15%E5%B9%B4-%E8%BF%99%E5%AE%B6%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E5%85%AC%E5%8F%B8%E7%9A%84%E5%88%9B%E5%A7%8B%E4%BA%BA%E5%BC%80%E5%A7%8B%E7%94%A8ai%E5%81%9A%E9%AB%98%E8%B4%A8%E9%87%8F%E7%94%A8%E6%88%B7%E8%AE%BF%E8%B0%88/id1883429226?i=1000788811341&uo=4"},{"title":"对话Eva：从剪映，AI初创，到硬件品牌，软硬件出海拼什么？","show":"出海两面谈","url":"https://www.xiaoyuzhoufm.com/episode/6b1ac13e1cf81347ed8c02d0"},{"title":"做商业访谈需要专业与理性 那咱们把机器关了聊聊人与心","show":"井户端会议","url":"https://www.xiaoyuzhoufm.com/episode/6712b175db2cf827574615da"},{"title":"2025.10.15 | 像素级自监督ViT刷新生成基准；多智能体评测网文翻译新标尺","show":"HuggingFace 每日AI论文速递","url":"https://www.xiaoyuzhoufm.com/episode/68efc5e92265473020b0cdbe"},{"title":"那些年的 SaaS 创业者，今天怎么样了？ | 对谈订单来了创始人爱翔","show":"42章经","url":"https://www.xiaoyuzhoufm.com/episode/6b1aae398b841ef58e5ea55a"},{"title":"160. 齐俊元第二次创业的4小时访谈：洁癖、赛车、最乖的和最叛逆的、Personal Agent爆发脉络和新的网络","show":"张小珺Jùn｜商业访谈录","url":"https://www.xiaoyuzhoufm.com/episode/6b1ac8891cf81347ed8c0e05"},{"title":"OpenAI 与 Anthropic 罕见联手预警之后：AI 安全是一门好生意吗？｜对话戴嘉润","show":"十字路口Crossing","url":"https://www.xiaoyuzhoufm.com/episode/6b1e858a8b841ef58e62a960"},{"title":"NO.04 用户研究不只是数据的堆砌，更是对人性的理解与尊重。","show":"文科毕业后","url":"https://www.xiaoyuzhoufm.com/episode/68da3aea522b40626ccf1406"},{"title":"中国品牌出海，卖得越好越没底？安全感到底从哪来？| Vol.153 和蓝标聊聊出海营销新解法","show":"温柔一刀","url":"https://www.xiaoyuzhoufm.com/episode/6b1ab3f51cf81347ed8bea85"},{"title":"【第668期】Agents’ Last Exam：工业级通用AI智能体评测基准","show":"Seventy3","url":"https://www.xiaoyuzhoufm.com/episode/6a682bb3b581962ce2bc9550"},{"title":"EP50｜AI产品成败关键：如何评估AI产品表现","show":"硅谷声研所","url":"https://www.xiaoyuzhoufm.com/episode/69c149f45058f5000ce06ecd"},{"title":"#8 串台 | 北大毕业，在大厂和外企做了15年用户研究后，转型为职业占星师：聊职场转型与人生选择","show":"裂隙燃光","url":"https://www.xiaoyuzhoufm.com/episode/65d5e6163af97665af21df3f"},{"title":"一家风电公司开始收集海洋声音，出海品牌还能这么讲故事？","show":"东西聊东西 | 出海营销","url":"https://www.xiaoyuzhoufm.com/episode/6afcece2fe62f8f52c4ccd84"},{"title":"EP204 · 淘宝校准线上评测、Anthropic 解耦智能体、Meta 利用闲置推理","show":"BestBlogs","url":"https://www.xiaoyuzhoufm.com/episode/6acd68e6195d838e2af0e780"},{"title":"对话YouMind增长工程师：AI产品增长和PH打榜的实战经验","show":"AI Odyssey","url":"https://www.xiaoyuzhoufm.com/episode/69bac706690ca3160f3bac09"},{"title":"Vol.7 UX设计师做用户研究时的八百个心眼子","show":"Design Click 设计点","url":"https://www.xiaoyuzhoufm.com/episode/6467a60f53a5e5ea1486cc1a"},{"title":"当出海营销公司有了 CTO：AI 能做什么，人的价值在哪里？","show":"出海合伙人","url":"https://podcasts.apple.com/cn/podcast/%E5%BD%93%E5%87%BA%E6%B5%B7%E8%90%A5%E9%94%80%E5%85%AC%E5%8F%B8%E6%9C%89%E4%BA%86-cto-ai-%E8%83%BD%E5%81%9A%E4%BB%80%E4%B9%88-%E4%BA%BA%E7%9A%84%E4%BB%B7%E5%80%BC%E5%9C%A8%E5%93%AA%E9%87%8C/id1675433286?i=1000800695500&uo=4"},{"title":"27.如何让「用户研究」助力决策及创新？｜通用技能","show":"落羽敬斋 | 设计师的日常","url":"https://www.xiaoyuzhoufm.com/episode/642c3a7a9361a4e7c3a8dc9c"},{"title":"12. 出海机会很多，但你手里有什么牌？","show":"出海创业现场","url":"https://www.xiaoyuzhoufm.com/episode/6ae08decc96c8942ec131cd7"},{"title":"36.「访谈」对话AI产品经理Zara：没有技术背景如何抓住AI时代机遇","show":"职场药丸","url":"https://podcasts.apple.com/cn/podcast/36-%E8%AE%BF%E8%B0%88-%E5%AF%B9%E8%AF%9Dai%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86zara-%E6%B2%A1%E6%9C%89%E6%8A%80%E6%9C%AF%E8%83%8C%E6%99%AF%E5%A6%82%E4%BD%95%E6%8A%93%E4%BD%8Fai%E6%97%B6%E4%BB%A3%E6%9C%BA%E9%81%87/id1542373285?i=1000703401717&uo=4"},{"title":"11 | 从用户研究的视角看相亲，仿佛在聊一种很新的天【三脚猫青年】","show":"三脚猫青年","url":"https://www.xiaoyuzhoufm.com/episode/63fc7e8ce6c6bfd55a077492"},{"title":"EP23 吴晓波谈出海：注意力稀缺的时代，如何让消费者多看你两秒？","show":"跨海电波","url":"https://www.xiaoyuzhoufm.com/episode/6ad0a7b70e4e410a05bd5fd1"},{"title":"一个AI产品的非典型成长：Chat2API幕后揭秘","show":"产品二姐的AGI产品经理手册","url":"https://www.xiaoyuzhoufm.com/episode/677f97411962f0b751825f67"},{"title":"13. 马晴燕：在医院工作的人类学家，电子医疗产品与用户研究","show":"辟客 EPICLE","url":"https://www.xiaoyuzhoufm.com/episode/62e42d6e88a3150c3ae351ab"},{"title":"79. 不止“卖货”：出海平台如何成为品牌全球化“新基建”？","show":"出海进行时","url":"https://www.xiaoyuzhoufm.com/episode/69e6138b1d989496e713102e"},{"title":"对话产品二姐：AI产品经理怎么做产品","show":"AI炼金术","url":"https://podcasts.apple.com/cn/podcast/%E5%AF%B9%E8%AF%9D%E4%BA%A7%E5%93%81%E4%BA%8C%E5%A7%90-ai%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86%E6%80%8E%E4%B9%88%E5%81%9A%E4%BA%A7%E5%93%81/id1671502201?i=1000663315144&uo=4"},{"title":"E14 对话“机械Boy”：国产自主品牌车企，如何做用户研究","show":"不止投资","url":"https://podcasts.apple.com/cn/podcast/e14-%E5%AF%B9%E8%AF%9D-%E6%9C%BA%E6%A2%B0boy-%E5%9B%BD%E4%BA%A7%E8%87%AA%E4%B8%BB%E5%93%81%E7%89%8C%E8%BD%A6%E4%BC%81-%E5%A6%82%E4%BD%95%E5%81%9A%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6/id1559366741?i=1000547205650&uo=4"},{"title":"如何打造高溢价出海品牌？","show":"一人出海播客","url":"https://www.xiaoyuzhoufm.com/episode/697fc583b4be4c149b85da6c"},{"title":"Vol.13 你的用户到底要什么？资深用户研究师有话说","show":"一窍不通","url":"https://podcasts.apple.com/cn/podcast/vol-13-%E4%BD%A0%E7%9A%84%E7%94%A8%E6%88%B7%E5%88%B0%E5%BA%95%E8%A6%81%E4%BB%80%E4%B9%88-%E8%B5%84%E6%B7%B1%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E5%B8%88%E6%9C%89%E8%AF%9D%E8%AF%B4/id1557919155?i=1000787763569&uo=4"},{"title":"AI产品经理之路：Prompt是新时代的SQL？","show":"AI产品经理之路","url":"https://podcasts.apple.com/cn/podcast/ai%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86%E4%B9%8B%E8%B7%AF-prompt%E6%98%AF%E6%96%B0%E6%97%B6%E4%BB%A3%E7%9A%84sql/id1827384710?i=1000731404132&uo=4"},{"title":"EP05. 从机器人中理解人，在剧场之中寻找光：用户研究&戏剧创作者Rachel","show":"非做不可 | FeMake It","url":"https://www.xiaoyuzhoufm.com/episode/685a4ab42a38b4d9793fc59c"},{"title":"对话前字节跳动用户研究员王默默——从用户行为角度解剖体育饭圈","show":"体育产业独立评论","url":"https://podcasts.apple.com/cn/podcast/%E5%AF%B9%E8%AF%9D%E5%89%8D%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E5%91%98%E7%8E%8B%E9%BB%98%E9%BB%98-%E4%BB%8E%E7%94%A8%E6%88%B7%E8%A1%8C%E4%B8%BA%E8%A7%92%E5%BA%A6%E8%A7%A3%E5%89%96%E4%BD%93%E8%82%B2%E9%A5%AD%E5%9C%88/id1549450182?i=1000706663169&uo=4"},{"title":"20-创新的价值与用户研究的挑战深度剖析 -创研0112直播切片","show":"创研说 第二季","url":"https://podcasts.apple.com/cn/podcast/20-%E5%88%9B%E6%96%B0%E7%9A%84%E4%BB%B7%E5%80%BC%E4%B8%8E%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E7%9A%84%E6%8C%91%E6%88%98%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90-%E5%88%9B%E7%A0%940112%E7%9B%B4%E6%92%AD%E5%88%87%E7%89%87/id1330880931?i=1000698572403&uo=4"},{"title":"每周出海机会Top10｜2026年12月7日–13日","show":"出海要闻速递","url":"https://www.xiaoyuzhoufm.com/episode/6b1fa3af1cf81347ed91677a"},{"title":"每日AI产品解析#4-40倍收入增长！Paraform凭什么成为AI产品黑马？","show":"每日AI产品解析","url":"https://www.xiaoyuzhoufm.com/episode/6875085760f8f77d40796254"},{"title":"27. 换方向，过去的积累就白费了吗？从生物学、风投到出海求职","show":"义乌听见","url":"https://www.xiaoyuzhoufm.com/episode/6ad9cd11c96c8942ec109bbf"},{"title":"OpenAI 秋季或将推出新 AI 产品，农夫山泉饮用水收入下滑","show":"声动早咖啡","url":"https://podcasts.apple.com/cn/podcast/openai-%E7%A7%8B%E5%AD%A3%E6%88%96%E5%B0%86%E6%8E%A8%E5%87%BA%E6%96%B0-ai-%E4%BA%A7%E5%93%81-%E5%86%9C%E5%A4%AB%E5%B1%B1%E6%B3%89%E9%A5%AE%E7%94%A8%E6%B0%B4%E6%94%B6%E5%85%A5%E4%B8%8B%E6%BB%91/id1573189055?i=1000740989096&uo=4"},{"title":"我们如何从用户研究中获得对产品设计的启发？","show":"时尚商业问题深度讨论（免费） | 冷芸时尚圈","url":"https://podcasts.apple.com/cn/podcast/%E6%88%91%E4%BB%AC%E5%A6%82%E4%BD%95%E4%BB%8E%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E4%B8%AD%E8%8E%B7%E5%BE%97%E5%AF%B9%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1%E7%9A%84%E5%90%AF%E5%8F%91/id1548952374?i=1000598024098&uo=4"},{"title":"39.Dynabridge 姚遥、Yasen | 让中国品牌真正打入欧美市场","show":"EqualOcean出海全球化会客厅","url":"https://www.xiaoyuzhoufm.com/episode/6b1fb8c78b841ef58e644e36"},{"title":"第1讲：AI不是科幻片","show":"AI产品实战20讲：普通人的AI提效课","url":"https://podcasts.apple.com/cn/podcast/%E7%AC%AC1%E8%AE%B2-ai%E4%B8%8D%E6%98%AF%E7%A7%91%E5%B9%BB%E7%89%87/id6813115559?i=1000790371326&uo=4"},{"title":"vol.28 用户研究：厚脸皮的市场狙击手|有点正经","show":"瞎吵吵-zone time","url":"https://podcasts.apple.com/cn/podcast/vol-28-%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6-%E5%8E%9A%E8%84%B8%E7%9A%AE%E7%9A%84%E5%B8%82%E5%9C%BA%E7%8B%99%E5%87%BB%E6%89%8B-%E6%9C%89%E7%82%B9%E6%AD%A3%E7%BB%8F/id1576299578?i=1000566613041&uo=4"},{"title":"The Xiaomi Playbook: Anatomy of a Successful Case in US Courts","show":"GanBei干杯-高端商业访谈","url":"https://podcasts.apple.com/cn/podcast/the-xiaomi-playbook-anatomy-of-a-successful-case/id1523403762?i=1000667665927&uo=4"},{"title":"第004期：互联网公司的用户研究是怎样的一种体验","show":"Robust: 程序员的 TALK PLACE","url":"https://podcasts.apple.com/cn/podcast/%E7%AC%AC004%E6%9C%9F-%E4%BA%92%E8%81%94%E7%BD%91%E5%85%AC%E5%8F%B8%E7%9A%84%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E6%98%AF%E6%80%8E%E6%A0%B7%E7%9A%84%E4%B8%80%E7%A7%8D%E4%BD%93%E9%AA%8C/id1502792444?i=1000665998752&uo=4"},{"title":"76. 一个邀请码炒到15万！Manus刷屏 中国AI再突破","show":"AI产品观察","url":"https://www.xiaoyuzhoufm.com/episode/67c98c02e924d4525abd75b1"},{"title":"UXFM | 用户研究工作流程","show":"UXFM | 设计电台","url":"https://podcasts.apple.com/cn/podcast/uxfm-%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B/id1492214201?i=1000667545697&uo=4"},{"title":"#23：用户研究的落幕","show":"infoier | 设计乘数","url":"https://podcasts.apple.com/cn/podcast/23-%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E7%9A%84%E8%90%BD%E5%B9%95/id1255742135?i=1000576928510&uo=4"},{"title":"腾讯用户研究方法论——首付游产品合伙人·王梦溪","show":"【新媒体运营】运营、增粉、转化、活动、案例","url":"https://podcasts.apple.com/cn/podcast/%E8%85%BE%E8%AE%AF%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95%E8%AE%BA-%E9%A6%96%E4%BB%98%E6%B8%B8%E4%BA%A7%E5%93%81%E5%90%88%E4%BC%99%E4%BA%BA-%E7%8E%8B%E6%A2%A6%E6%BA%AA/id1101569609?i=1000667266709&uo=4"},{"title":"S02-38.用户研究到底在干啥？（嘉宾：用研）","show":"波仔/明姨","url":"https://podcasts.apple.com/cn/podcast/s02-38-%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E5%88%B0%E5%BA%95%E5%9C%A8%E5%B9%B2%E5%95%A5-%E5%98%89%E5%AE%BE-%E7%94%A8%E7%A0%94/id892274432?i=1000339933602&uo=4"},{"title":"67. 对世界抱有健康的怀疑精神 （赵璇 · Robinhood 高级用户体验研究员）","show":"UX Coffee 设计咖","url":"https://podcasts.apple.com/cn/podcast/67-%E5%AF%B9%E4%B8%96%E7%95%8C%E6%8A%B1%E6%9C%89%E5%81%A5%E5%BA%B7%E7%9A%84%E6%80%80%E7%96%91%E7%B2%BE%E7%A5%9E-%E8%B5%B5%E7%92%87-robinhood-%E9%AB%98%E7%BA%A7%E7%94%A8%E6%88%B7%E4%BD%93%E9%AA%8C%E7%A0%94%E7%A9%B6%E5%91%98/id1099551615?i=1000626521030&uo=4"},{"title":"389 小红书男性用户增长研究","show":"严肃喧哗","url":"https://www.xiaoyuzhoufm.com/episode/6a85baa0ef65145dfcc22803"},{"title":"Vol.221 大单品小心“人群定位”陷阱：越细分、越难卖！如何落地大单品用户策略？|HBG大单品体系化100讲","show":"HBG品牌增长研究院","url":"https://www.xiaoyuzhoufm.com/episode/6988140f66e2c30377621970"},{"title":"一个普通人，零经验做跨境电商，第一步到底该做什么？","show":"杜克出海|Duke International","url":"https://podcasts.apple.com/cn/podcast/%E4%B8%80%E4%B8%AA%E6%99%AE%E9%80%9A%E4%BA%BA-%E9%9B%B6%E7%BB%8F%E9%AA%8C%E5%81%9A%E8%B7%A8%E5%A2%83%E7%94%B5%E5%95%86-%E7%AC%AC%E4%B8%80%E6%AD%A5%E5%88%B0%E5%BA%95%E8%AF%A5%E5%81%9A%E4%BB%80%E4%B9%88/id1859558875?i=1000801545513&uo=4"},{"title":"157. 复盘Personal Agent集体诞生背后：和蔡伟聊AI产品史、需求真伪、入口与未来想象","show":"张小珺Jùn｜商业访谈录","url":"https://www.xiaoyuzhoufm.com/episode/6afd12c6a4a79edf137afd61"},{"title":"佛经倒着读，遍地是需求｜对谈 Raphael AI 创始人刘小排","show":"42章经","url":"https://www.xiaoyuzhoufm.com/episode/6b07e403d234c4df1007d91e"},{"title":"159. 对数学家邓煜的3小时访谈：你会是最后的“纯人类”菲尔兹奖得主吗？我想恐怕是的","show":"张小珺Jùn｜商业访谈录","url":"https://www.xiaoyuzhoufm.com/episode/6b0b07524f8498e1dc57b4d1"},{"title":"【年终复盘④】对话卡兹克：伟大的乐趣、惊魂的三天、特别的十个瞬间","show":"十字路口Crossing","url":"https://www.xiaoyuzhoufm.com/episode/6b1105341cf81347ed7f857a"},{"title":"中美 AI 创投的真实差异｜对谈 Leonis Capital 合伙人 Jenny","show":"42章经","url":"https://www.xiaoyuzhoufm.com/episode/694e181744647f77684bb4f1"},{"title":"「热爱一个行业15年的理由是什么？」｜对谈汪天凡：我要投真正的快乐、投最纯的愿景、投人性的光辉【公路播客】","show":"十字路口Crossing","url":"https://www.xiaoyuzhoufm.com/episode/6a6eb9e71b5e24969ce77ab5"},{"title":"2026.08.18 | 智能体化评测让世界模型可诊断；多模态三维生成仍有瓶颈","show":"HuggingFace 每日AI论文速递","url":"https://www.xiaoyuzhoufm.com/episode/6a8461b38156bf33621a593c"}],"chapters":[{"name":"硅谷101","url":"https://www.xiaoyuzhoufm.com/episode/6ac821ae848a38b151b0d593","audio":"https://media.xyzcdn.net/5e5c52c9418a84a04625e6cc/ljALJ_GM_fRJQDGty6_5_SS08cQg.mp3","title":"E255｜模型越来越强，为什么用户没感觉？再访阿里国际站总裁张阔","chapter":{"time":1229,"title":"用真实经营任务做评测"}},{"name":"灯下白","url":"https://www.xiaoyuzhoufm.com/episode/6aa24fbc9d3264778166f4da","audio":"https://media.xyzcdn.net/69a44f5aa19c08db64bbd8a7/ltOa6ssM2VPva1vZRKPrSFtjJ4ti.m4a","title":"53. 赵莉：服务腾讯15年，这家用户研究公司的创始人开始用AI做高质量用户访谈","chapter":{"time":3314,"title":"印尼的设备与游戏测试"}}],"rows":[{"id":"d1","text":"参与菜单 Agent研究。 围绕商家通过对话创建和修改菜单的场景，梳理从需求提交、信息补全、商家确认到执行反馈的流程，与产品、研发一起推进原型验证、试点和上线；","coverage":[{"action":"参与菜单 Agent研究","level":"empty","gap":"暂未找到具体依据。"},{"action":"围绕商家通过对话创建和修改菜单的场景，梳理从需求提交、信息补全、商家确认到执行反馈的流程","level":"partial","gap":"只提供其中一个可借用的步骤，仍需核实具体执行条件。"},{"action":"与产品、研发一起推进原型验证、试点和上线","level":"empty","gap":"暂未找到具体依据。"}],"queries":["如何设计一个能覆盖商家常见菜单修改场景的对话流程验证方案？","在商家端通过对话提交菜单需求时，如何通过用户测试发现信息遗漏或理解偏差？","当商家通过自然语言表达菜单变更时，系统如何判断意图是否准确并避免误操作？","在试点阶段，如何通过小范围用户反馈快速识别对话式菜单创建中的关键卡点？","如何在菜单Agent中实现需求反馈的自动标签化？","这一步能借用哪些前提或核查做法？围绕商家通过对话创建和修改菜单的场景，梳理从需求提交、信息补全、商家确认到执行反馈的流程"],"rounds":3,"cards":[{"i":0,"action":"围绕商家通过对话创建和修改菜单的场景，梳理从需求提交、信息补全、商家确认到执行反馈的流程","use":"检查 Agent 运行轨迹是否能反映从需求提交到执行反馈的全流程问题节点","level":"partial"}]},{"id":"d2","text":"用 AI 工具分析一线案例，把商家诉求转化为产品需求。 快速梳理商家反馈和建菜、改菜工单，识别高频需求与异常场景，明确 Agent 需要收集哪些信息、遵循哪些业务规则，以及什么情况下需要转人工；","coverage":[{"action":"用 AI 工具分析一线案例","level":"empty","gap":"暂未找到具体依据。"},{"action":"把商家诉求转化为产品需求","level":"empty","gap":"暂未找到具体依据。"},{"action":"快速梳理商家反馈和建菜、改菜工单","level":"empty","gap":"暂未找到具体依据。"},{"action":"识别高频需求与异常场景","level":"empty","gap":"暂未找到具体依据。"},{"action":"明确 Agent 需要收集哪些信息、遵循哪些业务规则，以及什么情况下需要转人工","level":"empty","gap":"暂未找到具体依据。"}],"queries":["如何在每天处理300条商家反馈时，通过标签化分类和频率统计快速识别出高频需求与异常场景？","当商家反馈涉及多个业务环节时，如何设计一个可复用的检查清单来确保信息采集完整且符合业务规则？","在跨部门协作中，如何判断一个需求是否需要转人工处理，避免自动化流程误判？","当面对不同区域商家的差异化诉求时，如何建立一套通用的场景识别模型来发现潜在的系统盲区？","这一步能借用哪些前提或核查做法？明确 Agent 需要收集哪些信息、遵循哪些业务规则，以及什么情况下需要转人工"],"rounds":2,"cards":[]},{"id":"d3","text":"搭建和迭代 Agent 原型。 编写和调试提示词，编排工作流，接入业务工具或接口，将原型部署到测试环境。用真实案例验证任务完成率和执行准确率，分析失败原因并推动改进；","coverage":[{"action":"搭建和迭代 Agent 原型","level":"empty","gap":"暂未找到具体依据。"},{"action":"编写和调试提示词","level":"empty","gap":"暂未找到具体依据。"},{"action":"编排工作流","level":"partial","gap":"只提供其中一个可借用的步骤，仍需核实具体执行条件。"},{"action":"接入业务工具或接口","level":"empty","gap":"暂未找到具体依据。"},{"action":"将原型部署到测试环境","level":"empty","gap":"暂未找到具体依据。"},{"action":"用真实案例验证任务完成率和执行准确率","level":"empty","gap":"暂未找到具体依据。"},{"action":"分析失败原因","level":"empty","gap":"暂未找到具体依据。"},{"action":"推动改进","level":"empty","gap":"暂未找到具体依据。"}],"queries":["如何通过小范围真实任务测试验证 Agent 原型的任务完成率和执行准确率？","在没有明确业务反馈的情况下，如何设计检查点来发现工作流中的关键执行断点？","当多工具调用出现错误时，如何通过日志链路追踪定位接口调用失败的根源？","如何在跨团队协作中建立统一的失败案例归因机制以推动流程优化？","这一步能借用哪些前提或核查做法？用真实案例验证任务完成率和执行准确率"],"rounds":2,"cards":[{"i":0,"action":"编排工作流","use":"借用运行轨迹检查，查看Agent在编排工作流中哪一步出错","level":"partial"}]},{"id":"d4","text":"协助探索商家经营诊断。 结合菜单和经营数据，验证 AI 能否识别商家经营中的常见问题，并给出商家能理解、能执行的建议。","coverage":[{"action":"协助探索商家经营诊断","level":"empty","gap":"暂未找到具体依据。"},{"action":"结合菜单和经营数据，验证 AI 能否识别商家经营中的常见问题","level":"empty","gap":"暂未找到具体依据。"},{"action":"给出商家能理解、能执行的建议","level":"empty","gap":"暂未找到具体依据。"}],"queries":["如何通过分析菜单定价与销售数据的匹配度，判断餐厅是否存在菜品结构失衡问题？","在没有明确经营目标的情况下，如何通过销售趋势和客群反馈交叉验证，发现连锁门店的潜在运营盲区？","当用户反馈频繁出现服务投诉时，如何通过服务记录与订单数据的关联分析，定位服务流程中的关键断点？","在缺乏历史数据支持时，如何通过新老顾客消费频次对比，识别出门店客群流失的早期信号？","如何在餐饮场景中部署实时反馈代理以检测顾客真实评价？","这一步能借用哪些前提或核查做法？结合菜单和经营数据，验证 AI 能否识别商家经营中的常见问题"],"rounds":3,"cards":[]}],"model":"Qwen3 4B · BGE 中文检索","elapsed":189,"count":876,"raw":"日常实习-产品运营实习生-国际事业群IBG【MJ020980】\n职位描述：\n【岗位职责】\n1. 参与菜单 Agent研究。 围绕商家通过对话创建和修改菜单的场景，梳理从需求提交、信息补全、商家确认到执行反馈的流程，与产品、研发一起推进原型验证、试点和上线；\n2. 用 AI 工具分析一线案例，把商家诉求转化为产品需求。 快速梳理商家反馈和建菜、改菜工单，识别高频需求与异常场景，明确 Agent 需要收集哪些信息、遵循哪些业务规则，以及什么情况下需要转人工；\n3. 搭建和迭代 Agent 原型。 编写和调试提示词，编排工作流，接入业务工具或接口，将原型部署到测试环境。用真实案例验证任务完成率和执行准确率，分析失败原因并推动改进；\n4. 协助探索商家经营诊断。 结合菜单和经营数据，验证 AI 能否识别商家经营中的常见问题，并给出商家能理解、能执行的建议。\n\n【任职资格 】\n1. 本科及以上学历在读，有互联；\n2. 熟练使用 AI 工具进行案例归类、信息提取和需求整理，能核对模型输出，并把零散反馈整理成清晰的需求说明和测试用例；\n3. 有动手搭建 Agent 或 LLM 工作流的经验，了解提示词、结构化输出、工具调用和基础评测。能用代码或低代码平台搭出可运行的原型，并了解如何部署到测试环境和排查常见问题。课程项目、个人项目和实习项目均可；\n4. 具备良好的英语读写能力，能阅读海外业务资料和技术文档。可连续实习 3 个月及以上，每周出勤 5 天；\n5. 熟练使用SQL；\n6. 加分项：有 Agent 实际部署和持续迭代经验，熟悉 Python 或 SQL，或有外卖、电商商家侧产品经验。有葡语基础优先。\n\n其他说明：\n1. 参与公司战略业务；\n2. 国际化团队，氛围好；\n3. 非纯分析实习生，日常工作主要围绕国际化外卖商家侧的商品与菜单业务展开。你将结合一线案例和业务数据梳理商家需求，重点参与菜单 Agent 的原型搭建、测试和落地迭代，并有机会参与商家经营诊断等 AI 应用场景的探索。\n","parsed":{"title":"日常实习-产品运营实习生-国际事业群IBG【MJ020980】","duties":[{"id":"d1","text":"参与菜单 Agent研究。 围绕商家通过对话创建和修改菜单的场景，梳理从需求提交、信息补全、商家确认到执行反馈的流程，与产品、研发一起推进原型验证、试点和上线；","actions":["参与菜单 Agent研究","围绕商家通过对话创建和修改菜单的场景，梳理从需求提交、信息补全、商家确认到执行反馈的流程","与产品、研发一起推进原型验证、试点和上线"],"line":4},{"id":"d2","text":"用 AI 工具分析一线案例，把商家诉求转化为产品需求。 快速梳理商家反馈和建菜、改菜工单，识别高频需求与异常场景，明确 Agent 需要收集哪些信息、遵循哪些业务规则，以及什么情况下需要转人工；","actions":["用 AI 工具分析一线案例","把商家诉求转化为产品需求","快速梳理商家反馈和建菜、改菜工单","识别高频需求与异常场景","明确 Agent 需要收集哪些信息、遵循哪些业务规则，以及什么情况下需要转人工"],"line":5},{"id":"d3","text":"搭建和迭代 Agent 原型。 编写和调试提示词，编排工作流，接入业务工具或接口，将原型部署到测试环境。用真实案例验证任务完成率和执行准确率，分析失败原因并推动改进；","actions":["搭建和迭代 Agent 原型","编写和调试提示词","编排工作流","接入业务工具或接口","将原型部署到测试环境","用真实案例验证任务完成率和执行准确率","分析失败原因","推动改进"],"line":6},{"id":"d4","text":"协助探索商家经营诊断。 结合菜单和经营数据，验证 AI 能否识别商家经营中的常见问题，并给出商家能理解、能执行的建议。","actions":["协助探索商家经营诊断","结合菜单和经营数据，验证 AI 能否识别商家经营中的常见问题","给出商家能理解、能执行的建议"],"line":7}],"qualifications":["本科及以上学历在读，有互联；","熟练使用 AI 工具进行案例归类、信息提取和需求整理，能核对模型输出，并把零散反馈整理成清晰的需求说明和测试用例；","有动手搭建 Agent 或 LLM 工作流的经验，了解提示词、结构化输出、工具调用和基础评测。能用代码或低代码平台搭出可运行的原型，并了解如何部署到测试环境和排查常见问题。课程项目、个人项目和实习项目均可；","具备良好的英语读写能力，能阅读海外业务资料和技术文档。可连续实习 3 个月及以上，每周出勤 5 天；","熟练使用SQL；","加分项：有 Agent 实际部署和持续迭代经验，熟悉 Python 或 SQL，或有外卖、电商商家侧产品经验。有葡语基础优先。"],"notes":["参与公司战略业务；","国际化团队，氛围好；","非纯分析实习生，日常工作主要围绕国际化外卖商家侧的商品与菜单业务展开。你将结合一线案例和业务数据梳理商家需求，重点参与菜单 Agent 的原型搭建、测试和落地迭代，并有机会参与商家经营诊断等 AI 应用场景的探索。"],"skipped":[]}};
+const D={"shows":[{"name":"十字路口","speaker":"Kevin Ding","subject":"当 Agent 真正进入生产环境","color":"blue","audio":"https://media.xyzcdn.net/60502e253c92d4f62c2a9577/lsQ-rKE8nfRBI5xaLGst3A8uncfD.m4a","url":"https://www.xiaoyuzhoufm.com/episode/6a90fc5e1352af56ff3d48af","title":"AI 下半场，不会只剩一个超级模型｜对谈 Kevin Ding：Pyromind 创始人/CEO","id":"crossing-kevin"},{"name":"42章经","speaker":"浩哲","subject":"从投资决策到行动","color":"mint","audio":"https://media.xyzcdn.net/648b0b641c48983391a63f98/luZ0EizpK9v3NZ94IuUtP1Z9Xj25.m4a","url":"https://www.xiaoyuzhoufm.com/episode/6ab71039195d838e2aea294a","title":"AI Trading —— 决策便宜，行动很贵","id":"ai-trading"},{"name":"42章经","speaker":"逯雨鑫","subject":"用小预算训练模型","color":"peach","audio":"https://dts-api.xiaoyuzhoufm.com/track/648b0b641c48983391a63f98/6a8ed6e7ef65145dfcc5d249/media.xyzcdn.net/648b0b641c48983391a63f98/lpXxRnwDHgNSrxuyHrfrv5t1lOjT.m4a","url":"https://www.xiaoyuzhoufm.com/episode/6a8ed6e7ef65145dfcc5d249","title":"一个人、两周、数百美元，如何训出登顶 Hugging Face 的模型 | 对谈研究员逯雨鑫","id":"model-training-yuxin"},{"name":"42章经","speaker":"Albert","subject":"从自己用到有人付费","color":"violet","audio":"https://media.xyzcdn.net/648b0b641c48983391a63f98/ltgaLbpl0P41D33VvSBACZqrCBdI.m4a","url":"https://www.xiaoyuzhoufm.com/episode/6a059d321b7bd50295257a5e","title":"当软件容易被创作，新时代的产品长什么样？","id":"albert"},{"name":"42章经","speaker":"曲凯","subject":"再看 AI 产品的需求","color":"amber","audio":"https://dts-api.xiaoyuzhoufm.com/track/648b0b641c48983391a63f98/6a5b98a66356eb2d9be4ad2c/media.xyzcdn.net/648b0b641c48983391a63f98/lgTuy-EszlCI5YaGUocYNdIgwmLX.m4a","url":"https://www.xiaoyuzhoufm.com/episode/6a5b98a66356eb2d9be4ad2c","title":"AI 发展了 4 年，把应用发展没了？｜AI 年中复盘","id":"ai-midyear"},{"id":"ep-db30babb2d76dfa1","name":"HuggingFace 每日AI论文速递","speaker":"2025-10-15","title":"2025.10.15 | 像素级自监督ViT刷新生成基准；多智能体评测网文翻译新标尺","url":"https://www.xiaoyuzhoufm.com/episode/68efc5e92265473020b0cdbe","audio":"https://dts-api.xiaoyuzhoufm.com/track/667d1ecfc13b46d76c3f64b8/68efc5e92265473020b0cdbe/media.xyzcdn.net/667d1ecfc13b46d76c3f64b8/llKnHyyqMY_23-D1Z0ShpWBs4q39.m4a"}],"clips":[{"show":0,"time":477.4,"end":500.84,"text":"EchoMind 这款产品，则是把刚才所说的整个 RSI 流程都包在背后。我们对用户透出的是一个 Proxy，也就是一个代理 URL。这个 URL 只要插入到某个 Agent 里面，就可以源源不断地抓取 Agent 的运行轨迹，形成一个相对整齐的数据集。","title":"怎么查出 Agent 在哪一步出错？","anchor":"抓取 Agent 的运行轨迹","terms":"收集 日志 智能体 失败 排查 工作流 工具调用 追踪 执行过程","take":"保留每一步的输入和输出，回头找第一次出现偏差的地方。"},{"show":0,"time":558.8,"end":575.32,"text":"第二个指标是，工业场景除了数据丰富之外，企业自己对精益生产有明确的定义。这样一来，收集上来的数据往往已经有相对明确的好坏标签，标注问题天然就被解决了。","title":"谁来定义一个结果的好坏？","anchor":"明确的好坏标签","terms":"判断标准 标注 样本 质量 验收","take":"先弄清业务里谁能判定好坏，再选可以复用的历史样本。"},{"show":1,"time":769.82,"end":778.1,"text":"区别更多在于我们刚才提到的可审计、可验证，以及能够重新运行的一整套流程。","title":"同一笔操作，能重新跑一遍吗？","anchor":"可审计、可验证","terms":"重跑 回放 可复现 审计 操作记录","take":"保留初始状态和操作记录，方便重新执行并对照结果。"},{"show":2,"time":1185.3,"end":1203.26,"text":"所以我觉得，关注大家真实的使用情况，比锚定 benchmark 更重要。当然，对于很多 AI 公司来说，benchmark 只是一次考试，他们的目标和大众、应用公司的目标其实完全不同。","title":"跑分很高，用户真的用得上吗？","anchor":"关注大家真实的使用情况","terms":"真实场景 评测 效果 用户行为 模型评估 跑分","take":"选一个真实使用情境，检查工具有没有把那件事做好。"},{"show":0,"time":2911.38,"end":2924.44,"text":"这个认可的 MLS 衡量基准，可以看它在生产场景里是不是真的解决了一些固定问题，而不只是 benchmark。毕竟这是我们长期关注的方向。","title":"怎样判断模型在生产环境里有用？","anchor":"解决了一些固定问题","terms":"业务价值 模型评测 评估 真实任务 benchmark","take":"围绕固定问题持续复查，确认模型在真实环境中的表现。"},{"show":3,"time":210.04,"end":223.28,"text":"我觉得要服务市场上的用户，还是有很多挑战和难度的，包括运营、增长这些问题。但是如果只是服务我们自己内部遇到的小问题，我觉得现在是很容易的。","title":"内部好用，能直接做成生意吗？","anchor":"运营、增长这些问题","terms":"产品 商业化 付费 外部用户 市场 增长 变现 收费","take":"分开评估内部使用和对外服务，后者还要验证获客与运营。"},{"show":0,"time":575.32,"end":585.64,"text":"与此同时，毕竟这还是一个商业行为，我们还要衡量 ROI。三个条件都满足的工业客户，可能就是比较好的客户画像。","title":"哪些客户值得先投入？","anchor":"衡量 ROI","terms":"商业化 投入产出 回报 成本 客户筛选","take":"除了技术可行性，还需核对客户能否获得相应回报。"},{"show":0,"time":401.94,"end":429.68,"text":"到了第二期，我们把 GUI 方向的奖励做出来之后，发现这个 loop 其实可以自动化地跑起来。只要末端部署的 Agent 能够源源不断地收集用户在真实环境下的反馈，我们就可以让它自主循环起来。所以第二期我们就把 EchoMind 这个产品推给了他。","title":"怎么用真实反馈改进 Agent？","anchor":"收集用户在真实环境下的反馈","terms":"用户反馈 迭代 闭环 数据回流 智能体","take":"先问部署后的产品能留下什么反馈，才有下一轮改进的依据。"},{"show":1,"time":183.24,"end":200.34,"text":"所以，如果作为一个开源项目，想让更多人用起来，我觉得就需要辅助用户进行主观投资，把 AI 的研究变成他能够讲清楚的理由：这家公司的现金流怎么样，催化剂是什么，风险在哪里。最后是否采取行动，还是由他自己决定。","title":"AI 给了建议，人凭什么相信？","anchor":"能够讲清楚的理由","terms":"可解释性 决策依据 人工判断 投资 风险","take":"把建议拆成当事人能讲清楚、也能反驳的理由。"},{"show":3,"time":443.7,"end":462.9,"text":"感受 AI 逐渐变强的过程。我们没有什么积累，也不能说完全没有积累。更多的积累还是在于，能不能把基建做好，让每个人都能快速做一个产品、快速实现自己的想法，快速利用 coding agent 在生产环节中提效。","title":"个人开发者需要怎样的基础工具？","anchor":"快速实现自己的想法","terms":"开发效率 编程 提效 软件创作 原型","take":"检查工具能否缩短从一个想法到做出原型的时间。"},{"show":4,"time":113.52,"end":130.76,"text":"而且我记得 2024 年 4 月 GPT-4o 发布的时候，其实市场的反应挺一般的，大家都觉得好像这个模型没有什么特别大的进步。当然今天我们回头看，才知道 4o 对开启推理和 Agent 具有跨时代的意义。","title":"发布时的反应能代表长期价值吗？","anchor":"市场的反应挺一般","terms":"模型 发布 市场反应 产品演变","take":"同时保留发布时的反馈和后来出现的用途，两者可以很不同。"},{"show":0,"time":644.34,"end":657.3,"text":"初次进入时，我们需要理解客户场景里的数据、知识和评价基准，同时把我们自己的奖励 Agent 或 Reward Model 适配到这个场景上，这个过程比较花时间。","title":"进入一个新场景，先核对什么？","anchor":"数据、知识和评价基准","terms":"业务场景 基准 评测 适配 客户","take":"先了解场景已有的数据和评价基准，再估计适配工作量。"},{"show":0,"time":625.24,"end":644.34,"text":"最花时间的，实际上是初次进入一个场景时的 FDE 工作。虽然我们做 RSI，但并不排斥完全做 FDE，因为要让 RSI 渗透到某个场景里，FDE 这个阶段不可省略。","title":"为什么 FDE 最花时间？","anchor":"FDE","take":"把一个模型接进客户的实际工作，有哪些事得先弄清楚？","terms":""},{"show":0,"time":1916.12,"end":1930.8,"text":"但模型要真正学会，不可能单纯通过 Harness 来实现。Harness 提供的更多是流程性的东西，比如 workflow、skills 或 memory。本质上，它是在 context 上做一些工作。","title":"模型和 Harness，各自负责什么？","anchor":"Harness","take":"工作流、技能和记忆如何影响模型的执行过程？","terms":""},{"show":5,"time":33.36,"end":46.08,"text":"再无缝接上随机解码器做扩散或一致性微调，全程无需 VAE。ImageNet 256像素及 FID 压到2.04","title":"生成的图像，怎么衡量质量？","anchor":"FID","take":"机器转写选段 · 点词查看个人版生成的解释","terms":"","auto":{"term":"FID","detail":"衡量生成图像与真实图像相似度的指标，值越低表示生成效果越真实。","fullName":"Fréchet Inception Distance","inferred":true,"exampleTime":37.84}},{"show":5,"time":256.2,"end":273.28,"text":"本期节目第七篇论文《Dr. LLM》大模型中的动态层级路由。作者给冻结的三八臂模型外挂128维小 MLP。每读到一层，就让路由器决定跳过、执行、再算一次。","title":"每一层都需要计算吗？","anchor":"动态层级路由","take":"机器转写选段 · 点词查看个人版生成的解释","terms":"","auto":{"term":"动态层级路由","detail":"模型在处理任务时，根据输入自动选择不同层级的计算路径，提升效率。","inferred":false,"exampleTime":259.14}},{"show":5,"time":303.64,"end":332.31,"text":"研究者发现现有 VLA 模型只靠2D 视觉 Backbone，抓东西长手抖。他们提出 Special Forcing，把预训练3D 教师 VGGT 的几何 Token 当作隐形尺子，在训练阶段把 VLA 中间层特征对齐过去，推理时无需额外传感器。","title":"机器人怎样知道该抓哪里？","anchor":"VLA","take":"机器转写选段 · 点词查看个人版生成的解释","terms":"","auto":{"term":"VLA","detail":"能理解图片和文字的模型，通过视觉和语言信息联动，让机器读懂画面中的动作和场景。","inferred":false,"exampleTime":309.64}}],"discovery":[{"title":"Vol.35 和一线AI产品经理聊聊：评测、商业化与入行","show":"灰度上线","url":"https://podcasts.apple.com/cn/podcast/vol-35-%E5%92%8C%E4%B8%80%E7%BA%BFai%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86%E8%81%8A%E8%81%8A-%E8%AF%84%E6%B5%8B-%E5%95%86%E4%B8%9A%E5%8C%96%E4%B8%8E%E5%85%A5%E8%A1%8C/id1608769205?i=1000805193584&uo=4"},{"title":"53. 赵莉：服务腾讯15年，这家用户研究公司的创始人开始用AI做高质量用户访谈","show":"灯下白 AI真人访谈节目","url":"https://podcasts.apple.com/cn/podcast/53-%E8%B5%B5%E8%8E%89-%E6%9C%8D%E5%8A%A1%E8%85%BE%E8%AE%AF15%E5%B9%B4-%E8%BF%99%E5%AE%B6%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E5%85%AC%E5%8F%B8%E7%9A%84%E5%88%9B%E5%A7%8B%E4%BA%BA%E5%BC%80%E5%A7%8B%E7%94%A8ai%E5%81%9A%E9%AB%98%E8%B4%A8%E9%87%8F%E7%94%A8%E6%88%B7%E8%AE%BF%E8%B0%88/id1883429226?i=1000788811341&uo=4"},{"title":"对话Eva：从剪映，AI初创，到硬件品牌，软硬件出海拼什么？","show":"出海两面谈","url":"https://www.xiaoyuzhoufm.com/episode/6b1ac13e1cf81347ed8c02d0"},{"title":"做商业访谈需要专业与理性 那咱们把机器关了聊聊人与心","show":"井户端会议","url":"https://www.xiaoyuzhoufm.com/episode/6712b175db2cf827574615da"},{"title":"2025.10.15 | 像素级自监督ViT刷新生成基准；多智能体评测网文翻译新标尺","show":"HuggingFace 每日AI论文速递","url":"https://www.xiaoyuzhoufm.com/episode/68efc5e92265473020b0cdbe"},{"title":"那些年的 SaaS 创业者，今天怎么样了？ | 对谈订单来了创始人爱翔","show":"42章经","url":"https://www.xiaoyuzhoufm.com/episode/6b1aae398b841ef58e5ea55a"},{"title":"160. 齐俊元第二次创业的4小时访谈：洁癖、赛车、最乖的和最叛逆的、Personal Agent爆发脉络和新的网络","show":"张小珺Jùn｜商业访谈录","url":"https://www.xiaoyuzhoufm.com/episode/6b1ac8891cf81347ed8c0e05"},{"title":"OpenAI 与 Anthropic 罕见联手预警之后：AI 安全是一门好生意吗？｜对话戴嘉润","show":"十字路口Crossing","url":"https://www.xiaoyuzhoufm.com/episode/6b1e858a8b841ef58e62a960"},{"title":"NO.04 用户研究不只是数据的堆砌，更是对人性的理解与尊重。","show":"文科毕业后","url":"https://www.xiaoyuzhoufm.com/episode/68da3aea522b40626ccf1406"},{"title":"中国品牌出海，卖得越好越没底？安全感到底从哪来？| Vol.153 和蓝标聊聊出海营销新解法","show":"温柔一刀","url":"https://www.xiaoyuzhoufm.com/episode/6b1ab3f51cf81347ed8bea85"},{"title":"【第668期】Agents’ Last Exam：工业级通用AI智能体评测基准","show":"Seventy3","url":"https://www.xiaoyuzhoufm.com/episode/6a682bb3b581962ce2bc9550"},{"title":"EP50｜AI产品成败关键：如何评估AI产品表现","show":"硅谷声研所","url":"https://www.xiaoyuzhoufm.com/episode/69c149f45058f5000ce06ecd"},{"title":"#8 串台 | 北大毕业，在大厂和外企做了15年用户研究后，转型为职业占星师：聊职场转型与人生选择","show":"裂隙燃光","url":"https://www.xiaoyuzhoufm.com/episode/65d5e6163af97665af21df3f"},{"title":"一家风电公司开始收集海洋声音，出海品牌还能这么讲故事？","show":"东西聊东西 | 出海营销","url":"https://www.xiaoyuzhoufm.com/episode/6afcece2fe62f8f52c4ccd84"},{"title":"EP204 · 淘宝校准线上评测、Anthropic 解耦智能体、Meta 利用闲置推理","show":"BestBlogs","url":"https://www.xiaoyuzhoufm.com/episode/6acd68e6195d838e2af0e780"},{"title":"对话YouMind增长工程师：AI产品增长和PH打榜的实战经验","show":"AI Odyssey","url":"https://www.xiaoyuzhoufm.com/episode/69bac706690ca3160f3bac09"},{"title":"Vol.7 UX设计师做用户研究时的八百个心眼子","show":"Design Click 设计点","url":"https://www.xiaoyuzhoufm.com/episode/6467a60f53a5e5ea1486cc1a"},{"title":"当出海营销公司有了 CTO：AI 能做什么，人的价值在哪里？","show":"出海合伙人","url":"https://podcasts.apple.com/cn/podcast/%E5%BD%93%E5%87%BA%E6%B5%B7%E8%90%A5%E9%94%80%E5%85%AC%E5%8F%B8%E6%9C%89%E4%BA%86-cto-ai-%E8%83%BD%E5%81%9A%E4%BB%80%E4%B9%88-%E4%BA%BA%E7%9A%84%E4%BB%B7%E5%80%BC%E5%9C%A8%E5%93%AA%E9%87%8C/id1675433286?i=1000800695500&uo=4"},{"title":"27.如何让「用户研究」助力决策及创新？｜通用技能","show":"落羽敬斋 | 设计师的日常","url":"https://www.xiaoyuzhoufm.com/episode/642c3a7a9361a4e7c3a8dc9c"},{"title":"12. 出海机会很多，但你手里有什么牌？","show":"出海创业现场","url":"https://www.xiaoyuzhoufm.com/episode/6ae08decc96c8942ec131cd7"},{"title":"36.「访谈」对话AI产品经理Zara：没有技术背景如何抓住AI时代机遇","show":"职场药丸","url":"https://podcasts.apple.com/cn/podcast/36-%E8%AE%BF%E8%B0%88-%E5%AF%B9%E8%AF%9Dai%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86zara-%E6%B2%A1%E6%9C%89%E6%8A%80%E6%9C%AF%E8%83%8C%E6%99%AF%E5%A6%82%E4%BD%95%E6%8A%93%E4%BD%8Fai%E6%97%B6%E4%BB%A3%E6%9C%BA%E9%81%87/id1542373285?i=1000703401717&uo=4"},{"title":"11 | 从用户研究的视角看相亲，仿佛在聊一种很新的天【三脚猫青年】","show":"三脚猫青年","url":"https://www.xiaoyuzhoufm.com/episode/63fc7e8ce6c6bfd55a077492"},{"title":"EP23 吴晓波谈出海：注意力稀缺的时代，如何让消费者多看你两秒？","show":"跨海电波","url":"https://www.xiaoyuzhoufm.com/episode/6ad0a7b70e4e410a05bd5fd1"},{"title":"一个AI产品的非典型成长：Chat2API幕后揭秘","show":"产品二姐的AGI产品经理手册","url":"https://www.xiaoyuzhoufm.com/episode/677f97411962f0b751825f67"},{"title":"13. 马晴燕：在医院工作的人类学家，电子医疗产品与用户研究","show":"辟客 EPICLE","url":"https://www.xiaoyuzhoufm.com/episode/62e42d6e88a3150c3ae351ab"},{"title":"79. 不止“卖货”：出海平台如何成为品牌全球化“新基建”？","show":"出海进行时","url":"https://www.xiaoyuzhoufm.com/episode/69e6138b1d989496e713102e"},{"title":"对话产品二姐：AI产品经理怎么做产品","show":"AI炼金术","url":"https://podcasts.apple.com/cn/podcast/%E5%AF%B9%E8%AF%9D%E4%BA%A7%E5%93%81%E4%BA%8C%E5%A7%90-ai%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86%E6%80%8E%E4%B9%88%E5%81%9A%E4%BA%A7%E5%93%81/id1671502201?i=1000663315144&uo=4"},{"title":"E14 对话“机械Boy”：国产自主品牌车企，如何做用户研究","show":"不止投资","url":"https://podcasts.apple.com/cn/podcast/e14-%E5%AF%B9%E8%AF%9D-%E6%9C%BA%E6%A2%B0boy-%E5%9B%BD%E4%BA%A7%E8%87%AA%E4%B8%BB%E5%93%81%E7%89%8C%E8%BD%A6%E4%BC%81-%E5%A6%82%E4%BD%95%E5%81%9A%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6/id1559366741?i=1000547205650&uo=4"},{"title":"如何打造高溢价出海品牌？","show":"一人出海播客","url":"https://www.xiaoyuzhoufm.com/episode/697fc583b4be4c149b85da6c"},{"title":"Vol.13 你的用户到底要什么？资深用户研究师有话说","show":"一窍不通","url":"https://podcasts.apple.com/cn/podcast/vol-13-%E4%BD%A0%E7%9A%84%E7%94%A8%E6%88%B7%E5%88%B0%E5%BA%95%E8%A6%81%E4%BB%80%E4%B9%88-%E8%B5%84%E6%B7%B1%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E5%B8%88%E6%9C%89%E8%AF%9D%E8%AF%B4/id1557919155?i=1000787763569&uo=4"},{"title":"AI产品经理之路：Prompt是新时代的SQL？","show":"AI产品经理之路","url":"https://podcasts.apple.com/cn/podcast/ai%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86%E4%B9%8B%E8%B7%AF-prompt%E6%98%AF%E6%96%B0%E6%97%B6%E4%BB%A3%E7%9A%84sql/id1827384710?i=1000731404132&uo=4"},{"title":"EP05. 从机器人中理解人，在剧场之中寻找光：用户研究&戏剧创作者Rachel","show":"非做不可 | FeMake It","url":"https://www.xiaoyuzhoufm.com/episode/685a4ab42a38b4d9793fc59c"},{"title":"对话前字节跳动用户研究员王默默——从用户行为角度解剖体育饭圈","show":"体育产业独立评论","url":"https://podcasts.apple.com/cn/podcast/%E5%AF%B9%E8%AF%9D%E5%89%8D%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E5%91%98%E7%8E%8B%E9%BB%98%E9%BB%98-%E4%BB%8E%E7%94%A8%E6%88%B7%E8%A1%8C%E4%B8%BA%E8%A7%92%E5%BA%A6%E8%A7%A3%E5%89%96%E4%BD%93%E8%82%B2%E9%A5%AD%E5%9C%88/id1549450182?i=1000706663169&uo=4"},{"title":"20-创新的价值与用户研究的挑战深度剖析 -创研0112直播切片","show":"创研说 第二季","url":"https://podcasts.apple.com/cn/podcast/20-%E5%88%9B%E6%96%B0%E7%9A%84%E4%BB%B7%E5%80%BC%E4%B8%8E%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E7%9A%84%E6%8C%91%E6%88%98%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90-%E5%88%9B%E7%A0%940112%E7%9B%B4%E6%92%AD%E5%88%87%E7%89%87/id1330880931?i=1000698572403&uo=4"},{"title":"每周出海机会Top10｜2026年12月7日–13日","show":"出海要闻速递","url":"https://www.xiaoyuzhoufm.com/episode/6b1fa3af1cf81347ed91677a"},{"title":"每日AI产品解析#4-40倍收入增长！Paraform凭什么成为AI产品黑马？","show":"每日AI产品解析","url":"https://www.xiaoyuzhoufm.com/episode/6875085760f8f77d40796254"},{"title":"27. 换方向，过去的积累就白费了吗？从生物学、风投到出海求职","show":"义乌听见","url":"https://www.xiaoyuzhoufm.com/episode/6ad9cd11c96c8942ec109bbf"},{"title":"OpenAI 秋季或将推出新 AI 产品，农夫山泉饮用水收入下滑","show":"声动早咖啡","url":"https://podcasts.apple.com/cn/podcast/openai-%E7%A7%8B%E5%AD%A3%E6%88%96%E5%B0%86%E6%8E%A8%E5%87%BA%E6%96%B0-ai-%E4%BA%A7%E5%93%81-%E5%86%9C%E5%A4%AB%E5%B1%B1%E6%B3%89%E9%A5%AE%E7%94%A8%E6%B0%B4%E6%94%B6%E5%85%A5%E4%B8%8B%E6%BB%91/id1573189055?i=1000740989096&uo=4"},{"title":"我们如何从用户研究中获得对产品设计的启发？","show":"时尚商业问题深度讨论（免费） | 冷芸时尚圈","url":"https://podcasts.apple.com/cn/podcast/%E6%88%91%E4%BB%AC%E5%A6%82%E4%BD%95%E4%BB%8E%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E4%B8%AD%E8%8E%B7%E5%BE%97%E5%AF%B9%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1%E7%9A%84%E5%90%AF%E5%8F%91/id1548952374?i=1000598024098&uo=4"},{"title":"39.Dynabridge 姚遥、Yasen | 让中国品牌真正打入欧美市场","show":"EqualOcean出海全球化会客厅","url":"https://www.xiaoyuzhoufm.com/episode/6b1fb8c78b841ef58e644e36"},{"title":"第1讲：AI不是科幻片","show":"AI产品实战20讲：普通人的AI提效课","url":"https://podcasts.apple.com/cn/podcast/%E7%AC%AC1%E8%AE%B2-ai%E4%B8%8D%E6%98%AF%E7%A7%91%E5%B9%BB%E7%89%87/id6813115559?i=1000790371326&uo=4"},{"title":"vol.28 用户研究：厚脸皮的市场狙击手|有点正经","show":"瞎吵吵-zone time","url":"https://podcasts.apple.com/cn/podcast/vol-28-%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6-%E5%8E%9A%E8%84%B8%E7%9A%AE%E7%9A%84%E5%B8%82%E5%9C%BA%E7%8B%99%E5%87%BB%E6%89%8B-%E6%9C%89%E7%82%B9%E6%AD%A3%E7%BB%8F/id1576299578?i=1000566613041&uo=4"},{"title":"The Xiaomi Playbook: Anatomy of a Successful Case in US Courts","show":"GanBei干杯-高端商业访谈","url":"https://podcasts.apple.com/cn/podcast/the-xiaomi-playbook-anatomy-of-a-successful-case/id1523403762?i=1000667665927&uo=4"},{"title":"第004期：互联网公司的用户研究是怎样的一种体验","show":"Robust: 程序员的 TALK PLACE","url":"https://podcasts.apple.com/cn/podcast/%E7%AC%AC004%E6%9C%9F-%E4%BA%92%E8%81%94%E7%BD%91%E5%85%AC%E5%8F%B8%E7%9A%84%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E6%98%AF%E6%80%8E%E6%A0%B7%E7%9A%84%E4%B8%80%E7%A7%8D%E4%BD%93%E9%AA%8C/id1502792444?i=1000665998752&uo=4"},{"title":"76. 一个邀请码炒到15万！Manus刷屏 中国AI再突破","show":"AI产品观察","url":"https://www.xiaoyuzhoufm.com/episode/67c98c02e924d4525abd75b1"},{"title":"UXFM | 用户研究工作流程","show":"UXFM | 设计电台","url":"https://podcasts.apple.com/cn/podcast/uxfm-%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B/id1492214201?i=1000667545697&uo=4"},{"title":"#23：用户研究的落幕","show":"infoier | 设计乘数","url":"https://podcasts.apple.com/cn/podcast/23-%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E7%9A%84%E8%90%BD%E5%B9%95/id1255742135?i=1000576928510&uo=4"},{"title":"腾讯用户研究方法论——首付游产品合伙人·王梦溪","show":"【新媒体运营】运营、增粉、转化、活动、案例","url":"https://podcasts.apple.com/cn/podcast/%E8%85%BE%E8%AE%AF%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95%E8%AE%BA-%E9%A6%96%E4%BB%98%E6%B8%B8%E4%BA%A7%E5%93%81%E5%90%88%E4%BC%99%E4%BA%BA-%E7%8E%8B%E6%A2%A6%E6%BA%AA/id1101569609?i=1000667266709&uo=4"},{"title":"S02-38.用户研究到底在干啥？（嘉宾：用研）","show":"波仔/明姨","url":"https://podcasts.apple.com/cn/podcast/s02-38-%E7%94%A8%E6%88%B7%E7%A0%94%E7%A9%B6%E5%88%B0%E5%BA%95%E5%9C%A8%E5%B9%B2%E5%95%A5-%E5%98%89%E5%AE%BE-%E7%94%A8%E7%A0%94/id892274432?i=1000339933602&uo=4"},{"title":"67. 对世界抱有健康的怀疑精神 （赵璇 · Robinhood 高级用户体验研究员）","show":"UX Coffee 设计咖","url":"https://podcasts.apple.com/cn/podcast/67-%E5%AF%B9%E4%B8%96%E7%95%8C%E6%8A%B1%E6%9C%89%E5%81%A5%E5%BA%B7%E7%9A%84%E6%80%80%E7%96%91%E7%B2%BE%E7%A5%9E-%E8%B5%B5%E7%92%87-robinhood-%E9%AB%98%E7%BA%A7%E7%94%A8%E6%88%B7%E4%BD%93%E9%AA%8C%E7%A0%94%E7%A9%B6%E5%91%98/id1099551615?i=1000626521030&uo=4"},{"title":"389 小红书男性用户增长研究","show":"严肃喧哗","url":"https://www.xiaoyuzhoufm.com/episode/6a85baa0ef65145dfcc22803"},{"title":"Vol.221 大单品小心“人群定位”陷阱：越细分、越难卖！如何落地大单品用户策略？|HBG大单品体系化100讲","show":"HBG品牌增长研究院","url":"https://www.xiaoyuzhoufm.com/episode/6988140f66e2c30377621970"},{"title":"一个普通人，零经验做跨境电商，第一步到底该做什么？","show":"杜克出海|Duke International","url":"https://podcasts.apple.com/cn/podcast/%E4%B8%80%E4%B8%AA%E6%99%AE%E9%80%9A%E4%BA%BA-%E9%9B%B6%E7%BB%8F%E9%AA%8C%E5%81%9A%E8%B7%A8%E5%A2%83%E7%94%B5%E5%95%86-%E7%AC%AC%E4%B8%80%E6%AD%A5%E5%88%B0%E5%BA%95%E8%AF%A5%E5%81%9A%E4%BB%80%E4%B9%88/id1859558875?i=1000801545513&uo=4"},{"title":"157. 复盘Personal Agent集体诞生背后：和蔡伟聊AI产品史、需求真伪、入口与未来想象","show":"张小珺Jùn｜商业访谈录","url":"https://www.xiaoyuzhoufm.com/episode/6afd12c6a4a79edf137afd61"},{"title":"佛经倒着读，遍地是需求｜对谈 Raphael AI 创始人刘小排","show":"42章经","url":"https://www.xiaoyuzhoufm.com/episode/6b07e403d234c4df1007d91e"},{"title":"159. 对数学家邓煜的3小时访谈：你会是最后的“纯人类”菲尔兹奖得主吗？我想恐怕是的","show":"张小珺Jùn｜商业访谈录","url":"https://www.xiaoyuzhoufm.com/episode/6b0b07524f8498e1dc57b4d1"},{"title":"【年终复盘④】对话卡兹克：伟大的乐趣、惊魂的三天、特别的十个瞬间","show":"十字路口Crossing","url":"https://www.xiaoyuzhoufm.com/episode/6b1105341cf81347ed7f857a"},{"title":"中美 AI 创投的真实差异｜对谈 Leonis Capital 合伙人 Jenny","show":"42章经","url":"https://www.xiaoyuzhoufm.com/episode/694e181744647f77684bb4f1"},{"title":"「热爱一个行业15年的理由是什么？」｜对谈汪天凡：我要投真正的快乐、投最纯的愿景、投人性的光辉【公路播客】","show":"十字路口Crossing","url":"https://www.xiaoyuzhoufm.com/episode/6a6eb9e71b5e24969ce77ab5"},{"title":"2026.08.18 | 智能体化评测让世界模型可诊断；多模态三维生成仍有瓶颈","show":"HuggingFace 每日AI论文速递","url":"https://www.xiaoyuzhoufm.com/episode/6a8461b38156bf33621a593c"}],"chapters":[{"name":"硅谷101","url":"https://www.xiaoyuzhoufm.com/episode/6ac821ae848a38b151b0d593","audio":"https://media.xyzcdn.net/5e5c52c9418a84a04625e6cc/ljALJ_GM_fRJQDGty6_5_SS08cQg.mp3","title":"E255｜模型越来越强，为什么用户没感觉？再访阿里国际站总裁张阔","chapter":{"time":1229,"title":"用真实经营任务做评测"}},{"name":"灯下白","url":"https://www.xiaoyuzhoufm.com/episode/6aa24fbc9d3264778166f4da","audio":"https://media.xyzcdn.net/69a44f5aa19c08db64bbd8a7/ltOa6ssM2VPva1vZRKPrSFtjJ4ti.m4a","title":"53. 赵莉：服务腾讯15年，这家用户研究公司的创始人开始用AI做高质量用户访谈","chapter":{"time":3314,"title":"印尼的设备与游戏测试"}}],"rows":[{"id":"d1","text":"参与菜单 Agent研究。 围绕商家通过对话创建和修改菜单的场景，梳理从需求提交、信息补全、商家确认到执行反馈的流程，与产品、研发一起推进原型验证、试点和上线；","coverage":[{"action":"参与菜单 Agent研究","level":"empty","gap":"暂未找到具体依据。"},{"action":"围绕商家通过对话创建和修改菜单的场景，梳理从需求提交、信息补全、商家确认到执行反馈的流程","level":"partial","gap":"只提供其中一个可借用的步骤，仍需核实具体执行条件。"},{"action":"与产品、研发一起推进原型验证、试点和上线","level":"empty","gap":"暂未找到具体依据。"}],"queries":["如何设计一个能覆盖商家常见菜单修改场景的对话流程验证方案？","在商家端通过对话提交菜单需求时，如何通过用户测试发现信息遗漏或理解偏差？","当商家通过自然语言表达菜单变更时，系统如何判断意图是否准确并避免误操作？","在试点阶段，如何通过小范围用户反馈快速识别对话式菜单创建中的关键卡点？","如何在菜单Agent中实现需求反馈的自动标签化？","这一步能借用哪些前提或核查做法？围绕商家通过对话创建和修改菜单的场景，梳理从需求提交、信息补全、商家确认到执行反馈的流程"],"rounds":3,"cards":[{"i":0,"action":"围绕商家通过对话创建和修改菜单的场景，梳理从需求提交、信息补全、商家确认到执行反馈的流程","use":"检查 Agent 运行轨迹是否能反映从需求提交到执行反馈的全流程问题节点","level":"partial"}]},{"id":"d2","text":"用 AI 工具分析一线案例，把商家诉求转化为产品需求。 快速梳理商家反馈和建菜、改菜工单，识别高频需求与异常场景，明确 Agent 需要收集哪些信息、遵循哪些业务规则，以及什么情况下需要转人工；","coverage":[{"action":"用 AI 工具分析一线案例","level":"empty","gap":"暂未找到具体依据。"},{"action":"把商家诉求转化为产品需求","level":"empty","gap":"暂未找到具体依据。"},{"action":"快速梳理商家反馈和建菜、改菜工单","level":"empty","gap":"暂未找到具体依据。"},{"action":"识别高频需求与异常场景","level":"empty","gap":"暂未找到具体依据。"},{"action":"明确 Agent 需要收集哪些信息、遵循哪些业务规则，以及什么情况下需要转人工","level":"empty","gap":"暂未找到具体依据。"}],"queries":["如何在每天处理300条商家反馈时，通过标签化分类和频率统计快速识别出高频需求与异常场景？","当商家反馈涉及多个业务环节时，如何设计一个可复用的检查清单来确保信息采集完整且符合业务规则？","在跨部门协作中，如何判断一个需求是否需要转人工处理，避免自动化流程误判？","当面对不同区域商家的差异化诉求时，如何建立一套通用的场景识别模型来发现潜在的系统盲区？","这一步能借用哪些前提或核查做法？明确 Agent 需要收集哪些信息、遵循哪些业务规则，以及什么情况下需要转人工"],"rounds":2,"cards":[]},{"id":"d3","text":"搭建和迭代 Agent 原型。 编写和调试提示词，编排工作流，接入业务工具或接口，将原型部署到测试环境。用真实案例验证任务完成率和执行准确率，分析失败原因并推动改进；","coverage":[{"action":"搭建和迭代 Agent 原型","level":"empty","gap":"暂未找到具体依据。"},{"action":"编写和调试提示词","level":"empty","gap":"暂未找到具体依据。"},{"action":"编排工作流","level":"partial","gap":"只提供其中一个可借用的步骤，仍需核实具体执行条件。"},{"action":"接入业务工具或接口","level":"empty","gap":"暂未找到具体依据。"},{"action":"将原型部署到测试环境","level":"empty","gap":"暂未找到具体依据。"},{"action":"用真实案例验证任务完成率和执行准确率","level":"empty","gap":"暂未找到具体依据。"},{"action":"分析失败原因","level":"empty","gap":"暂未找到具体依据。"},{"action":"推动改进","level":"empty","gap":"暂未找到具体依据。"}],"queries":["如何通过小范围真实任务测试验证 Agent 原型的任务完成率和执行准确率？","在没有明确业务反馈的情况下，如何设计检查点来发现工作流中的关键执行断点？","当多工具调用出现错误时，如何通过日志链路追踪定位接口调用失败的根源？","如何在跨团队协作中建立统一的失败案例归因机制以推动流程优化？","这一步能借用哪些前提或核查做法？用真实案例验证任务完成率和执行准确率"],"rounds":2,"cards":[{"i":0,"action":"编排工作流","use":"借用运行轨迹检查，查看Agent在编排工作流中哪一步出错","level":"partial"}]},{"id":"d4","text":"协助探索商家经营诊断。 结合菜单和经营数据，验证 AI 能否识别商家经营中的常见问题，并给出商家能理解、能执行的建议。","coverage":[{"action":"协助探索商家经营诊断","level":"empty","gap":"暂未找到具体依据。"},{"action":"结合菜单和经营数据，验证 AI 能否识别商家经营中的常见问题","level":"empty","gap":"暂未找到具体依据。"},{"action":"给出商家能理解、能执行的建议","level":"empty","gap":"暂未找到具体依据。"}],"queries":["如何通过分析菜单定价与销售数据的匹配度，判断餐厅是否存在菜品结构失衡问题？","在没有明确经营目标的情况下，如何通过销售趋势和客群反馈交叉验证，发现连锁门店的潜在运营盲区？","当用户反馈频繁出现服务投诉时，如何通过服务记录与订单数据的关联分析，定位服务流程中的关键断点？","在缺乏历史数据支持时，如何通过新老顾客消费频次对比，识别出门店客群流失的早期信号？","如何在餐饮场景中部署实时反馈代理以检测顾客真实评价？","这一步能借用哪些前提或核查做法？结合菜单和经营数据，验证 AI 能否识别商家经营中的常见问题"],"rounds":3,"cards":[]}],"model":"Qwen3 4B · BGE 中文检索","elapsed":189,"count":876,"raw":"日常实习-产品运营实习生-国际事业群IBG【MJ020980】\n职位描述：\n【岗位职责】\n1. 参与菜单 Agent研究。 围绕商家通过对话创建和修改菜单的场景，梳理从需求提交、信息补全、商家确认到执行反馈的流程，与产品、研发一起推进原型验证、试点和上线；\n2. 用 AI 工具分析一线案例，把商家诉求转化为产品需求。 快速梳理商家反馈和建菜、改菜工单，识别高频需求与异常场景，明确 Agent 需要收集哪些信息、遵循哪些业务规则，以及什么情况下需要转人工；\n3. 搭建和迭代 Agent 原型。 编写和调试提示词，编排工作流，接入业务工具或接口，将原型部署到测试环境。用真实案例验证任务完成率和执行准确率，分析失败原因并推动改进；\n4. 协助探索商家经营诊断。 结合菜单和经营数据，验证 AI 能否识别商家经营中的常见问题，并给出商家能理解、能执行的建议。\n\n【任职资格 】\n1. 本科及以上学历在读，有互联；\n2. 熟练使用 AI 工具进行案例归类、信息提取和需求整理，能核对模型输出，并把零散反馈整理成清晰的需求说明和测试用例；\n3. 有动手搭建 Agent 或 LLM 工作流的经验，了解提示词、结构化输出、工具调用和基础评测。能用代码或低代码平台搭出可运行的原型，并了解如何部署到测试环境和排查常见问题。课程项目、个人项目和实习项目均可；\n4. 具备良好的英语读写能力，能阅读海外业务资料和技术文档。可连续实习 3 个月及以上，每周出勤 5 天；\n5. 熟练使用SQL；\n6. 加分项：有 Agent 实际部署和持续迭代经验，熟悉 Python 或 SQL，或有外卖、电商商家侧产品经验。有葡语基础优先。\n\n其他说明：\n1. 参与公司战略业务；\n2. 国际化团队，氛围好；\n3. 非纯分析实习生，日常工作主要围绕国际化外卖商家侧的商品与菜单业务展开。你将结合一线案例和业务数据梳理商家需求，重点参与菜单 Agent 的原型搭建、测试和落地迭代，并有机会参与商家经营诊断等 AI 应用场景的探索。\n","parsed":{"title":"日常实习-产品运营实习生-国际事业群IBG【MJ020980】","duties":[{"id":"d1","text":"参与菜单 Agent研究。 围绕商家通过对话创建和修改菜单的场景，梳理从需求提交、信息补全、商家确认到执行反馈的流程，与产品、研发一起推进原型验证、试点和上线；","actions":["参与菜单 Agent研究","围绕商家通过对话创建和修改菜单的场景，梳理从需求提交、信息补全、商家确认到执行反馈的流程","与产品、研发一起推进原型验证、试点和上线"],"line":4},{"id":"d2","text":"用 AI 工具分析一线案例，把商家诉求转化为产品需求。 快速梳理商家反馈和建菜、改菜工单，识别高频需求与异常场景，明确 Agent 需要收集哪些信息、遵循哪些业务规则，以及什么情况下需要转人工；","actions":["用 AI 工具分析一线案例","把商家诉求转化为产品需求","快速梳理商家反馈和建菜、改菜工单","识别高频需求与异常场景","明确 Agent 需要收集哪些信息、遵循哪些业务规则，以及什么情况下需要转人工"],"line":5},{"id":"d3","text":"搭建和迭代 Agent 原型。 编写和调试提示词，编排工作流，接入业务工具或接口，将原型部署到测试环境。用真实案例验证任务完成率和执行准确率，分析失败原因并推动改进；","actions":["搭建和迭代 Agent 原型","编写和调试提示词","编排工作流","接入业务工具或接口","将原型部署到测试环境","用真实案例验证任务完成率和执行准确率","分析失败原因","推动改进"],"line":6},{"id":"d4","text":"协助探索商家经营诊断。 结合菜单和经营数据，验证 AI 能否识别商家经营中的常见问题，并给出商家能理解、能执行的建议。","actions":["协助探索商家经营诊断","结合菜单和经营数据，验证 AI 能否识别商家经营中的常见问题","给出商家能理解、能执行的建议"],"line":7}],"qualifications":["本科及以上学历在读，有互联；","熟练使用 AI 工具进行案例归类、信息提取和需求整理，能核对模型输出，并把零散反馈整理成清晰的需求说明和测试用例；","有动手搭建 Agent 或 LLM 工作流的经验，了解提示词、结构化输出、工具调用和基础评测。能用代码或低代码平台搭出可运行的原型，并了解如何部署到测试环境和排查常见问题。课程项目、个人项目和实习项目均可；","具备良好的英语读写能力，能阅读海外业务资料和技术文档。可连续实习 3 个月及以上，每周出勤 5 天；","熟练使用SQL；","加分项：有 Agent 实际部署和持续迭代经验，熟悉 Python 或 SQL，或有外卖、电商商家侧产品经验。有葡语基础优先。"],"notes":["参与公司战略业务；","国际化团队，氛围好；","非纯分析实习生，日常工作主要围绕国际化外卖商家侧的商品与菜单业务展开。你将结合一线案例和业务数据梳理商家需求，重点参与菜单 Agent 的原型搭建、测试和落地迭代，并有机会参与商家经营诊断等 AI 应用场景的探索。"],"skipped":[]}};
 // Preserve source text and line numbers. Retrieval and relevance decisions live elsewhere.
 const headings = {
   title: /^(?:职位名称|岗位名称|岗位|职位|招聘岗位|职务|job title|position|role|title)$/i,
@@ -370,7 +395,7 @@ const nav=[['discover','compass','发现'],['listen','phones','收听'],['librar
 $('nav').innerHTML=nav.map(([id,k,n])=>`<a href="#${id}">${icon(k)}${n}</a>`).join('')
 const btn=(doit,label,style='link',attrs='')=>`<button type="button" class="${style}" data-do="${doit}" ${attrs}>${label}</button>`
 const link=(url,label)=>`<a class="link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label} ${icon('ext')}</a>`
-let route,which=0,playing=null,started=false,position=0,stopAtEnd=true,layer='',savedScroll=0,savedFocus,notifyTimer
+let route,which=location.hash==="#concepts"?14:0,playing=null,started=false,position=0,stopAtEnd=true,layer='',savedScroll=0,savedFocus,notifyTimer
 const saved=new Set(),heard=new Set(),moments=new Map()
 function flash(t){$('#status').textContent=t;clearTimeout(notifyTimer);notifyTimer=setTimeout(()=>$('#status').textContent='',2300)}
 function cover(n){
@@ -381,6 +406,454 @@ function cover(n){
 function saveBtn(i){
  return btn('save',icon('save',saved.has(i)),'bare save','data-i="'+i+'" aria-pressed="'+saved.has(i)+'" title="'+(saved.has(i)?'取消收藏':'收藏这段')+'" aria-label="'+(saved.has(i)?'取消收藏':'收藏这段')+'"')
 }
+const dictionary=(()=>{
+// A keyword is an index into the user's actual text, never evidence on its own.
+const fold=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/\s+/g,'')
+const escaped=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+function literal(word){
+ const w=fold(word)==='autorl'?'Auto RL':word.trim()
+ const prefix=/^[a-z0-9]/i.test(w)?'(?<![a-z0-9])':''
+ const postfix=/[a-z0-9]$/i.test(w)?'(?![a-z0-9])':''
+ return new RegExp(prefix+escaped(w).replace(/\s+/g,'\\s*')+postfix,'i')
+}
+// Inline help is reserved for concepts with an explanation, never high-frequency words.
+const definitions=[
+ ['RSI','递归自我改进','系统参与改进自身，改进后的版本再继续改进下一版。'],
+ ['SFT','监督微调','给模型看一组输入和理想回答，让它学会在类似情况下怎样回答。'],
+ ['RL','强化学习','让模型尝试不同做法，再根据反馈调整，逐渐学会哪些选择更有效。'],
+ ['RLHF','基于人类反馈的强化学习','用人对不同答案的偏好来引导训练，让模型更常给出人们认可的回答。'],
+ ['RAG','检索增强生成','先找到相关资料，再让模型参考这些资料作答。'],
+ ['Agent','智能体','围绕一个目标，自己决定下一步做什么、调用哪些工具，并根据结果继续行动。'],
+ ['Judge','评判模型','让一个模型按标准给另一个模型的结果打分。它也可能误判，所以还要用人核对过的样本来检验它。'],
+ ['trace','执行轨迹','一次任务中，智能体依次做了什么、调用了什么工具、每一步返回了什么。失败时可以沿着它定位出错的一步。'],
+ ['bad case','失败案例','一条结果没达到预期的真实样本。复盘时可以把预期和实际结果逐步对照，找到偏差从哪里开始。'],
+ ['幻觉','模型幻觉','模型说得很肯定，但内容可能没有依据，甚至与事实相反。'],
+ ['Token','词元','模型每次读写的文字单位。它可能是一个字、一个词，也可能只是单词的一部分。'],
+ ['FDE','前线部署工程师','进到客户现场，和使用者一起梳理真实流程、数据和验收要求，并把产品部署到工作中。'],
+ ['ROI','投资回报率','衡量投入带来了多少回报。比如引入 AI 后，节省的工时能否抵得上开发和使用成本。'],
+ ['API','应用程序接口','两套程序约定好怎样发请求、拿结果。例如，一个应用通过接口把文字交给模型，再接收回答。'],
+ ['IDE','集成开发环境','把写代码、运行和排查错误放在一起的开发工具。'],
+ ['后训练','','基础模型训练好之后，继续用示例或反馈调整它，让它更适合具体任务。'],
+ ['蒸馏','模型蒸馏','用一个较强模型的输出教另一个模型，让后者也能学到其中的做法。'],
+ ['合成数据','','通过程序或模型生成的训练样本。质量取决于这些样本能否反映实际问题。'],
+ ['微调','','在已有模型上再训练一段，让它更适应某类任务。'],
+ ['Claude Code','编程助手','可以在终端里读项目文件、改代码和运行检查。这里谈的是把它接到开发过程中。'],
+ ['ARR','年度经常性收入','把订阅等可持续重复的收入折算到一年，用来观察业务规模。'],
+ ['OPC','一人公司','由一个人主导业务，借助工具或外部协作完成原本需要团队分工的事情。'],
+ ['AutoRL','自动化强化学习','把训练、评估和调整的步骤自动串起来，减少每一轮手动调试的工作。'],
+ ['RL as a Service','强化学习服务','把训练环境、算力和工具作为服务提供，让团队可以直接提交任务来训练模型。'],
+ ['MBTI','迈尔斯–布里格斯类型指标','用四组偏好描述一个人的性格倾向，常用四个字母记录结果。'],
+ ['URL','统一资源定位符','网络上一个资源的地址。例如应用可以把请求发给某个模型服务的地址。'],
+ ['PMF','产品与市场匹配','产品解决了一群人的真实问题，他们愿意持续使用或付费。'],
+ ['SaaS','软件即服务','服务商在线运行和维护软件，客户通过网络使用，通常按订阅或用量付费。'],
+ ['PRD','产品需求文档','把谁遇到了什么问题、产品要做什么、怎样算做对写清楚，方便团队一起开发和验收。'],
+ ['DAU','日活跃用户数','一天里完成过指定活跃行为的用户数。同一人当天来了多次也只算一次。'],
+ ['VC','风险投资','投资人拿资金换取创业公司的股权，承担早期风险，期待公司成长带来回报。'],
+ ['OPF','一人基金','这期嘉宾设想，一个人借助 AI 做研究、制定和执行策略。这里讲的是一种设想。'],
+ ['PIT','时点数据','回测时只能用当时已经公布的信息。把后来修订的数字拿来做过去的判断，就等于提前看了答案。'],
+ ['LoRA','低秩适配','保留原模型的参数，只训练一小组额外的参数，让模型适应新任务。'],
+ ['QLoRA','量化低秩适配','先把原模型压到更低精度，再训练少量新增参数，这样微调时更省显存。'],
+ ['GRPO','组相对策略优化','让模型对同一道题试答多次，比较这组回答的得分，再让模型更倾向于得分高的做法。'],
+ ['OPD','在策略蒸馏','学生模型先自己作答，老师模型沿着它实际走过的步骤给反馈，让它从自己的错误中学习。'],
+ ['SOTA','当前最佳水平','某项任务在特定评测条件下已知的最好表现。换一套题，领先的模型可能就变了。'],
+ ['GAN','生成对抗网络','一个模型负责生成样本，另一个负责辨别真假。两者在对抗中一起改进。'],
+ ['AGI','通用人工智能','设想中可以跨领域学习并解决多种任务的人工智能。'],
+ ['ASI','人工超级智能','设想中在广泛的认知任务上都能超过人类水平的人工智能。'],
+ ['GUI','图形用户界面','人通过界面上的按钮、图标和菜单操作软件。GUI Agent 也可以看着界面完成点击和输入。'],
+ ['DP','数据并行','让多块计算卡各用同一个模型处理不同批次的数据，再汇总训练结果。'],
+ ['TP','张量并行','把模型一层里的大矩阵分到多块计算卡上，让它们分工完成同一次运算。'],
+ ['PCB','印制电路板','板上的导电线路把电子元件连接起来。这里谈的是生产工艺和质量检查。'],
+ ['EDA','电子设计自动化','用软件辅助设计和检查芯片或电路板，比如自动布线、发现连接错误。'],
+ ['PQ','过程与质量','嘉宾在这里指生产线上各环节的过程与质量控制，最后汇总成一份报告。'],
+ ['SQL','结构化查询语言','用来查询和处理数据库里的数据，例如按渠道统计每天新增的用户。'],
+ ['AIGC','人工智能生成内容','用模型生成的文字、图片、声音或视频等内容。'],
+ ['LLM','大语言模型','在大量文本等数据上训练的模型，可以理解和生成语言。'],
+ ['MCP','模型上下文协议','让 AI 应用用同一种方式接入外部工具和数据，例如读取授权的文档。'],
+ ['GTM','市场进入策略','决定先服务哪一群人、通过什么渠道找到他们，以及如何定价和销售。'],
+ ['Reward Model','奖励模型','给一次回答或操作打分，把什么算做好变成模型训练时能用的反馈。']
+]
+// Default explanations for recurring concepts. Prefer the speaker's own
+// example when a passage for this episode has been checked below.
+const technicalTerms=[
+ ['Quota','使用配额','在一段时间内允许使用的资源量或服务次数。计量单位取决于服务商的约定。'],
+ ['AI Lab','人工智能实验室','研发模型和训练方法的团队。在节目里也常用来指专门做模型研究的公司。'],
+ ['Proxy','代理','请求先经过一个中间服务，再交给目标服务。这个中间环节可以记录请求、分配任务或执行检查。'],
+ ['冷启动','','产品刚开始没有足够的使用记录或样本，需要先想办法获得第一批可用的反馈。'],
+ ['误报率','','实际没问题的样本里，被系统错误报警的占比。比如质检把合格品判成了不合格。'],
+ ['判别器','','用来判断输入是否满足某个条件的模型。例如从一批训练数据里筛出符合标准的样本。'],
+ ['B 端','面向企业','服务对象是企业或机构。要关心谁采购、谁使用、谁来判断项目是否有效。'],
+ ['C 端','面向个人','服务对象是个人消费者。比如一款让普通听众边听播客边查概念的应用。'],
+ ['Agent Serving','智能体服务','把智能体部署成可供应用持续调用的服务，包括接收任务、运行工具并返回结果。'],
+ ['Harness','模型外的执行框架','包在模型外的一套工具和规则，决定模型能看到什么、能调用什么，以及出错后怎么处理。'],
+ ['Harness Engineering','智能体运行环境设计','给智能体准备工具、上下文和检查机制，让它能自己执行任务，也能发现错误。'],
+ ['Worker Model','执行模型','负责具体子任务的模型。比如主模型负责规划，执行模型负责处理其中一步。'],
+ ['Base Model','基础模型','作为后续训练或适配起点的模型。它原本擅长什么，会影响还要补多少数据和训练。'],
+ ['Reward Agent','奖励智能体','负责检查执行过程或结果，按任务标准给出反馈，供下一轮训练使用。'],
+ ['Reward Signal','奖励信号','训练时告诉模型这次尝试表现如何的反馈，比如任务有没有完成。'],
+ ['Reward Function','奖励函数','把评价标准变成分数的规则。例如既奖励答对，又对过高的成本扣分。'],
+ ['Rollout','跑一次任务','让模型按当前的做法从头试一遍，记录它采取的动作、得到的反馈和最终结果。'],
+ ['Advantage','优势值','这一步之后的回报，比在同样情况下通常能得到的回报高多少。它帮助模型判断哪些动作值得多做。'],
+ ['Baseline','比较基准','改动之前先确定一个参照结果。对同一批任务做前后比较，才能知道新方法有没有进步。'],
+ ['Benchmark','基准评测','用同一套任务和评分标准比较不同模型。分数高，也要看测试题和用户真正做的事像不像。'],
+ ['TAU-bench','智能体交互评测','模拟用户与智能体来回沟通，检查它能否遵守业务规则、使用工具并把事情办成。'],
+ ['Infra','基础设施','支撑模型训练和运行的底层设施，例如计算资源、存储、调度和部署服务。'],
+ ['Serving','推理服务','让训练好的模型能持续接收请求、安排计算并把结果交给应用。'],
+ ['Serverless','无服务器计算','服务商负责管理和分配服务器，开发者提交任务或代码，按需使用计算资源。'],
+ ['Context','上下文','模型这一次回答时能看到的材料，例如任务说明、对话历史和工具刚返回的结果。'],
+ ['Memory','智能体记忆','把过去的关键信息存起来，下次需要时再取出来。例如记住用户上次选过的播客风格。'],
+ ['Workflow','工作流','把一项任务拆成有先后关系的步骤。例如先转写，再找概念，最后把解释对应到原音。'],
+ ['Pipeline','处理流程','让上一步的输出成为下一步的输入。比如把录音依次交给转写、分段和检索。'],
+ ['Skill','可复用技能','把一类任务的做法、工具和例子整理成一份可重复调用的说明，让智能体按需使用。'],
+ ['Prompt','提示词','交给模型的指令和材料，告诉它要做什么、遵守哪些限制、结果怎样呈现。'],
+ ['Prompt Engineer','提示词工程师','负责设计和测试模型指令，检查不同输入下，模型能否稳定完成任务。'],
+ ['Inference','模型推理','让训练好的模型处理新输入并给出结果。例如根据一句提问生成回答。'],
+ ['AI Native','以 AI 能力为起点','设计产品或工作方式时，先考虑模型能承担哪些步骤，再安排人要判断和检查什么。'],
+ ['Vibe Coding','用自然语言做开发','用日常语言描述想法，让 AI 写代码，运行后再根据实际效果继续调整。'],
+ ['Coding Agent','编程智能体','能读项目、修改代码并运行检查的智能体，可以根据执行结果继续修正。'],
+ ['Local AI','本地 AI','让模型在自己的设备上运行。能否流畅使用，取决于模型大小、内存和算力。'],
+ ['Hugging Face','模型与数据平台','开发者在这里分享模型、数据集和演示，也可以下载模型在自己的设备上运行。'],
+ ['Scaling','规模扩展','把已有做法扩展到更大的规模。要看增加数据、算力或客户后，效果与成本分别怎样变化。'],
+ ['Reasoning','模型推理过程','模型把问题拆开并分步求解的过程。例如先列出约束，再逐一检查候选答案。'],
+ ['Masking','遮蔽处理','按规则遮住一部分信息。例如先处理敏感字段，再把剩余内容交给其他模型。'],
+ ['Teacher Model','教师模型','在蒸馏中提供示范或反馈的模型，帮助另一个模型学会相应能力。'],
+ ['On-policy','同策略','用模型按当前策略自己产生的尝试来学习。拿蒸馏来说，老师会看到学生自己在哪一步走偏。'],
+ ['Off-policy','异策略','用其他策略产生的样本来学习，例如用另一个模型预先生成的示范训练学生模型。'],
+ ['Transformer','注意力架构','让模型根据上下文判断哪些信息彼此相关，很多语言模型都采用这类结构。'],
+ ['MLP','多层感知机','把多层计算连接起来，让模型学会从输入特征到输出结果的关系。'],
+ ['GPU','图形处理器','擅长同时做大量相似计算，常用于训练模型和运行推理。'],
+ ['CPU','中央处理器','计算机执行通用指令和调度任务的核心部件，通常也负责给其他处理器分配工作。'],
+ ['RAM','随机存取存储器','程序运行时暂存数据的内存。模型和上下文能否装进设备，常受可用内存限制。'],
+ ['GPT','生成式预训练 Transformer','先用大量数据预训练，再根据已有的上下文逐步生成内容的一类模型。'],
+ ['JSON','数据交换格式','用字段和值组织数据，方便不同程序读取。例如一段文稿可以有时间、说话人和正文三个字段。'],
+ ['SDK','软件开发工具包','服务商把常用代码、工具和示例打包，开发者可以更快地把服务接到产品里。'],
+ ['OCR','光学字符识别','把截图或扫描件上的文字识别成能复制、搜索和编辑的文本。'],
+ ['ASR','自动语音识别','把说话声转换成文字。播客的自动转写就是一个例子，专名和同音词仍可能听错。'],
+ ['TTS','语音合成','把书面文字转换成可播放的人声，例如把一篇文章读出来。'],
+ ['RLVR','用可验证奖励做强化学习','用能自动核验的结果提供反馈，例如一道数学题最后有没有算对。'],
+ ['DPO','直接偏好优化','用同一个问题的两个回答和人们的偏好，直接训练模型更倾向于被选中的回答。'],
+ ['MoE','混合专家模型','模型内部有多个擅长不同处理方式的模块，每次只选择其中一部分参与计算。'],
+ ['Agent 蜂群','','多个智能体分工协作。一个拆任务，其他分别执行，再把各自的结果汇总。'],
+ ['长程任务','','需要经过很多次判断、工具调用和反馈才能完成的任务。前面一步出错，可能影响后面所有步骤。'],
+ ['端侧','','在用户自己的手机或电脑上进行计算。比如简单问题由本机的小模型直接回答。'],
+ ['端到端','','从原始输入一路处理到最终结果。例如直接衡量整个任务办没办成，包括所有中间步骤。'],
+ ['路由系统','','决定一条请求交给谁处理。例如简单问题留给小模型，困难问题再交给更大的模型。'],
+ ['泛化','','模型在训练时没见过的新情况里，也能用上已经学会的做法。'],
+ ['预训练','','先让模型从大量数据里学到通用能力，再针对具体需求继续训练。'],
+ ['算力','','计算设备能完成多少运算。做模型训练时，它会影响训练速度和成本。'],
+ ['显存','','计算卡用来存放模型参数和中间结果的内存。空间不够，模型就可能跑不起来。'],
+ ['过拟合','','在练过的题上表现很好，一换新题就容易出错。训练效果不能只看原来的样本。'],
+ ['量化','降低计算精度','用更少的位数表示模型参数，减少内存占用，有时会损失一点精度。'],
+ ['推理成本','','让训练好的模型完成一次请求要花的资源，和模型大小、输入输出长度等有关。'],
+ ['不可能三角','','这里说的是成本、速度和隐私。三项很难同时做到最好，产品需要取舍。'],
+ ['数据回流','','把使用中产生的结果与反馈带回评测或训练流程，用来发现问题、验证改动。'],
+ ['回测','','用过去的数据重放一种策略，看看按当时已有的信息行动，会得到什么结果。'],
+ ['数据对齐','','让不同来源的数据对应到同一个对象、时点和统计口径，避免把不同时刻的信息混在一起。'],
+ ['召回率','','所有应该找到的结果里，实际找回了多少。例如有十段相关原音，搜回八段，召回率就是八成。'],
+ ['准确率','','所有被检查的样本中，结果正确的比例。要先约定什么算正确，再看这个比例。']
+]
+// Display and search metadata only. Never insert expansions into the transcript.
+const fullNames={
+ MBTI:'Myers-Briggs Type Indicator',URL:'Uniform Resource Locator','AI Lab':'Artificial Intelligence Laboratory',
+ CPU:'Central Processing Unit',GPU:'Graphics Processing Unit',RAM:'Random Access Memory',
+ GPT:'Generative Pre-trained Transformer',MLP:'Multilayer Perceptron',JSON:'JavaScript Object Notation',
+ SDK:'Software Development Kit',OCR:'Optical Character Recognition',ASR:'Automatic Speech Recognition',
+ TTS:'Text to Speech',RLVR:'Reinforcement Learning with Verifiable Rewards',MoE:'Mixture of Experts',
+ DPO:'Direct Preference Optimization',Infra:'Infrastructure','TAU-bench':'Tool–Agent–User Benchmark',
+ FDE:'Forward Deployed Engineer',RSI:'Recursive Self-Improvement',PMF:'Product-Market Fit',
+ ROI:'Return on Investment',SFT:'Supervised Fine-Tuning',RL:'Reinforcement Learning',
+ RLHF:'Reinforcement Learning from Human Feedback',RAG:'Retrieval-Augmented Generation',
+ API:'Application Programming Interface',IDE:'Integrated Development Environment',
+ ARR:'Annual Recurring Revenue',OPC:'One-Person Company',SaaS:'Software as a Service',
+ PRD:'Product Requirements Document',DAU:'Daily Active Users',VC:'Venture Capital',
+ OPF:'One-Person Fund',PIT:'Point-in-Time',LoRA:'Low-Rank Adaptation',
+ QLoRA:'Quantized Low-Rank Adaptation',GRPO:'Group Relative Policy Optimization',
+ OPD:'On-Policy Distillation',SOTA:'State of the Art',GAN:'Generative Adversarial Network',
+ AGI:'Artificial General Intelligence',ASI:'Artificial Superintelligence',GUI:'Graphical User Interface',
+ DP:'Data Parallelism',TP:'Tensor Parallelism',PCB:'Printed Circuit Board',EDA:'Electronic Design Automation',
+ PQ:'Process and Quality',SQL:'Structured Query Language',AIGC:'AI-Generated Content',
+ LLM:'Large Language Model',MCP:'Model Context Protocol',GTM:'Go-to-Market',
+ AutoRL:'Automated Reinforcement Learning','RL as a Service':'Reinforcement Learning as a Service'
+}
+const relevant={
+ DP:/并行|训练参数|TP size/i,TP:/并行|训练参数|DP size/i,EDA:/电路|芯片|PCB/i,
+ OPD:/蒸馏|on-policy/i,PIT:/回测|point.in.time/i,VC:/投资|基金|融资|fund/i,
+ PQ:/Process and Quality/i,OPF:/one.person fund/i,OPC:/一人公司|个人创业|超级个体|一个人|one.person company/i,
+ MCP:/协议|模型上下文|工具|智能体|Agent/i,GTM:/市场|销售|营销|渠道|增长|产品/,
+ FDE:/客户|场景|部署|驻场|工程师|forward.deployed/i
+}
+// Selected explanations occur after the first mention. Only link verified passages.
+const examples={
+ 'crossing-kevin':{
+   EchoMind:[477.4],Studio:[439.53],Proxy:[477.4],
+   Harness:[1916.12,'模型外的规则和工具，决定它拿到什么信息、怎样调用工具。Kevin 举了工作流、技能和记忆的例子。'],
+   'Worker Model':[1667.78,'Kevin 说的小模型先接请求。简单的自己处理，难的交给基础模型。'],
+   'Reward Model':[889.6],'Reward Agent':[889.6],Advantage:[889.6],Rollout:[889.6],
+   '不可能三角':[1584.52],Quota:[1068.34,'这里的配额取决于场景多久更新一次、跑一轮训练花多少资源，不能直接按 Token 数来换算。'],
+   FDE:[644.34,'到客户现场，弄清数据从哪来、怎样才算做对，再把模型接进工作流。'],
+   PMF:[82.76,'Kevin 看两件事。客户在生产中用它有没有价值？换个客户，还要不要重做一遍？']
+ },
+ 'model-training-yuxin':{OPD:[1050.42],Benchmark:[1185.3,'用固定任务和标准给模型做一场考试。雨鑫提醒，考试成绩和真实使用效果要分开看。']},
+ 'ai-trading':{Harness:[432.74,'在这期交易案例里，它规定哪些判断可以执行，哪些需要被拦下或交给人处理。'],Alpha:[1084.34]}
+}
+const blocked=/^(产品经理|产品|经理|AI|PM|AI产品经理|人工智能|工作|模型|用户|用户需求|商业化|AI coding|coding|impact|taste)$/i
+const keyOf=s=>fold(s).replace(/[-–‑]/g,'')
+const variants={
+ AutoRL:['Auto RL'],Harness:['Harnesses'],Workflow:['Workflows'],Skill:['Skills'],
+ Agent:['Agents'],Benchmark:['Benchmarks'],Token:['Tokens'],Rollout:['Rollouts'],
+ 'Base Model':['Base Models','基座模型','基模','底座模型'], 'Worker Model':['Worker Models'],
+ 'Reward Model':['奖励模型'], 'Reward Signal':['奖励信号'], 'Reward Function':['奖励函数'],
+ 'B 端':['B端'],'C 端':['C端'],'AI Lab':['AI Labs'],'Teacher Model':['教师模型'], 'AI Native':['AI-native'],'TAU-bench':['τ-bench'],
+ 'On-policy':['on policy'],'Off-policy':['off policy'],'Vibe Coding':['vibe-coding'],
+ 'Coding Agent':['Coding Agents'],SFT:['监督微调'],RL:['强化学习'], 'Agent 蜂群':['Agent蜂群'],
+ Context:['上下文'],Prompt:['提示词'],Infra:['基础设施'],Baseline:['基线'],
+ 'Agent Serving':['智能体服务'],Memory:['Agent 记忆'],'Local AI':['本地 AI']
+}
+const lookupPatterns=new Map()
+function conceptPattern(words){
+ const keys=[...new Set(words.filter(Boolean))].sort((a,b)=>b.length-a.length)
+ return keys.map(word=>literal(word).source).join('|')
+}
+function termPattern(term,aliases){
+ const key=JSON.stringify([term,...aliases])
+ if(!lookupPatterns.has(key))lookupPatterns.set(key,new RegExp(conceptPattern([term,...aliases]),'i'))
+ return lookupPatterns.get(key)
+}
+// A source from a different episode never acts as proof of a local mention.
+function suggestions(e,parts,concepts=[]){
+ const usable=parts.filter(p=>!p.review&&p.text)
+ if(!usable.length)return []
+ const body=usable.map(x=>x.text).join('\n')
+ const matches=new Map()
+ const context=[e.title,...(e.chapters||[]).map(x=>x.title)].join(' ')+' '+body
+ const inTech=/智能体|人工智能|强化学习|模型训练|模型评测|\bAI\b|AI产品|\bAgent\b|大模型|算法|机器学习|编程|GPU|后训练|开源模型/i.test(context)
+ const original=new Map(concepts.map(c=>[keyOf(c.term),c]))
+ function consider(term,subtitle,detail,technical=false){
+   const k=keyOf(term)
+   if(!detail||blocked.test(term)||matches.has(k))return
+   if(technical&&!inTech&&!/^(CPU|GPU|RAM|JSON|SDK|OCR|ASR|TTS|回测|数据对齐|召回率|准确率|算力|显存)$/.test(term))return
+   const concept=original.get(k)
+   const aliases=[...new Set([...(concept?.aliases||[]),...(variants[term]||[])])]
+   const re=termPattern(term,aliases)
+   if(!re.test(body))return
+   let cand=usable.filter(p=>re.test(p.text))
+   if(!cand.length)return
+   if(relevant[term]&&!cand.some(p=>relevant[term].test(p.text))&&!relevant[term].test(e.title||''))return
+   if(/^(RSI|RL|RAG|SFT|Trace|Agent|幻觉|蒸馏|Token|微调|RLHF)$/i.test(term)&&!inTech)return
+   if(/^Judge$/i.test(term)&&(!inTech||!cand.some(p=>/模型|评测|打分|判别器|model/i.test(p.text))))return
+   if(/^RSI$/i.test(term)&&!cand.some(p=>/训练|迭代|模型|生产|自我|Agent|\bRL\b|改进/i.test(p.text))&&!/强化学习|自我改进/.test(e.title))return
+   if(term==='RSI'&&e.id==='crossing-kevin')detail='比如让 Agent 用任务结果改进自己的做法。改进后的 Agent 又能从下一轮任务里继续学习。'
+   if(term==='RSI'&&e.id==='model-training-yuxin')detail='比如模型自己生成训练数据，训练后再生成更好的数据。雨鑫提醒，这些数据仍要人工复核。'
+   if(term==='不可能三角'&&e.id!=='crossing-kevin')return
+   if(term==='量化'){
+     const domain=technical?/精度|低比特|显存|[248]\s*(位|bit)|权重|压缩/i:/交易|策略|因子|炒股|回测|投资|基金|股票|金融|市场|收益|trading|选股|量化研究/i
+     cand=cand.filter(p=>domain.test(p.text+' '+e.title))
+     if(!cand.length)return
+   }
+   const example=examples[e.id]?.[term]
+   const exampleTime=example&&usable.some(p=>p.time===example[0])?example[0]:undefined
+   if(exampleTime!=null&&example[1])detail=example[1]
+   // Same spelling, different domains. Don't send a model term to a finance entry.
+   const ambiguous=term==='量化'&&technical
+   const identity=ambiguous?'model-quantization':undefined
+   const local=ambiguous||term==='量化'||/^(TP|DP|PIT|EDA|PQ)$/.test(term)
+   if(local&&relevant[term])cand=cand.filter(p=>relevant[term].test(p.text+' '+e.title))
+   if(!cand.length)return
+   const only=local?new Set(cand.map(c=>c.time)):null
+   matches.set(k,{term,subtitle,fullName:fullNames[term],exampleTime,detail,concept:ambiguous?undefined:concept,
+     identity,only,n:cand.length,time:cand[0].time,aliases})
+ }
+ if(e.id==='crossing-kevin'){
+   consider('EchoMind','本期提到的产品','Kevin 介绍，接入一个代理地址后，它收集智能体的执行记录，把评估、训练和重新部署串起来。')
+   consider('Studio','Pyromind Studio','嘉宾介绍的训练平台。开发者配置训练任务时，不用自己安排每台机器如何执行。')
+ }
+ for(const row of definitions)consider(...row)
+ for(const row of technicalTerms)consider(...row,true)
+ for(const c of concepts){
+   const source=c.sources?.find(s=>s.episodeId===e.id)
+   if(source)consider(c.term,'',source.detail)
+ }
+ return [...matches.values()].sort((a,b)=>a.time-b.time)
+}
+
+return {literal,suggestions,conceptPattern,blocked,keyOf}
+})()
+// The saved example cards are kept apart from the 12 JD retrieval excerpts.
+const queueOrder=[14,12,0,13,15,16,1,2,3,4,5,6,7,8,9,10,11]
+const cardKey=dictionary.keyOf
+const namesOf=g=>[g.term,...(g.aliases||[])]
+const byShow=shows.map((e,n)=>dictionary.suggestions(e,clips.filter(c=>c.show===n)))
+const clipCards=clips.map(c=>{
+ const matches=byShow[c.show].filter(g=>(!g.only||g.only.has(c.time))&&namesOf(g).some(w=>dictionary.literal(w).test(c.text)))
+ return c.auto?[{...c.auto,source:'generated'},...matches]:matches
+})
+const matchesCard=(g,value)=>[...namesOf(g),g.fullName,g.subtitle].some(s=>s&&cardKey(s).includes(cardKey(value)))
+let tip=null,tipOwner=null,rewind=null,draftText='',draftCards=[]
+function wordMarkup(text,cards,i,anchor){
+ const names=new Map(),used=new Set()
+ cards.forEach((g,j)=>namesOf(g).forEach(w=>{if(!names.has(cardKey(w)))names.set(cardKey(w),j)}))
+ const pattern=dictionary.conceptPattern(cards.flatMap(namesOf))
+ const start=anchor?text.indexOf(anchor):-1,end=start+(anchor?.length||0)
+ let k=0,html=''
+ function plain(stop){
+   for(const cut of [start,end,stop])if(cut>k&&cut<=stop){
+     const raw=esc(text.slice(k,cut))
+     html+=k>=start&&k<end?'<mark>'+raw+'</mark>':raw
+     k=cut
+   }
+ }
+ if(pattern)for(const m of text.matchAll(new RegExp(pattern,'gi'))){
+   const j=names.get(cardKey(m[0]))
+   if(j==null)continue
+   plain(m.index)
+   const again=used.has(j)
+   const tag=btn('define',esc(m[0]),'word'+(again?' again':''),
+     'data-i="'+i+'" data-j="'+j+'" aria-expanded="false"'+(again?' tabindex="-1" aria-label="解释 '+esc(cards[j].term)+'"':''))
+   html+=m.index>=start&&m.index<end?'<mark>'+tag+'</mark>':tag
+   used.add(j);k=m.index+m[0].length
+ }
+ plain(text.length)
+ return html
+}
+function cardTools(i){
+ const c=clips[i]
+ const detail=c.auto?'机器转写选段 · 释义来自已保存的模型结果':clipCards[i].length?'点虚线词看解释':''
+ const jump=i===0?'<a class="link" href="#concepts">看自动概念卡 '+icon('chev')+'</a>':''
+ return '<div class="spread word-tools"><small>'+detail+'</small>'+jump+'</div><div class="rewind"></div>'
+}
+function hideTip(focus=false){
+ if(!tip)return
+ const b=tipOwner
+ tip.remove();tip=null;tipOwner=null
+ b?.setAttribute('aria-expanded','false')
+ if(focus&&b?.isConnected)b.focus({preventScroll:true})
+}
+function alignTip(){
+ if(!tip)return
+ if(!tipOwner?.isConnected)return hideTip()
+ const r=tipOwner.getBoundingClientRect()
+ const w=tip.offsetWidth,h=tip.offsetHeight
+ const margin=10,bottom=innerHeight-(innerWidth<=850&&!modal.open?76:10)
+ const x=Math.max(margin,Math.min(innerWidth-w-margin,r.left+(r.width-w)/2))
+ const above=r.top>h+margin+10&&(r.bottom+h+12>bottom||r.top>innerHeight*.52)
+ const y=Math.max(margin,Math.min(bottom-h,above?r.top-h-9:r.bottom+9))
+ tip.style.left=x+'px';tip.style.top=y+'px'
+}
+function openTip(b,label,content){
+ hideTip()
+ tipOwner=b
+ b.setAttribute('aria-expanded','true')
+ tip=document.createElement('aside')
+ tip.className='gloss';tip.setAttribute('role','region');tip.setAttribute('aria-label',label)
+ tip.innerHTML=content
+ ;(modal.open?modal:document.body).append(tip)
+ alignTip()
+ if(b.matches(':focus-visible'))tip.querySelector('button')?.focus({preventScroll:true})
+}
+const closeTipButton=()=>btn('dismiss-tip',icon('close'),'bare','aria-label="收起小卡"')
+function explainAt(b,i,j){
+ const g=(i<0?draftCards:clipCards[i])[j]
+ if(!g)return
+ const source=g.source==='generated'?(g.inferred?'全称与释义均为模型推测 · 已保存':'本机模型生成 · 已保存'):g.source==='extract'?'摘自这份文稿':'已有词卡'
+ const at=i<0?null:g.source==='generated'?g.exampleTime:clips[i].time
+ const listen=at==null?'':btn('word-listen',icon('play')+'听提及处 '+time(at),'link','data-i="'+i+'" data-at="'+at+'"')
+ openTip(b,'概念解释','<div class="spread"><strong>'+esc(g.term)+'</strong>'+closeTipButton()+'</div>'+
+   (g.fullName?'<div class="english" lang="en">'+esc(g.fullName)+'</div>':'')+
+   (g.subtitle?'<div class="meaning">'+esc(g.subtitle)+'</div>':'')+
+   '<p>'+esc(g.detail)+'</p><small>'+source+'</small>'+listen)
+}
+function menuItems(q=''){
+ const entries=new Map()
+ for(const i of [which,...queueOrder])clipCards[i].forEach((g,j)=>{
+   const k=cardKey(g.term)
+   if(!entries.has(k)&&matchesCard(g,q))entries.set(k,{g,i,j})
+ })
+ return [...entries.values()].map(({g,i,j})=>btn('pick-word',esc(g.term),'term-chip'+(i===which?' nearby':''),
+   'data-i="'+i+'" data-j="'+j+'"')).join('')||'<small>选段里没有找到这个词。</small>'
+}
+function cardMenu(b){
+ openTip(b,'选段概念','<div class="spread"><strong>选段概念</strong>'+closeTipButton()+'</div><input placeholder="搜中文、缩写或英文全称" aria-label="查概念" type="search" maxlength="64"><div class="word-options">'+menuItems()+'</div>')
+ const field=tip.querySelector('input')
+ field.oninput=()=>{tip.querySelector('.word-options').innerHTML=menuItems(field.value.trim());alignTip()}
+ field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)tip.querySelector('.term-chip')?.click()}
+ field.focus({preventScroll:true})
+}
+function clearRewind(){
+ rewind=null
+ for(const el of document.querySelectorAll('.rewind'))el.innerHTML=''
+}
+function replayAt(i,at){
+ const current=+(tipOwner.closest('.player')?.dataset.clip??which)
+ const previous=playing===current&&started?audio.currentTime:clips[current].time
+ const origin=rewind||{i:current,at:previous,scroll:scrollY,offset:modal.scrollTop,rate:audio.playbackRate,full:!stopAtEnd}
+ hideTip()
+ if(i!==current){which=i;render()}
+ startAudio(i,at-clips[i].time)
+ rewind=origin
+ const container=(modal.open?modal:main).querySelector('.rewind')
+ container.innerHTML=btn('word-return',icon('back')+'回到 '+time(origin.at),'link')
+ if(current!==i&&innerWidth<=850)main.querySelector('.leading')?.scrollIntoView({block:'start'})
+}
+function restoreWord(){
+ const prior=rewind
+ if(!prior)return
+ const switched=which!==prior.i
+ silence();which=prior.i
+ if(switched)render()
+ const c=clips[which]
+ playing=which;stopAtEnd=!prior.full;position=prior.at-c.time
+ audio.defaultPlaybackRate=audio.playbackRate=prior.rate
+ audio.onloadedmetadata=()=>{
+   audio.currentTime=prior.at;started=true;sync()
+ }
+ audio.onerror=()=>audioMessage('原音暂时无法加载，请稍后重试。')
+ audio.src=shows[c.show].audio
+ audio.load()
+ scrollTo(0,prior.scroll);modal.scrollTop=prior.offset
+}
+function transcriptPage(){
+ return header('试一段新文稿','浏览器会查找已收录的概念，也能摘出原文明确给出的定义。','<a class="outline" href="#concepts">'+icon('back')+' 看模型实跑选段</a>')+
+ '<div class="two read-demo"><section class="card"><div class="spread"><h2>文稿</h2>'+btn('example-text','试试示例')+'</div>'+
+ '<textarea maxlength="30000" rows="9" spellcheck="false" autocomplete="off" aria-label="新文稿" placeholder="粘贴你想读的播客片段…">'+esc(draftText)+'</textarea>'+
+ '<div class="spread"><small>只在当前页面处理，不上传或保存。</small>'+btn('erase-text','清空','quiet')+'</div></section>'+
+ '<section class="card"><div class="spread"><h2>随文阅读</h2><small id="word-count" aria-live="polite"></small></div><div id="draft-preview"></div></section></div>'+
+ '<p class="fine">网页使用词库和原文提取规则。自动听写和模型释义在个人版运行。</p>'
+}
+function readDraft(){
+ hideTip()
+ const parts=draftText.split(/[\n。！？]+/).map((text,time)=>({time,text:text.trim()})).filter(p=>p.text)
+ draftCards=dictionary.suggestions({title:'',id:'pasted'},parts)
+ const seen=new Set(draftCards.flatMap(namesOf).map(cardKey))
+ for(const {text} of parts){
+   const m=text.match(/(?:^|[，,；;：:])\s*(?:所谓的?|这里的|我们说的)?[“「]?([\p{Script=Han}]{2,10}|[A-Za-z][\w-]{1,25})[”」]?[，, ]*(?:是指|指的是|就是指|也就是|就是|全称是|means\b|stands for\b)[，, ]*([^。！？；;]{6,96})$/iu)
+   if(!m||draftCards.length>=100)continue
+   const [,name,detail]=m
+   if(seen.has(cardKey(name))||dictionary.blocked.test(name)||/^(我|你|他|这个|那个|所以|然后|其实|现在|今天|大家|问题|我们|工作|想法)/.test(name)||/[<>]|https?:/i.test(detail))continue
+   draftCards.push({term:name,detail,source:'extract'});seen.add(cardKey(name))
+ }
+ $('#word-count').textContent=draftCards.length+' 个概念'
+ $('#draft-preview').innerHTML=draftText.trim()?'<div class="read-text">'+wordMarkup(draftText,draftCards,-1)+'</div><small>'+
+  (draftCards.length?'点虚线词看解释。':'暂时没找到有明确释义的概念。')+'</small>':'<p class="muted">粘贴文稿后，可以在这里点词查看解释。</p>'
+}
+function handleCards(action,b){
+ const i=+b.dataset.i,j=+b.dataset.j
+ if(action==='dismiss-tip')hideTip(true)
+ else if(action==='define'){if(tipOwner===b)hideTip();else explainAt(b,i,j)}
+ else if(action==='card-menu'){if(tipOwner===b)hideTip();else cardMenu(b)}
+ else if(action==='pick-word')explainAt(tipOwner,i,j)
+ else if(action==='word-listen')replayAt(i,+b.dataset.at)
+ else if(action==='word-return')restoreWord()
+ else if(action==='example-text'||action==='erase-text'){
+  draftText=action==='erase-text'?'':'白平衡是指校正光源带来的偏色，让白色物体在画面里仍然呈现白色。\n\n在客户现场做部署的 FDE，要先弄清楚客户用什么标准验收。'
+  $('.read-demo textarea').value=draftText;readDraft()
+ }else return false
+ return true
+}
+document.addEventListener('input',e=>{if(e.target.matches('.read-demo textarea')){draftText=e.target.value;readDraft()}})
+document.addEventListener('pointerdown',e=>{if(tip&&!tip.contains(e.target)&&!tipOwner.contains(e.target))hideTip()},true)
+document.addEventListener('keydown',e=>{if(tip&&e.key==='Escape'){e.preventDefault();e.stopPropagation();hideTip(true)}},true)
+document.addEventListener('scroll',e=>{if(tip&&!tip.contains(e.target))alignTip()},true)
+window.addEventListener('resize',alignTip)
+
 function quote(i){
  const s=clips[i]
  return esc(s.text).replace(esc(s.anchor),'<mark>'+esc(s.anchor)+'</mark>')
@@ -395,6 +868,7 @@ function clipItem(i,note=''){
  <h3>${esc(c.title)}</h3>${note?'<p class="muted">'+esc(note)+'</p>':''}<div class="inline">${peek(i,'听原音')}${saveBtn(i)}</div></div></div>`
 }
 function openSheet(title,content,kind='plain'){
+ hideTip()
  if(!modal.open){savedFocus=document.activeElement;savedScroll=scrollY}
  layer=kind
  modal.innerHTML=`<div class="dialogtop"><h2 id="sheetTitle">${title}</h2>${btn('close',icon('close'),'bare','aria-label="关闭"')}</div>${content}`
@@ -402,6 +876,7 @@ function openSheet(title,content,kind='plain'){
  document.body.classList.add('locked');modal.scrollTop=0
 }
 function closeSheet(){
+ hideTip()
  if(layer==='listen')silence()
  const leadAudio=$('.leadAudio')
  if(leadAudio){leadAudio.onerror=leadAudio.onloadedmetadata=null;leadAudio.pause();leadAudio.removeAttribute('src');leadAudio.load()}
@@ -422,16 +897,18 @@ function player(i){
  </div></div>
  <div class="transport">${btn('toggle',icon('play'),'roundplay','data-i="'+i+'" aria-label="从 '+time(c.time)+' 播放原音"')}
  <div class="sound"><div class="wave">${bars}</div><input type="range" min="0" max="1000" value="0" aria-label="片段播放位置" data-seek="${i}"></div><span class="elapsed">${time(c.time)}</span></div>
- <div class="msg" aria-live="polite"></div><blockquote>${quote(i)}</blockquote>
- <div class="spread meta">${link(e.url,'节目原页')}${btn('full','继续听上下文 '+icon('arrow'),'link','data-i="'+i+'"')}</div></div>`
+ <div class="msg" aria-live="polite"></div><blockquote class="read-text">${wordMarkup(c.text,clipCards[i],i,c.anchor)}</blockquote>
+ ${cardTools(i)}<div class="spread meta">${link(e.url,'节目原页')}${btn('full','继续听上下文 '+icon('arrow'),'link','data-i="'+i+'"')}</div></div>`
 }
 function playSheet(i,autoplay=true){
+ hideTip()
  silence()
  const c=clips[i];which=i
  openSheet('回听原音',player(i)+`<div class="sheetfoot">${btn('close',icon('back')+'返回刚才的位置','outline')}<small>音频来自节目方</small></div>`,'listen')
  if(autoplay)startAudio(i)
 }
 function silence(){
+ clearRewind()
  audio.pause();audio.onloadedmetadata=null;audio.onerror=null;audio.removeAttribute('src');audio.load();playing=null;position=0;started=false
  sync()
 }
@@ -570,7 +1047,7 @@ function casePage(){
  <div class="casegrid"><section class="card leading">
  <div class="spread"><span class="eyebrow"><i>01</i>找回一段思路</span>${btn('audit','回看模型分析 '+icon('chev'),'quiet')}</div>
  ${player(0)}
- <div class="takeaway"><div class="inline">${icon('wave')} 可以借用的一步 ${btn("to-lab","试着改价 "+icon("down"),"link skip-lab")}</div><p>把操作逐步记下来，沿着记录找出第一次改错价格的地方。</p></p></div>
+ <div class="takeaway"><div class="inline">${icon('wave')} 可以借用的一步 ${btn("to-lab","试着改价 "+icon("down"),"link skip-lab")}</div><p>把操作逐步记下来，沿着记录找出第一次改错价格的地方。</p></div>
  </section>
  <section class="card" id="lab" aria-live="polite">${shop()}</section></div>
  <section class="related"><div class="spread"><h2>还有两段，可以一起听</h2><a class="link" href="#library">去知识库 ${icon('arrow')}</a></div>
@@ -594,8 +1071,8 @@ function audit(original=false){
 }
 function about(){
  const sample='收集 Agent 的运行轨迹'
- const exact=clips.filter(c=>compact(c.text).includes(compact(sample)))
- const result=rank(sample)
+ const exact=clips.slice(0,12).filter(c=>compact(c.text).includes(compact(sample)))
+ const result=rank(sample).filter(x=>x.i<12)
  openSheet('设计与验证',`<p class="cap">听见之后　/　播客知识回听工具</p>
  <h3>起点是一次没搜到</h3><p>以前听过的方法，到了准备面试时却想不起原话。测试时，搜「收集 Agent 的运行轨迹」漏掉了真正有用的一段。回去一看，嘉宾用的词是「抓取」。</p>
  <div class="play-alert"><b>用同一组 12 段文稿现场对照</b><p>查「${sample}」</p><div class="proof"><b>原文逐字查找</b><span>${exact.length} 段</span><b>加入索引词查找</b><span>${result.length} 段</span></div>${btn('memory','去知识库验证 '+icon('arrow'))}</div>
@@ -606,7 +1083,8 @@ function about(){
  <h3>怎么检验推荐有没有帮助？</h3>
  <p>我把播客里的做法改成一道能动手验证的题。菜单模拟会在需求、参数或写入环节引入一处错误。只看「成功」回执，两次都会通过。核对真实写入的字段，才会发现套餐被误改了。</p>
  <p class="muted">这验证了检查方法能抓住预设的错误。它无法证明真实业务的错误率下降了多少。</p>
- <h3>从个人版到这里</h3><p>个人版可自动搜集节目，在本机转写听过的片段，找跨期联系，并回查之前的 JD。一次实测从雨鑫 19:45 找到 Kevin 48:31。</p>
+ <h3>听不懂一个词时</h3><p>点文稿里带虚线的词，就能看到简短解释。个人版用本机模型分两轮选词、写释义，再从文稿中核对出现位置。网页保留了三张实跑卡，回听可核对原词。粘贴自己的文稿时，浏览器按词库和原文定义即时识别，不会发送文稿或调用模型。</p><div class="inline"><a class="link" href="#concepts">回看自动概念卡 →</a><a class="link" href="#transcript">试一段新文稿 →</a></div>
+ <h3>从个人版到这里</h3><p>个人版可自动搜集节目，在本机分段转写新节目、识别概念，找跨期联系，并回查之前的 JD。一次实测从雨鑫 19:45 找到 Kevin 48:31。</p>
  <p class="muted">网页保留了这份分析和选段。输入新 JD 时，浏览器会重新拆分并按关键词查找，不会调用模型。菜单数据为教学模拟。目录来自一次公开节目搜索，播放时连接原音源。</p>
  <div class="sheetfoot">${btn('audit','看实跑明细','outline')}${btn('pairs','看跨期联系 '+icon('arrow'),'primary')}</div>`)
 }
@@ -627,6 +1105,8 @@ function rank(q,forJD=false){
  const t=compact(q),keys=[...tokens(q)]
  if(!t)return []
  return clips.flatMap((c,i)=>{
+   if(forJD&&i>=12)return []
+   if(!forJD&&t.length>=2&&clipCards[i].some(g=>matchesCard(g,q)))return [{i,score:60,why:'概念名称或释义匹配'}]
    const s=shows[c.show],hit=index[i]
    const exact=t.length>=2&&(compact(c.text).includes(t)||compact(c.anchor).includes(t))
    const person=!forJD&&t.length>=2&&compact(s.speaker+s.name).includes(t)
@@ -648,8 +1128,8 @@ function searchInput(name,val,placeholder){return `<label class="search">${icon(
 function blank(s){return `<div class="empty-state">${s}</div>`}
 function library(){
  return header('知识库','用一个关键词或一位嘉宾的名字，找回那段原音。')+
- searchInput('query',query,'搜原文与索引词，比如「运行轨迹」')+
- `<div id="library-results">${libraryResults()}</div><p class="fine">网页收录 5 期节目的 12 段精选原文。收藏与已听状态仅保留在本次打开的页面中。</p>`
+ searchInput('query',query,'搜原文、概念或英文全称')+
+ `<div id="library-results">${libraryResults()}</div><p class="fine">网页收录 6 期节目中的 17 个选段，其中 3 段为机器转写。收藏与已听状态仅保留在本次打开的页面中。</p>`
 }
 function libraryResults(){
  const bar=`<div class="filters">${['全部片段','已收藏 '+saved.size,'听过的片段','跨期联系'].map((n,i)=>btn('filter',n,'chip','data-i="'+i+'" aria-pressed="'+(scope===i)+'"')).join('')}</div>`
@@ -668,10 +1148,10 @@ function libraryResults(){
 }
 function listenPage(){
  const c=clips[which],e=shows[c.show]
- return header('收听','循着时间点回到原音。遇到可能用得上的片段，可以先收藏。')+
- `<div class="casegrid listenlayout"><section class="card leading"><div class="eyebrow">${icon('wave')} 原音跟读</div><h2>${esc(c.title)}</h2>${player(which)}
- <p class="muted">${esc(e.title)}</p><div class="spread foot">${btn('prev',icon('back')+'上一段','quiet','disabled'.repeat(which===0?1:0))}${btn('speed','1×','outline','aria-label="切换语速"')}${btn('next','下一段'+icon('arrow'),'quiet',which===clips.length-1?'disabled':'')}</div></section>
- <section class="card playlist"><div class="spread"><h2>选段</h2><small>5 期 · 12 段</small></div>${clips.map((s,i)=>btn('select',`<span>${time(s.time)}</span><div class="grow">${esc(s.title)}<small>${esc(shows[s.show].speaker)}</small></div>`,'track '+(i===which?'on':''),'data-i="'+i+'"')).join('')}</section></div>`
+ return header('收听','点文稿里的虚线词看解释，随时回到原音。','<a class="outline" href="#transcript">'+icon('doc')+' 试一段新文稿</a>')+
+ `<div class="casegrid listenlayout"><section class="card leading"><div class="spread"><div class="eyebrow">${icon('wave')} ${c.auto?'个人版自动识别 · 实跑回看':'原音跟读'}</div>${btn('card-menu','查概念 '+icon('down'),'link','aria-expanded="false"')}</div><h2>${esc(c.title)}</h2>${player(which)}
+ <p class="muted">${esc(e.title)}</p><div class="spread foot">${btn('prev',icon('back')+'上一段','quiet','disabled'.repeat(which===queueOrder[0]?1:0))}${btn('speed','1×','outline','aria-label="切换语速"')}${btn('next','下一段'+icon('arrow'),'quiet',which===queueOrder.at(-1)?'disabled':'')}</div></section>
+ <section class="card playlist"><div class="spread"><h2>选段</h2><small>6 期 · 17 段</small></div>${queueOrder.map(i=>{const s=clips[i];return btn('select',`<span>${time(s.time)}</span><div class="grow">${esc(s.title)}<small>${esc(shows[s.show].speaker)}</small></div>`,'track '+(i===which?'on':''),'data-i="'+i+'"')}).join('')}</section></div>`
 }
 function discover(){
  return header('发现','把正在想的问题，带去下一期播客。')+
@@ -693,7 +1173,7 @@ function lead(i){
  a.src=e.audio;a.load()
 }
 function jdPage(){
- return header('换一份 JD 试试','拆出工作任务，再去 12 段真实选段里找线索。','<a class="outline" href="#case">'+icon('back')+'回到示例</a>')+
+ return header('换一份 JD 试试','拆出工作任务，再去 原有的 12 段选段里找线索。','<a class="outline" href="#case">'+icon('back')+'回到示例</a>')+
  `<section class="card jd"><div class="spread"><label for="raw"><strong>岗位描述或一个问题</strong></label>${btn('fill','填入滴滴原文')}</div>
  <textarea id="raw" rows="6" maxlength="16000" placeholder="比如，怎么收集 Agent 运行轨迹，排查工作流在哪一步出错？">${esc(jdText)}</textarea><div class="spread"><small>网页按原文和索引词检索。输入只在当前页面处理，不调用模型。</small>${btn('parse','拆分并查找 '+icon('arrow'),'primary')}</div></section>
  <div id="results">${parsedJD?jdResults():''}</div>`
@@ -712,19 +1192,22 @@ function jdResults(){
  return `<section class="related"><span class="cap">本页即时拆分 · 关键词线索</span><h2>${esc(p.title||'拆分结果')}</h2><p>${p.duties.length} 条职责 · ${p.qualifications.length} 条资格 · ${p.notes.length} 条说明</p>${jdText.trim()===D.raw.trim()?'<div class="play-alert">这份 JD 还有一份之前保留的模型分析，可与下方关键词结果对照。'+btn('audit','看已保存的模型分析 '+icon('arrow'))+'</div>':''}${other('资格',p.qualifications)}${other('说明',p.notes)}${other('忽略的行',p.skipped)}</section>${list}`
 }
 
-const pages={case:casePage,listen:listenPage,library:library,discover,jd:jdPage}
+const pages={case:casePage,listen:listenPage,concepts:listenPage,transcript:transcriptPage,library:library,discover,jd:jdPage}
 function render(){
+ hideTip()
  const id=location.hash.slice(1)
  route=Object.hasOwn(pages,id)?id:'case'
  document.querySelectorAll('nav a').forEach(a=>{
-   if(a.hash==='#'+(route==='jd'?'case':route))a.setAttribute('aria-current','page')
+   if(a.hash==='#'+(route==='jd'?'case':['transcript','concepts'].includes(route)?'listen':route))a.setAttribute('aria-current','page')
    else a.removeAttribute('aria-current')
  })
  main.innerHTML=pages[route]()
+ if(route==="transcript")readDraft()
  sync()
 }
 function go(id){if('#'+id===location.hash)changePage();else location.hash=id}
 function changePage(){
+ if(location.hash==="#concepts")which=14
  if(modal.open)closeSheet()
  silence();audio.defaultPlaybackRate=audio.playbackRate=1;render();scrollTo(0,0)
 }
@@ -760,10 +1243,11 @@ document.addEventListener('click',event=>{
    else{stopAtEnd=false;audioMessage('已打开连续收听，可随时暂停。');audio.play().catch(()=>audioMessage('请点播放键继续。'))}
  }
  if(a==='peek')playSheet(i)
+ if(handleCards(a,b,event))return
  if(a==='lead')lead(i)
  if(a==='speed'){const next=audio.playbackRate===1?1.25:audio.playbackRate===1.25?1.5:audio.playbackRate===1.5?2:1;audio.defaultPlaybackRate=audio.playbackRate=next;b.textContent=next+'×'}
  if(['select','prev','next'].includes(a)){
-   const at=a==='select'?i:which+(a==='prev'?-1:1)
+   const at=a==='select'?i:queueOrder[queueOrder.indexOf(which)+(a==='prev'?-1:1)]
    which=Math.min(clips.length-1,Math.max(0,at))
    silence();render();audio.defaultPlaybackRate=audio.playbackRate=1;startAudio(which)
    if(innerWidth<850)main.querySelector('.leading').scrollIntoView()
