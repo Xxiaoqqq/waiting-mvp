@@ -18,6 +18,11 @@ export const blankWork=()=>({done:{},cards:[]})
 // Publisher spelling may corroborate a mention, never create one or supply an anchor.
 function supported(term,detail,p,parts,e){
  const re=literal(term)
+ // Reject product versions, generic audience labels and colloquialisms even on cached cards.
+ if(generic.test(term)||blocked.test(key(term))||/^(?:人以群分|激发态|[\u3400-\u9fff]{1,6}(?:客户|人群|团队|同学|朋友|老师|经理|岗位))$/.test(term))return false
+ if(/^[a-z][a-z. -]*\d+(?:\.\d+)+(?:[a-z\d-]*)$/i.test(term))return false
+ if(p.auto&&/^[A-Za-z]+[\w.-]*\d[\w.-]*$/.test(term)&&!re.test(e?.title||'')&&
+    !parts.some(q=>q!==p&&usable(q)&&re.test(q.text)))return false
  const claim=detail.match(/无需|完全不|绝对|永远|一定能|必然|大幅|显著|彻底/)
  if(claim&&!p.text.includes(claim[0]))return false
  if(!p.auto||!/^\p{Script=Han}{5,}$/u.test(term))return true
