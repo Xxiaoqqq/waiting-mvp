@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; worker-src 'self' blob:; connect-src 'self' blob: https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://listen-audio-xq.guoxiaoqing2003.chatgpt.site https://itunes.apple.com https://podcast.xmcdn.com https://media.xyzcdn.net https://cdn.lizhi.fm https://aod.cos.tx.xmcdn.com https://v.typlog.com https://dts-api.xiaoyuzhoufm.com https://jt.ximalaya.com https://r.typlog.com; media-src https: blob:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; worker-src 'self' blob:; connect-src 'self' blob: https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://listen-audio-xq.guoxiaoqing2003.chatgpt.site https://itunes.apple.com https://api.microlink.io https://podcast.xmcdn.com https://media.xyzcdn.net https://cdn.lizhi.fm https://aod.cos.tx.xmcdn.com https://v.typlog.com https://dts-api.xiaoyuzhoufm.com https://jt.ximalaya.com https://r.typlog.com; media-src https: blob:; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="description" content="当你要解决一个新问题，找回曾经听过的一段方法。用一次菜单改价，体验从岗位需求回到播客原音。">
 <meta name="theme-color" content="#f9faff">
 <title>听见之后 · 找回听过的方法</title>
@@ -316,6 +316,18 @@ summary{font-size:15px;font-weight:570}
 .quality-select select{font:inherit;color:var(--blue);border:1px solid var(--line);border-radius:9px;background:#f6f8ff;padding:6px}
 
 #trans-toggle[hidden],#trans-help[hidden]{display:none}
+.catalogue-search{margin:24px 0 6px}
+.live-search .search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--pale)}
+#share-note.share-error{color:var(--warm)}
+.discovery-tools .usage{border-top:1px solid var(--line);padding-top:14px}
+.discovery-tools{grid-template-columns:minmax(0,1fr)}
+.live-search input{min-width:0}
+.live-search .outline{padding:9px 14px}
+@media(max-width:500px){
+ .live-search .search{gap:7px;padding-inline:9px}
+ .live-search .search svg{display:none}
+ .live-search .primary,.live-search .outline{font-size:14px;padding:8px 10px}
+}
 </style></head>
 <body>
 <header><div class="mast shell"><a class="brand" href="#case" aria-label="听见之后 · 案例首页"><svg viewBox="0 0 34 34" width="32" height="32"><path d="M3 15v5M10 8v18M17 3v28M24 9v16M31 14v6" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round"/></svg>听见之后</a><nav aria-label="主导航"></nav><button class="about" data-do="about">设计与验证 <span>↗</span></button></div></header>
@@ -690,14 +702,21 @@ function suggestions(e,parts,concepts=[]){
  const body=usable.map(x=>x.text).join('\n')
  const matches=new Map()
  const context=[e.title,...(e.chapters||[]).map(x=>x.title)].join(' ')+' '+body
- const inTech=/智能体|人工智能|强化学习|模型训练|模型评测|\bAI\b|AI产品|\bAgent\b|大模型|算法|机器学习|编程|GPU|后训练|开源模型/i.test(context)
+ const inTech=/智能体|人工智能|强化学习|模型训练|模型评测|\bAI\b|AI产品|\bAgent(?:ic|s)?\b|大模型|算法|机器学习|编程|GPU|后训练|开源模型|检索增强生成|向量数据库|大语言模型|语言模型|retrieval[ -]augmented generation|\bLLMs?\b/i.test(context)
  const original=new Map(concepts.map(c=>[keyOf(c.term),c]))
  function consider(term,subtitle,detail,technical=false){
    const k=keyOf(term)
    if(!detail||blocked.test(term)||matches.has(k))return
    if(technical&&!inTech&&!/^(CPU|GPU|RAM|JSON|SDK|OCR|ASR|TTS|回测|数据对齐|召回率|准确率|算力|显存)$/.test(term))return
    const concept=original.get(k)
-   const aliases=[...new Set([...(concept?.aliases||[]),...(variants[term]||[])])]
+   // A speaker may say the expanded name instead of the abbreviation.
+   // Keep context gates below and require a literal match in the audio transcript.
+   const spoken=[]
+   if(fullNames[term]&&/^[A-Z]{2,}$/.test(term)){
+     if(/^\p{Script=Han}{4,}$/u.test(subtitle)&&!/^(JSON|SOTA|PQ|RLVR|PIT)$/.test(term))spoken.push(subtitle)
+     if(!/^(PQ|PIT|SOTA|RL)$/.test(term))spoken.push(fullNames[term],fullNames[term].replaceAll('-',' '))
+   }
+   const aliases=[...new Set([...(concept?.aliases||[]),...(variants[term]||[]),...spoken])]
    const re=termPattern(term,aliases)
    if(!re.test(body))return
    let cand=usable.filter(p=>re.test(p.text))
@@ -1218,6 +1237,18 @@ function listenPage(){
  <p class="muted">${esc(e.title)}</p><div class="spread foot">${btn('prev',icon('back')+'上一段','quiet','disabled'.repeat(which===queueOrder[0]?1:0))}${btn('speed','1×','outline','aria-label="切换语速"')}${btn('next','下一段'+icon('arrow'),'quiet',which===queueOrder.at(-1)?'disabled':'')}</div></section>
  <section class="card playlist"><div class="spread"><h2>选段</h2><small>6 期 · 17 段</small></div>${queueOrder.map(i=>{const s=clips[i];return btn('select',`<span>${time(s.time)}</span><div class="grow">${esc(s.title)}<small>${esc(shows[s.show].speaker)}</small></div>`,'track '+(i===which?'on':''),'data-i="'+i+'"')}).join('')}</section></div>`
 }
+// Never submit the clipboard or a share URL. Only a single public ID can leave this field.
+function episodeID(raw){
+ const input=String(raw||'').trim()
+ const bare=input.match(/^\/episode\/([0-9a-f]{24})\/?(?:[?#][^\s]*)?$/i)
+ if(bare)return bare[1].toLowerCase()
+ const links=input.matchAll(/(?:^|[\s\p{Script=Han}“‘”’"'（）(《》【】\[<，：、…])(?:https:\/\/)?(?:www\.)?xiaoyuzhoufm\.com\/episode\/([0-9a-f]{24})\/?(?=$|[?#\s\p{Script=Han}。！？，、”’"'）)》】\]>…])/giu)
+ const ids=new Set(Array.from(links,m=>m[1].toLowerCase()))
+ if(ids.size!==1)throw Error(ids.size?'一次只收录一期，请粘贴一个单集链接。':'请粘贴小宇宙的单集链接，栏目主页无法收录。')
+ return [...ids][0]
+}
+
+
 const inference=(()=>{const {literal,suggestions,blocked}=dictionary
 // A mention alone (a name, a label, or the value of a test) is not an explanation.
 function isExplanation(word,answer){
@@ -1386,20 +1417,20 @@ const live=(()=>{
    if(s.file||s.erased)return
    store('put',s.e.id,{...s.data,e:s.e,updated:Date.now()}).catch(()=>{if(current(s))$('#live-cache').textContent='存储空间不足，仅在本次打开时保留'})
  }
- let recent=[]
+ let recent=[],importing
  function historyPanel(kind){
    if(!recent.length)return ''
    const needle=compact(kind==='library'?query:term)
-   const matches=recent.flatMap(({e,parts,finished})=>{
-     if(!validEntry(e)||!parts?.length)return []
+   const matches=recent.flatMap(({e,parts,finished,paused,collected})=>{
+     if(!validEntry(e)||(!parts?.length&&!collected))return []
      const part=needle&&parts.find(p=>compact(p.text).includes(needle))
      if(needle&&!part&&!compact(e.title+e.show).includes(needle))return []
      return ['<a class="recent-entry" href="#episode/'+esc(e.id)+(part?'/'+Number(part.time):'')+'"><span class="grow">'+
-      '<small>'+esc(e.show)+' · '+(finished?'已转完':'已转 '+parts.length+' 段')+(part?' · '+time(part.time):'')+'</small>'+
+      '<small>'+esc(e.show)+' · '+(finished?'已转完':parts.length?'已转 '+parts.length+' 段':'已收录 · 待转写')+(paused?' · 已暂停':'')+(part?' · '+time(part.time):'')+'</small>'+
       '<span>'+esc(part?part.text:e.title)+'</span></span>'+icon('chev')+'</a>']
    })
    if(!matches.length)return ''
-   return '<section class="recent"><div class="eyebrow">'+icon('wave')+' 本机转写</div>'+matches.slice(0,kind==='library'?10:2).join('')+
+   return '<section class="recent"><div class="eyebrow">'+icon('wave')+' 本机收录与转写</div>'+matches.slice(0,kind==='library'?matches.length:2).join('')+
     (kind==='discover'&&matches.length>2?'<a href="#library" class="link">查看其他转写</a>':'')+'</section>'
  }
  async function recentList(){
@@ -1413,8 +1444,8 @@ const live=(()=>{
     cursor.onsuccess=()=>{
       const c=cursor.result
       if(c){
-       const {e,parts,finished,updated}=c.value
-       if(parts?.length&&validEntry(e))out.push({e,parts,finished,updated})
+       const {e,parts,finished,updated,collected,paused}=c.value
+       if((parts?.length||collected)&&validEntry(e))out.push({e,parts,finished,updated,collected,paused})
        c.continue()
       }else if(box.isConnected){
        recent=out.sort((a,b)=>(b.updated||0)-(a.updated||0))
@@ -1432,7 +1463,7 @@ const live=(()=>{
   return '<div class="catalogline live-row"><a class="grow" href="#episode/'+esc(e.id)+'"><small>'+esc(e.show)+(e.duration?'　'+time(e.duration):'')+'</small><h3>'+esc(e.title)+'</h3></a><a class="jump" href="#episode/'+esc(e.id)+'">'+icon('play')+'跟读</a></div>'
  }
  function address(e){
-   if(e.id.startsWith('au-')){
+   if(e.id.startsWith('au-')||e.id.startsWith('xy-')){
     const match=e.play?.match(/^https:\/\/media\.xyzcdn\.net\/((?:[a-f0-9]{24}\/)?[\w-]{18,100}\.(?:m4a|mp3|aac))$/)
     if(match)return service+'/xyz/'+match[1]
     if(/^\d{1,12}\/\d{1,14}$/.test(e.album))return service+'/album/'+e.album
@@ -1440,8 +1471,128 @@ const live=(()=>{
    return service+'/audio/'+e.id+(e.q?'?q='+encodeURIComponent(e.q):'')
  }
  const allowedURL=(u,re)=>{try{const x=new URL(u);return x.protocol==='https:'&&re.test(x.hostname)&&!x.username&&!x.password&&!x.port}catch{return false}}
- const validEntry=e=>e&&/^(?:au-\d{6,16}|ep-[a-f0-9]{16})$/.test(e.id)&&typeof e.title==='string'&&allowedURL(e.url,/^(www\.xiaoyuzhoufm\.com|podcasts\.apple\.com)$/)
+ const validId=id=>/^(?:au-\d{6,16}|ep-[a-f0-9]{16}|xy-[a-f0-9]{24})$/.test(id)
+ const xyURL=eid=>'https://www.xiaoyuzhoufm.com/episode/'+eid
+ const xyPlay=url=>typeof url==='string'&&/^https:\/\/media\.xyzcdn\.net\/(?:[a-f0-9]{24}\/)?[\w-]{18,100}\.(?:m4a|mp3|aac)$/.test(url)
+ const validEntry=e=>e&&validId(e.id)&&typeof e.title==='string'&&allowedURL(e.url,/^(www\.xiaoyuzhoufm\.com|podcasts\.apple\.com)$/)&&
+   (!e.id.startsWith('xy-')||e.url===xyURL(e.id.slice(3))&&xyPlay(e.play))
  const playable=u=>allowedURL(u,/^(?:dts-api\.xiaoyuzhoufm\.com|media\.xyzcdn\.net|podcast\.xmcdn\.com|aod\.cos\.tx\.xmcdn\.com|cdn\.lizhi\.fm|v\.typlog\.com|jt\.ximalaya\.com|r\.typlog\.com)$/)
+ const shareHelp='粘贴后自动收录到本机，边转写边生成概念卡。仅支持公开免费单集。'
+ const looksLikeLink=v=>/xiaoyuzhoufm\.com|https?:\/\/|^\/episode\//i.test(v)
+ function shareStatus(message=shareHelp,failed=false){
+   const b=$('[data-do="share-open"]'),hint=$('#share-note')
+   if(!b||!hint)return
+   b.disabled=!!importing;b.textContent=importing?'读取中…':failed&&$('#share-link').value?'重试':'收录并打开'
+   hint.classList.toggle('share-error',failed)
+   hint.textContent=message
+ }
+ function cancelImport(){
+   importing?.abort();importing=null
+ }
+ function identical(a,b){
+   return validEntry(a)&&(a.url===b.url||xyPlay(b.play)&&(a.play===b.play||a.play?.endsWith('/'+b.play.slice(8))))
+ }
+ // The preview supplies a title only. Never use a guessed title match or
+ // a preview clip as the source. Require the public podcast feed ID.
+ async function byTitle(eid,title,signal){
+   const url=xyURL(eid)
+   const hint=msg=>Object.assign(Error(msg),{canSearch:true})
+   const metaOptions={credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal}
+   if(!title){
+     if($('#share-note'))shareStatus('正在从公开链接预览核对节目标题…')
+     const response=await fetch('https://api.microlink.io/?url='+encodeURIComponent(url),metaOptions).catch(()=>null)
+     const body=response?.ok?await response.json().catch(()=>null):null
+     const d=body?.data
+     if(body?.status!=='success'||d?.url!==url||typeof d.title!=='string'||!d.title.trim())
+       throw hint('暂时读不到公开标题。可补充单集标题，我们会核对编号。')
+     title=d.title.trim().slice(0,190)
+   }
+   if(/https?:|www\.|xiaoyuzhoufm\.com|[?&#][\w.-]+=|[\x00-\x1f]/i.test(title))throw hint('请只填单集标题。')
+   if(signal.aborted)throw Error()
+   if($('#share-note'))shareStatus('正在公开播客目录核对这期的编号和音轨…')
+   const searchURL='https://itunes.apple.com/search?country=cn&media=podcast&entity=podcastEpisode&limit=40&term='
+   const short=title.replace(/^(?:vol[. ]*|ep[. ]*|第)?\d+[期.、｜\s]+/i,'').split(/[｜|，；：、,;！!？?]/).map(s=>s.trim()).find(s=>s.length>=5)
+   for(const key of new Set([title,short?.slice(0,24)].filter(Boolean))){
+     const r=await fetch(searchURL+encodeURIComponent(key),metaOptions).catch(()=>null)
+     if(!r?.ok)throw hint('公开播客目录暂时不可用，请稍后再试。')
+     const result=await r.json()
+     for(const x of result.results||[]){
+       if(x.episodeGuid!==eid||x.kind!=='podcast-episode'||x.episodeContentType!=='audio'||!x.trackName||!x.collectionName)continue
+       const m=/^https:\/\/dts-api\.xiaoyuzhoufm\.com\/track\/[a-f0-9]{24}\/([a-f0-9]{24})\/(media\.xyzcdn\.net\/.+)$/.exec(x.episodeUrl)
+       const play=m&&m[1]===eid?'https://'+m[2]:x.episodeUrl
+       const duration=Math.round(x.trackTimeMillis/1000)
+       if(!xyPlay(play)||!Number.isFinite(duration)||duration<=0)continue
+       return {id:'xy-'+eid,url,play,title:x.trackName.slice(0,190),show:x.collectionName.slice(0,90),duration}
+     }
+   }
+   throw hint('公开目录没有找到编号一致的完整音轨。可换用短标题查找，或选择本地音频。')
+ }
+ async function resolvePublic(eid,signal,searchTitle=''){
+   const r=await fetch(service+'/episode/'+eid,{credentials:'omit',referrerPolicy:'no-referrer',signal}).catch(()=>null)
+   if(signal.aborted)throw Error()
+   if(!r||[409,415,424,502,503,504].includes(r.status))return byTitle(eid,searchTitle,signal)
+   if(!r.ok)throw Error(({403:'仅支持公开免费单集，无法收录付费或私密内容。',404:'没有找到这期节目，请检查链接或确认节目仍然公开。',
+     422:'没有读到可用的公开音轨，可以选择本地音频跟读。',429:'节目页请求较多，请稍后再试。'})[r.status]||'暂时读不到公开节目页，请稍后重试。')
+   const {eid:id,url,play,title,show,duration}=await r.json()
+   if(eid!==id||url!==xyURL(eid)||!xyPlay(play)||typeof title!=='string'||!title||typeof show!=='string'||!show||!Number.isFinite(duration)||duration<=0)throw Error('单集信息不完整，请换一期。')
+   return {id:'xy-'+eid,url,play,title,show,duration}
+ }
+ // A saved record wins over a second identifier from the search directory.
+ // Write the source and existing work together, before the first speech window.
+ async function collect(e,signal){
+   const conn=await database()
+   if(signal.aborted)return
+   return new Promise((ok,no)=>{
+     const tx=conn.transaction('episodes','readwrite'),bucket=tx.objectStore('episodes')
+     const cur=bucket.openCursor()
+     let saved
+     const stop=()=>{try{tx.abort()}catch{}}
+     signal.addEventListener('abort',stop,{once:true})
+     tx.onabort=tx.onerror=()=>{signal.removeEventListener('abort',stop);no(Error())}
+     tx.oncomplete=()=>{signal.removeEventListener('abort',stop);ok(saved)}
+     cur.onsuccess=()=>{
+       const row=cur.result
+       if(row&&!identical(row.value.e,e)){row.continue();return}
+       const doc=row?.value||empty()
+       saved={...e,id:row?.key||e.id}
+       bucket.put({...doc,e:saved,collected:true,updated:Date.now()},saved.id)
+     }
+   })
+ }
+ async function receive(value,title=''){
+   const input=$('#share-link')
+   if(!input)return
+   cancelImport()
+   input.value='';$('#share-extra').hidden=true
+   if(!title)$('#share-title').value=''
+   let eid
+   try{eid=episodeID(value)}catch(err){shareStatus(err.message,true);return}
+   input.value=xyURL(eid)
+   const request=importing=new AbortController()
+   shareStatus('正在核对单集和公开音源…')
+   const timer=setTimeout(()=>request.abort(),56000)
+   try{
+     let e=[...catalogue.values(),...recent.map(r=>r.e)].find(e=>e.url===xyURL(eid)&&xyPlay(e.play))
+     if(!e)e=await resolvePublic(eid,request.signal,title)
+     if(importing!==request||!input.isConnected)return
+     const same=[...catalogue.values()].find(item=>identical(item,e))
+     if(same)e={...e,id:same.id}
+     const saved=await collect(e,request.signal).catch(()=>null)
+     if(importing!==request||!input.isConnected)return
+     if(request.signal.aborted)throw Error()
+     e=saved||e
+     catalogue.set(e.id,e)
+     term='';shown=8
+     go('episode/'+e.id)
+     flash(saved?'已收录，可在知识库找回':'本机存储不可用，仅在本页跟读')
+   }catch(err){
+     if(importing===request){
+       importing=null
+       $('#share-extra').hidden=!err.canSearch
+       shareStatus(/[\u3400-\u9fff]/.test(err.message)?err.message:'暂时无法读取，请检查网络后重试。',true)
+     }
+   }finally{clearTimeout(timer);if(importing===request)importing=null}
+ }
  function discoveryList(){
    const q=term.trim()
    const local=D.discovery.filter(e=>compact(e.title+e.show).includes(compact(q)))
@@ -1467,19 +1618,21 @@ const live=(()=>{
     const direct=!!dest&&playable(dest)&&['podcast.xmcdn.com','aod.cos.tx.xmcdn.com'].includes(new URL(dest).hostname)&&!new URL(dest).search
     const play=path?'https://'+path:direct?dest:media.search?'':media.href
     const album=media.hostname==='jt.ximalaya.com'?media.searchParams.get('album_id')+'/'+media.searchParams.get('track_id'):''
-    const e={album,direct,id:'au-'+x.trackId,title:x.trackName,show:x.collectionName,play,url:x.trackViewUrl,duration:Math.round(x.trackTimeMillis/1000)||0,q}
+    const url=/^[0-9a-f]{24}$/.test(x.episodeGuid)&&media.pathname.includes('/'+x.episodeGuid+'/')?xyURL(x.episodeGuid):x.trackViewUrl
+    const e={album,direct,id:'au-'+x.trackId,title:x.trackName,show:x.collectionName,play,url,duration:Math.round(x.trackTimeMillis/1000)||0,q}
     return validEntry(e)?[e]:[]
    })
  }
  async function search(){
   const q=term.trim(),n=++searchRun
+  if(looksLikeLink(q)){term='';$('#term').value='';return receive(q)}
   if(!/^[\p{Script=Han}a-zA-Z0-9 .+-]{1,32}$/u.test(q)||/\d{7}/.test(q))return flash('请输入简短的节目名或主题')
   const update=()=>{if(route==='discover')$('#discovery').innerHTML=discoveryList()}
   searching=true;found=q;pool=[];shown=10;update()
   try{
    const out=await direct(q,AbortSignal.timeout(16000)).catch(()=>directory(q,AbortSignal.timeout(16000)))
    if(n!==searchRun)return
-   pool=out;pool.forEach(e=>catalogue.set(e.id,e))
+   pool=out.map(e=>recent.find(r=>identical(r.e,e))?.e||e);pool.forEach(e=>catalogue.set(e.id,e))
    searchHint=out.length?'公开目录 · 找到 '+out.length+' 期可尝试跟读的节目':'公开目录没有找到可读音源，试试换个词。'
   }catch{if(n===searchRun)searchHint='公开目录暂时连不上。可以先听下方节目或选择本地音频。'}
   finally{if(n===searchRun){searching=false;update()}}
@@ -1488,9 +1641,13 @@ const live=(()=>{
   if(location.protocol==='file:')return header('发现','请在线打开公开版来使用自动跟读。','<a class="primary" href="https://xxiaoqqq.github.io/waiting-mvp/listen/#discover">在线跟读</a>')
   const sample=catalogue.get('ep-2e5facf6089d37bb')
   return header('发现','选一集，边听原音，边看它写下来。',fileButton())+
-   '<section class="card discovery-tools"><div class="live-search">'+searchInput('term',term,'搜节目或主题')+btn('find-new','搜新节目','primary')+'</div>'+
-   '<p class="muted">输入时筛选 60 集。点「搜新节目」才向公开目录发送搜索词。</p>'+
-   '<div class="usage">打开即转写，文稿留在本机。首次需下载模型，另计音频流量。</div>'+qualityChoice()+option()+'</section>'+
+   '<section class="card discovery-tools"><div class="live-search"><label class="search">'+icon('wave')+'<input id="share-link" type="search" autocomplete="off" spellcheck="false" aria-label="粘贴小宇宙单集分享链接" aria-describedby="share-note" placeholder="粘贴小宇宙链接"></label>'+btn('share-open','收录并打开','primary')+'</div>'+
+   '<p class="muted" id="share-note" role="status">'+shareHelp+'</p>'+
+   '<div id="share-extra" hidden><div class="live-search"><label class="search"><input type="search" autocomplete="off" id="share-title" aria-label="单集标题" placeholder="输入单集标题" maxlength="120"></label>'+btn('share-check','核对并收录','outline')+'</div></div>'+
+   '<small>只用单集编号查找。必要时将无参数的单集网址交给 Microlink 预览，再用标题查 Apple 播客。</small>'+
+   '<div class="usage">首次使用需下载模型，音频流量另计。文稿和小卡只保存在本机。</div>'+qualityChoice()+option()+'</section>'+
+   '<div class="live-search catalogue-search">'+searchInput('term',term,'搜节目或主题')+btn('find-new','搜新节目','outline')+'</div>'+
+   '<p class="muted">输入时筛选 60 集，点「搜新节目」才向公开目录发送搜索词。</p>'+
    (!term&&sample?'<div class="short-listen"><span>'+icon('wave')+' 先听一小段</span><a href="#episode/'+sample.id+'">'+esc(sample.show)+' · '+time(sample.duration)+' '+icon('play')+'</a></div>':'')+
    '<div id="live-recent"></div>'+
    '<div id="discovery">'+discoveryList()+'</div><h2 class="related">章节选听</h2>' + `<div class="two">${D.chapters.map((e,i)=>`<section class="card feature"><div class="inline">${cover(3+i)}<div><small>${esc(e.name)} · 章节选听</small><h3>${esc(e.chapter.title)}</h3></div></div><p class="muted">${esc(e.title)}</p>${btn('lead',icon('play')+'从 '+time(e.chapter.time)+' 听起','jump','data-i="'+i+'"')}</section>`).join('')}</div>`
@@ -1508,7 +1665,7 @@ const live=(()=>{
    '<div id="live-words"></div><small id="idea-msg"></small>'+
    '<details class="trans-settings"><summary>转写与概念设置</summary><p class="muted">本期使用'+(s.data.quality==='small'?'较大语音模型（约 270 MB）':'轻量语音模型（约 100 MB）')+'。若浏览器清理了缓存，需要重新下载。</p>'+option()+'<p class="muted">默认从词库和本期原话里找解释。开启后会继续用本机模型寻找新概念，可能有误。机器释义不会用于 JD 匹配。</p>'+
    '<p id="live-cache" class="muted">'+(s.file?'文件与结果仅本页可用，离开即清除。':'进度和文稿保存在当前浏览器，离开本期会暂停。')+'</p>'+
-   (s.file?'':btn('erase-live','清除本期文稿和进度','quiet'))+'</details></section>'+
+   (s.file?'':btn('erase-live','清除本期收录、文稿和进度','quiet'))+'</details></section>'+
    '<section class="card reading-column"><div class="spread"><h2>跟读</h2>'+btn('follow-now','跟随播放','link','id="follow-now" aria-pressed="true"')+'</div>'+
    '<div class="spread live-tools"><input id="live-filter" type="search" aria-label="搜索本期文稿" placeholder="搜本期原话或概念"><small id="live-n"></small></div>'+
    '<div id="live-text" class="read-text" tabindex="0" aria-label="本期机器转写"></div>'+
@@ -1520,6 +1677,7 @@ const live=(()=>{
    stopModel(s)
  }
  function leave(){
+   cancelImport()
    if(!session)return
    const s=session
    pause(s);session=null
@@ -1694,15 +1852,25 @@ const live=(()=>{
    const file=id==='file'?selectedFile:null
    const s=session={id,file,data:empty(),follow:true,words:[]}
    let cached
-   if(!file&&/^(?:au-\d{6,16}|ep-[a-f0-9]{16})$/.test(id))try{cached=await store('get',id)}catch{}
+   if(!file&&validId(id))try{cached=await store('get',id)}catch{}
    if(!current(s))return
-   const entry=catalogue.get(id)||cached?.e
+   let entry=cached?.collected?cached.e:catalogue.get(id)||cached?.e
+   if(!entry&&validId(id)&&id.startsWith('xy-')){
+     const request=importing=new AbortController()
+     const timer=setTimeout(()=>request.abort(),56000)
+     try{
+       entry=await resolvePublic(id.slice(3),request.signal)
+       if(current(s))s.data.collected=true
+     }catch{}finally{clearTimeout(timer);if(importing===request)importing=null}
+     if(!current(s))return
+   }
    const e=s.e=file?{id,title:file.name,show:'本地音频'}:validEntry(entry)&&entry
    if(!e){$('#live-root').innerHTML='<div class="card"><h2>重新选一集</h2><p class="fine">本地文件仅在本次打开时可读。新搜到的节目可以从发现页重新查找。</p>'+fileButton()+'</div>';return}
-   if(cached?.e?.url===e.url&&cached?.parts&&cached?.work)s.data=cached
+   if(cached?.parts&&cached?.work&&(cached.e?.url===e.url||identical(cached.e,e)))s.data=cached
    if(!s.data.duration)s.data.duration=e.duration||0
    if(!s.data.quality)s.data.quality=quality
    $('#live-root').innerHTML=template(s)
+   if(s.data.collected&&!cached)persist(s)
    s.source=file?s.blob=URL.createObjectURL(file):address(e)
    s.url=!file&&playable(e.play)?e.play:s.source
    const a=s.player=$('#full-audio')
@@ -1726,6 +1894,8 @@ const live=(()=>{
    else start(s)
  }
  function click(action,b){
+  if(action==='share-open'){receive($('#share-link').value);return true}
+  if(action==='share-check'){receive($('#share-link').value,$('#share-title').value.trim());return true}
   if(action==='find-new'){search();return true}
   const s=session
   if(action==='about'&&s?.player)s.player.pause()
@@ -1739,9 +1909,9 @@ const live=(()=>{
   else if(action==='live-define')explain(s,b)
   else if(action==='follow-now'){$('#live-filter').value='';paint(s);follow(s,!s.follow)}
   else if(action==='erase-live'){
-    if(!confirm('清除这台设备上的本期转写、概念和处理进度？'))return true
+    if(!confirm('清除这台设备上的本期收录、转写、概念和处理进度？'))return true
     pause(s);s.erased=true
-    store('delete',s.id).then(()=>{if(current(s))go('discover')}).catch(()=>flash('未能删除，请检查浏览器存储设置'))
+    store('delete',s.id).then(()=>{recent=recent.filter(r=>r.e.id!==s.id);if(s.id.startsWith('xy-'))catalogue.delete(s.id);if(current(s))go('discover')}).catch(()=>flash('未能删除，请检查浏览器存储设置'))
   }else return false
   return true
  }
@@ -1762,8 +1932,22 @@ const live=(()=>{
     }
   }
  })
- document.addEventListener('keydown',e=>{if(e.target.id==='term'&&!e.isComposing&&e.key==='Enter')search()})
+ document.addEventListener('paste',e=>{
+   if(!['term','share-link'].includes(e.target.id))return
+   const value=e.clipboardData?.getData('text/plain')
+   if(value&&(e.target.id==='share-link'||looksLikeLink(value))){e.preventDefault();receive(value)}
+ })
+ document.addEventListener('keydown',e=>{
+   if(e.isComposing||e.key!=='Enter')return
+   if(e.target.id==='term')search()
+   if(e.target.id==='share-link'&&!importing)receive(e.target.value)
+   if(e.target.id==='share-title'&&!importing)receive($('#share-link').value,e.target.value.trim())
+ })
  document.addEventListener('input',e=>{
+  if(e.target.id==='share-link'){
+    cancelImport();shareStatus();$('#share-extra').hidden=true;$('#share-title').value=''
+    if(e.inputType==='insertFromPaste'||e.inputType==='insertFromDrop')receive(e.target.value)
+  }
   if(['term','query'].includes(e.target.id)&&$('#live-recent'))queueMicrotask(()=>{if($('#live-recent'))$('#live-recent').innerHTML=historyPanel(route)})
   if(e.target.id==='term'){searchRun++;searching=false;$('#discovery').innerHTML=discoveryList()}})
  window.addEventListener('pagehide',leave)

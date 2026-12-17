@@ -216,14 +216,21 @@ export function suggestions(e,parts,concepts=[]){
  const body=usable.map(x=>x.text).join('\n')
  const matches=new Map()
  const context=[e.title,...(e.chapters||[]).map(x=>x.title)].join(' ')+' '+body
- const inTech=/智能体|人工智能|强化学习|模型训练|模型评测|\bAI\b|AI产品|\bAgent\b|大模型|算法|机器学习|编程|GPU|后训练|开源模型/i.test(context)
+ const inTech=/智能体|人工智能|强化学习|模型训练|模型评测|\bAI\b|AI产品|\bAgent(?:ic|s)?\b|大模型|算法|机器学习|编程|GPU|后训练|开源模型|检索增强生成|向量数据库|大语言模型|语言模型|retrieval[ -]augmented generation|\bLLMs?\b/i.test(context)
  const original=new Map(concepts.map(c=>[keyOf(c.term),c]))
  function consider(term,subtitle,detail,technical=false){
    const k=keyOf(term)
    if(!detail||blocked.test(term)||matches.has(k))return
    if(technical&&!inTech&&!/^(CPU|GPU|RAM|JSON|SDK|OCR|ASR|TTS|回测|数据对齐|召回率|准确率|算力|显存)$/.test(term))return
    const concept=original.get(k)
-   const aliases=[...new Set([...(concept?.aliases||[]),...(variants[term]||[])])]
+   // A speaker may say the expanded name instead of the abbreviation.
+   // Keep context gates below and require a literal match in the audio transcript.
+   const spoken=[]
+   if(fullNames[term]&&/^[A-Z]{2,}$/.test(term)){
+     if(/^\p{Script=Han}{4,}$/u.test(subtitle)&&!/^(JSON|SOTA|PQ|RLVR|PIT)$/.test(term))spoken.push(subtitle)
+     if(!/^(PQ|PIT|SOTA|RL)$/.test(term))spoken.push(fullNames[term],fullNames[term].replaceAll('-',' '))
+   }
+   const aliases=[...new Set([...(concept?.aliases||[]),...(variants[term]||[]),...spoken])]
    const re=termPattern(term,aliases)
    if(!re.test(body))return
    let cand=usable.filter(p=>re.test(p.text))
