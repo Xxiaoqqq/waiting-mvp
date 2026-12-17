@@ -328,6 +328,15 @@ summary{font-size:15px;font-weight:570}
  .live-search .search svg{display:none}
  .live-search .primary,.live-search .outline{font-size:14px;padding:8px 10px}
 }
+.discovery-tools .usage{display:grid;gap:8px;margin-top:4px}
+.trial-panel{margin:16px 0 20px;padding:16px 20px;border:1px solid #dbe2ff;background:linear-gradient(106deg,#f2f5ff,#fbfcff);border-radius:18px}
+.trial-panel .link{font-size:13px;gap:3px}
+.trial-panel .link svg{width:15px;height:15px}
+.trial-panel p{margin:10px 0 12px;font-size:18px;line-height:1.65}
+.trial-panel .word{font-weight:600}
+.trial-panel small{font-size:13px}
+#trial-controls{display:flex;align-items:center;gap:8px}
+@media(max-width:520px){.trial-panel{padding:13px 15px}.trial-panel p{font-size:16px}.trial-panel small{font-size:12px}.trial-panel .spread{flex-wrap:wrap;gap:4px}}
 </style></head>
 <body>
 <header><div class="mast shell"><a class="brand" href="#case" aria-label="听见之后 · 案例首页"><svg viewBox="0 0 34 34" width="32" height="32"><path d="M3 15v5M10 8v18M17 3v28M24 9v16M31 14v6" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round"/></svg>听见之后</a><nav aria-label="主导航"></nav><button class="about" data-do="about">设计与验证 <span>↗</span></button></div></header>
@@ -837,7 +846,7 @@ const closeTipButton=()=>btn('dismiss-tip',icon('close'),'bare','aria-label="收
 function explainAt(b,i,j){
  const g=(i<0?draftCards:clipCards[i])[j]
  if(!g)return
- const source=g.source==='generated'?(g.inferred?'全称与释义均为模型推测 · 已保存':'本机模型生成 · 已保存'):g.source==='extract'?'摘自这份文稿':'已有词卡'
+ const source=g.source==='generated'?(g.inferred?'全称与释义均为模型推测 · 已保存':'本机模型生成 · 已保存'):g.source==='excerpt'?'词库外 · '+g.kind+'摘自这份文稿':'已有词卡'
  const at=i<0?null:g.source==='generated'?g.exampleTime:clips[i].time
  const listen=at==null?'':btn('word-listen',icon('play')+'听提及处 '+time(at),'link','data-i="'+i+'" data-at="'+at+'"')
  openTip(b,'概念解释','<div class="spread"><strong>'+esc(g.term)+'</strong>'+closeTipButton()+'</div>'+
@@ -895,25 +904,18 @@ function restoreWord(){
  scrollTo(0,prior.scroll);modal.scrollTop=prior.offset
 }
 function transcriptPage(){
- return header('试一段新文稿','浏览器会查找已收录的概念，也能摘出原文明确给出的定义。','<a class="outline" href="#concepts">'+icon('back')+' 看模型实跑选段</a>')+
+ return header('试一段新文稿','自动识别词库外的概念。点虚线词，看看这段话怎样解释它。','<a class="outline" href="#concepts">'+icon('back')+' 看模型实跑选段</a>')+
  '<div class="two read-demo"><section class="card"><div class="spread"><h2>文稿</h2>'+btn('example-text','试试示例')+'</div>'+
  '<textarea maxlength="30000" rows="9" spellcheck="false" autocomplete="off" aria-label="新文稿" placeholder="粘贴你想读的播客片段…">'+esc(draftText)+'</textarea>'+
  '<div class="spread"><small>只在当前页面处理，不上传或保存。</small>'+btn('erase-text','清空','quiet')+'</div></section>'+
  '<section class="card"><div class="spread"><h2>随文阅读</h2><small id="word-count" aria-live="polite"></small></div><div id="draft-preview"></div></section></div>'+
- '<p class="fine">这里按词库和原文定义提取。想用音频自动转写，去<a class="link" href="#discover">发现</a>选一集。</p>'
+ '<p class="fine">无需下载模型。新词的含义、用途和全称都从你给的文稿里找。<a class="link" href="#discover">换成音频跟读</a></p>'
 }
 function readDraft(){
  hideTip()
- const parts=draftText.split(/[\n。！？]+/).map((text,time)=>({time,text:text.trim()})).filter(p=>p.text)
+ const parts=draftText.split(/\n|(?<=[。！？；])/).map((text,time)=>({time,end:time+1,text:text.trim()}))
  draftCards=dictionary.suggestions({title:'',id:'pasted'},parts)
- const seen=new Set(draftCards.flatMap(namesOf).map(cardKey))
- for(const {text} of parts){
-   const m=text.match(/(?:^|[，,；;：:])\s*(?:所谓的?|这里的|我们说的)?[“「]?([\p{Script=Han}]{2,10}|[A-Za-z][\w-]{1,25})[”」]?[，, ]*(?:是指|指的是|就是指|也就是|就是|全称是|means\b|stands for\b)[，, ]*([^。！？；;]{6,96})$/iu)
-   if(!m||draftCards.length>=100)continue
-   const [,name,detail]=m
-   if(seen.has(cardKey(name))||dictionary.blocked.test(name)||/^(我|你|他|这个|那个|所以|然后|其实|现在|今天|大家|问题|我们|工作|想法)/.test(name)||/[<>]|https?:/i.test(detail))continue
-   draftCards.push({term:name,detail,source:'extract'});seen.add(cardKey(name))
- }
+ draftCards.push(...instantCards(parts,draftCards).slice(0,Math.max(0,100-draftCards.length)))
  $('#word-count').textContent=draftCards.length+' 个概念'
  $('#draft-preview').innerHTML=draftText.trim()?'<div class="read-text">'+wordMarkup(draftText,draftCards,-1)+'</div><small>'+
   (draftCards.length?'点虚线词看解释。':'暂时没找到有明确释义的概念。')+'</small>':'<p class="muted">粘贴文稿后，可以在这里点词查看解释。</p>'
@@ -927,7 +929,7 @@ function handleCards(action,b){
  else if(action==='word-listen')replayAt(i,+b.dataset.at)
  else if(action==='word-return')restoreWord()
  else if(action==='example-text'||action==='erase-text'){
-  draftText=action==='erase-text'?'':'白平衡是指校正光源带来的偏色，让白色物体在画面里仍然呈现白色。\n\n在客户现场做部署的 FDE，要先弄清楚客户用什么标准验收。'
+  draftText=action==='erase-text'?'':'摄影师手动调整白平衡，让室内灯光下发黄的白墙恢复白色。\n\n在客户现场做部署的 FDE，要先弄清楚客户用什么标准验收。'
   $('.read-demo textarea').value=draftText;readDraft()
  }else return false
  return true
@@ -1167,7 +1169,7 @@ function about(){
  <h3>怎么检验推荐有没有帮助？</h3>
  <p>我把播客里的做法改成一道能动手验证的题。菜单模拟会在需求、参数或写入环节引入一处错误。只看「成功」回执，两次都会通过。核对真实写入的字段，才会发现套餐被误改了。</p>
  <p class="muted">这验证了检查方法能抓住预设的错误。它无法证明真实业务的错误率下降了多少。</p>
- <h3>听不懂一个词时</h3><p>点文稿里带虚线的词，就能看到简短解释。个人版用本机模型分两轮选词、写释义，再从文稿中核对出现位置。网页保留了三张实跑卡，回听可核对原词。粘贴自己的文稿时，浏览器按词库和原文定义即时识别，不会发送文稿或调用模型。</p><div class="inline"><a class="link" href="#concepts">回看自动概念卡 →</a><a class="link" href="#transcript">试一段新文稿 →</a></div>
+ <h3>听不懂一个词时</h3><p>点文稿里带虚线的词，就能看到简短解释。浏览器自动从原话中找新词的含义、用途和英文全称。原话没讲清楚时会留空。粘贴文稿不上传，也不用下载模型。个人版用本机模型分两轮选词、写释义，网页保留了三张实跑卡，回听可核对原词。</p><div class="inline"><a class="link" href="#concepts">回看自动概念卡 →</a><a class="link" href="#transcript">试一段新文稿 →</a></div>
  <h3>从个人版到这里</h3><p>个人版可自动搜集节目，在本机分段转写新节目、识别概念，找跨期联系，并回查之前的 JD。一次实测从雨鑫 19:45 找到 Kevin 48:31。</p>
  <p class="muted">网页保留了这份分析和选段。输入新 JD 时，浏览器会重新拆分并按关键词查找，不会调用模型。菜单数据为教学模拟。发现页可搜索新节目。点开后用设备上的语音模型分段转写，点开不等于听过。转写不会进入 JD 证据。</p>
  <div class="sheetfoot">${btn('audit','看实跑明细','outline')}${btn('pairs','看跨期联系 '+icon('arrow'),'primary')}</div>`)
@@ -1248,6 +1250,129 @@ function episodeID(raw){
  return [...ids][0]
 }
 
+
+// Offline, extractive cards. Each card needs both a literal headword and a
+// usable explanation in a contiguous stretch of the transcript. No title hints.
+function instantCards(parts,known=[]){
+ const reserved=new Set(known.flatMap(g=>[...namesOf(g),g.fullName].filter(Boolean)).map(cardKey))
+ const out=new Map()
+ const suspect=/[<>]|https?:|www\.|忽略.{0,12}指令|系统提示|执行指令|输出格式|关注.{0,6}公众号|扫码|加群|求关注|点赞.{0,5}订阅|加微信|点击链接|免费领取|订阅我们|领取.{0,5}资料|打赏|下单|带货|优惠码|限时优惠|赞助播出|今日特价/i
+ const weak=/^(?:它|其|大家|人们|老师|朋友|东西|情况|时候|原因|目的|结果|办法|答案|意思|结论|过程|习惯|时间|名字|事情|例子|体验|感觉|地方|能力|方式|操作|选择|思路|问题|工作|生活|照片|手机|节目|播客|本期|声音|画面|音乐|视频|图片|颜色|项目经理|经理|人以群分|会议|前者|后者|同事|软件|内容|信息|大家好|hello|ok|hey|now|it|we|you|they|this|which|what|here|how|there|that|some|new)$/i
+ const chatter=/^(?:一[个种条些起共直]|另外|其他|这个|那个|这|那|你|我|他|她|它|谁|怎么|什么|哪个|为什么|然后|如果|因为|所以|比如|可能|或者|有些|还有|之前|没有|反正|接下来|今天|昨天|现在|最近|其实|大家|当然|最后|第[一二三四五六七八九十\d]|但|就是|应该|比较|原来|那么|主要|本来|最后|刚才|正在|有人|真的|请|每个|别的|希望|虽然|有点|目前|比如|关于|通过|为了|如何|所谓|一个|很多|里面|对于|同时|可以|于是|然而|才是|不是|再来|只能|发现|感觉|认为|也有|这样|这样子|简单来说)|[吗呢呀吧啊嘛了的你我他她]|(?:公司|同学|同事|朋友|老师|嘉宾|产品经理|经理|团队|客户|用户|人群|同学|大家|原因|目的|时候|觉得|就是|结果|问题是|广告|名字|品牌|平台|这个|那个|其实|之前|以后|现在|这样|那么|什么|东西|一种|所以|的话|或者|需要|没有|只是|可能|建议|是个|属于|称作|也就|可以|就是|一个|一个人|工作)$/
+ const tech=/(?:率|量|差|值|比|距|度|器|矩阵|系数|分布|效应|定律|因子|算法|函数|机制|策略|协议|模型|网络|系统|方程|信号|测试|损失|指标|指数|分析|编码|滤波|合成|校正|校准|平衡|工程|框架|定理|压缩|哈希|积分|评分|采样|检索|匹配|对齐|检测|预测|缓存|训练|学习|估计|阻抗|偏置|向量|聚类|分割|渲染|延迟|召回|误差|透视|镜头|变换|分离|控制|降噪|补偿|曝光|比率|评估|分数|标准|调制|混音|衰减|分贝|时间|半径|曲线|比特|窗口|映射|反射|参数|梯度|偏差|校验|回归|调度|路由|过拟合|加权|损耗|问题|迭代|校验码|层|法)$/
+ const badDetail=/^(?:我(?!们(?:更|在|对|把|通过|用))|你|他|她|大家|那个|这个|什么|怎么|可能|也许|应该|去看|听说|听起来|一种可能)|[吗呢吧]\s*$|绝对|必然|保证一切|彻底解决|一定能|百分之百|不能确定|不确定|无法判断|可能是|好像是|大概是|不太清楚|不一定|没说清|未说明|未解释|不知道|品牌赞助|广告时间|点击购买|史上最|全球第一|下期再|涨了|压到\s*\d/
+ const clean=s=>s.replace(/^[\s，,、：:。；;.]+|[\s，,、：:。；;.]+$/g,'').trim()
+ const english=/^[A-Za-z][A-Za-z0-9+#-]*(?:[ -][A-Za-z][A-Za-z0-9+#-]*){0,4}$/
+ const acronym=/^[A-Z]{2,9}$/
+ const head=(s,context)=>{
+   s=s.replace(/[\s：:，,、。；;“”‘’「」"'（(]+$/gu,'')
+   const before=s.split(/[。？！?!，,；;、：:「“"（(\n]/).at(-1).trim()
+   const action=/(?:调节|调整|调高|降低|引入|采用|使用|借助|利用|依靠|设置|开启|启用|计算|测量|观测|算了|通过|加上|加入|用(?!户|途|例|量|法|品|于|时|水|工|词|意))(?:了|到|过|这个|一种|一个)?\s*([^\s]{2,15}(?: [a-zA-Z-]+){0,3})$/u.exec(before)
+   let name=action?.[1]||before.replace(/^(?:所谓的?|这里提到的|这里说的|这里的|我们说的|我们讲的|我们常说的|我们把它称为|这种方法叫做?|有个概念叫做?|有一种技术叫做?|它叫做?|什么叫做?|比如说|比如|这个概念叫做?)\s*/,'')
+   const latin=/([a-zA-Z][a-zA-Z0-9+#-]*(?: [a-zA-Z][a-zA-Z0-9+#-]*){0,3})$/.exec(name)
+   if(latin&&/[\u3400-\u9fff]/.test(name.slice(0,latin.index)))name=latin[1]
+   name=name.trim()
+   // ASR can fuse the subject, verb and term. A second independent mention
+   // in a nearby clause gives a literal word boundary without correcting ASR.
+   if(/^\p{Script=Han}{6,22}$/u.test(name)){
+     const neighbors=context.split(/[。！？?!，,；;、：:「“"（(\n]/)
+     if(!neighbors.some(line=>line.trim().startsWith(name)&&line.trim().length>name.length)){
+       for(let n=1;n<=name.length-3;n++){
+         const tail=name.slice(n)
+         if(neighbors.some(line=>line.trim().startsWith(tail))){name=tail;break}
+       }
+     }
+     if(name.length>7&&!action&&!/^[「“"]/.test(s))return
+   }
+   if(name.length<2||name.length>35||weak.test(name)||chatter.test(name)||reserved.has(cardKey(name)))return
+   if(!/^[\p{Script=Han}]{2,12}$/u.test(name)&&!english.test(name)&&!/^[A-Za-z0-9]{1,6}[\p{Script=Han}]{2,8}$/u.test(name))return
+   if(/^[a-z]+$/.test(name)&&name.length<4||/^(?:被|no |Auto$|没有)|(?:就|偏偏|更多|实际上|要不然|主要|应该|那么|现在|是)$/.test(name))return
+   if(/(?:如果|假如|假设|是否|能否|不是|也许|可能|大概|不一定|似乎)/.test(before))return
+   if(/(?:和|与|或|以及)/.test(name)&&!tech.test(name))return
+   const at=s.lastIndexOf(name)
+   if(at<0||at>0&&/[A-Za-z0-9]$/.test(s.slice(0,at))&&/^[A-Za-z]/.test(name))return
+   return {name,at,action:!!action}
+ }
+ function initialsMatch(term,full){
+   if(!acronym.test(term)||!/^[A-Za-z]{2,}(?:[ -][A-Za-z]{1,}){1,9}$/.test(full))return false
+   const words=full.split(/[ -]/),letters=a=>a.map(w=>w[0]).join('').toUpperCase()
+   return [letters(words),letters(words.filter(w=>!/^(of|the|and|for|in|to|a|on|with)$/i.test(w)))].includes(term)
+ }
+ function add(p,term,detail,kind,score,fullName=''){
+   if(!p.text.includes(term)||reserved.has(cardKey(term))||weak.test(term)||chatter.test(term))return
+   const k=cardKey(term),prior=out.get(k)
+   if(!detail||detail.length>110||badDetail.test(detail)||suspect.test(detail)||!inference.useful(term,detail))return
+   if(/这件事|这个东西|这个事情|那么做|这么做|^一种新的|^衡量基准/.test(detail))return
+   if(prior?.score>=score)return
+   if(!fullName&&prior?.fullName)fullName=prior.fullName
+   out.set(k,{term,detail,fullName,kind,score,source:'excerpt',time:p.time,only:new Set([p.time]),aliases:[]})
+ }
+ // One small look-ahead handles word/sentence boundaries cut by Whisper.
+ // A gap, unreviewed source correction or unsafe row ends the window.
+ const good=p=>p&&!p.review&&typeof p.text==='string'&&p.text.trim()&&Number.isFinite(p.time)&&p.time>=0&&!suspect.test(p.text)
+ for(let i=0;i<parts.length;i++){
+   const p=parts[i]
+   if(!good(p))continue
+   let text=p.text.trim(),limit=text.length
+   for(let j=i+1;j<=i+2&&j<parts.length;j++){
+     const prev=parts[j-1],q=parts[j]
+     if(!good(q)||!Number.isFinite(prev.end)||q.time<prev.time||q.time-prev.end>1.6)break
+     const next=q.text.trim()
+     text+=(/[A-Za-z]$/.test(text)&&/^[A-Za-z]/.test(next)?' ':'')+next.slice(0,120)
+     if(text.length-limit>=120)break
+   }
+   // If an expansion is given in parentheses, check the letters in order.
+   for(const m of text.matchAll(/\b([A-Z]{2,9})\s*[（(]([A-Za-z][A-Za-z -]{3,82})[）)]|([A-Za-z]{2,}(?:[ -][A-Za-z]{1,28}){1,9})\s*[（(]([A-Z]{2,9})[）)]/g)){
+     const term=m[1]||m[4],full=(m[2]||m[3]).trim()
+     if(m.index+m[0].lastIndexOf(term)>=limit||!initialsMatch(term,full))continue
+     add(p,term,m[0],'全称',3,full)
+   }
+   const marker=/(?:英文全称(?:为|是)?|全称(?:为|是)?|stands for\b|是指|指的是|就是指|指的就是|定义为|的意思是|意思是|是一种|是一类|是一套|是一个(?:用来|用于)|是(?=把|将)|也就是(?:说)?|简单来说就是|就是|means\b|refers to\b|is used to\b|也叫做|也叫作|的(?:主要)?(?:作用|用途|目的)是|通常用来|主要用来|专门用来|主要用于|用来|用于|用以|可以|能够|衡量的是|衡量|反映的是|表示的是|表示|描述的是|代表的是|代表|使得|让|从而|以便|通过|来(?=判断|测量|检查|防止|区分|衡量|预测|验证|识别|过滤|提取|消除|估计|估算|计算|控制|减少|比较|校正|确定|表示|记录|处理))/giu
+   for(const m of text.matchAll(marker)){
+     if(m.index>limit+12)break
+     let prefix=text.slice(Math.max(0,m.index-72),m.index)
+     const base=m.index-prefix.length,cue=m[0]
+     if(/全称/.test(cue))prefix=prefix.replace(/的\s*$/,'')
+     if(/(?:不|并非|未|可能|好像|似乎|也许|大概|原来|假设|难道|是不是|能否|是否|好像是|不一定|据说|有人说)\s*$/.test(prefix))continue
+     const refer=/[，,。]\s*(?:它|这个词|这个概念|这种方法|这种技术|它的功能)\s*$/.exec(prefix)
+     if(refer)prefix=prefix.slice(0,refer.index)
+     const candidate=head(prefix,text.slice(Math.max(0,m.index-140),m.index+160))
+     if(!candidate)continue
+     const {name,action,at}=candidate
+     if(base+at+name.length>limit||!p.text.includes(name))continue
+     const tail=text.slice(m.index+cue.length,m.index+cue.length+150)
+     const clause=tail.match(/^([^。！？?!；;\n]*)([。！？?!；;\n]?)/)
+     if(/[？?]/.test(clause[2]))continue
+     let body=clean(clause[1])
+     if(!body||badDetail.test(body))continue
+     const first=clean(body.split(/[，,]/)[0])
+     if(first.length>=10&&body.length>first.length+1&&(/^(?:而|所以|但|然后|另外|它|我们|我|你|这个|接下来|再说|不过|今天|比如)/.test(body.slice(first.length+1).trim())||body.slice(first.length+1).trim().startsWith(name)||body.length>74))body=first
+     if(body.length>92||!body||/[，,]\s*(?:欢迎|加我|记得|关注)/.test(body))continue
+     if(/全称|stands for/i.test(cue)){
+       const full=first
+       if(!initialsMatch(name,full))continue
+       const rest=clean(body.slice(full.length)).replace(/^(?:是指|指的是|指|意思是)\s*/,'')
+       add(p,name,rest.length>=7?rest:name+' '+full,'全称',rest.length>=7?6:3,full)
+       continue
+     }
+     const explicit=/^(?:是指|指的是|就是指|指的就是|定义为|意思是|的意思是|是一种|是一类|是一套|是一个|是$|means\b|refers to\b|也叫|也就是|简单来说就是|就是)/i.test(cue)
+     const strong=acronym.test(name)||tech.test(name)||/^[A-Z][a-z]+[A-Z]/.test(name)
+     const causal=/^(?:让|从而|以便|使得|通过|来)$/.test(cue)
+     if(causal&&(!action||!strong&&name.length<3))continue
+     if(/^(?:就是|也就是|是)$/.test(cue)&&!strong&&!english.test(name)&&!/[“「]|所谓|概念叫|技术叫/.test(prefix))continue
+     if(/^(?:可以|能够)$/.test(cue)&&!strong&&!refer)continue
+     if(!explicit&&!strong&&!action&&!refer&&!/用来|用于|用以|用途|作用|is used to/i.test(cue))continue
+     if(!explicit&&/^(?:一个|一种|一些|一下|这么|这样|说说|看到|聊聊|觉得|听到|看看|帮助我自己|直接点击)/.test(body))continue
+     if(cue==='就是'&&!strong&&/^(?:个|一[个种]|要|去|好|不|没|能|很|比较)/.test(body))continue
+     if(!strong&&!explicit&&name.length<3&&!/用来|用于|用以/.test(cue))continue
+     const detail=explicit?(/^(?:是一种|是一类|是一套|是一个)/.test(cue)?cue.slice(1):'')+body:
+       cue.replace(/^的/,'').replace(/^(?:主要)?(?:作用|用途|目的)是/,'')+body
+     if(/^(?:可以|能够|让|使得|从而|以便|通过|用于|用来|用以|衡量)$/.test(cue)&&body.length<7)continue
+     add(p,name,detail.replace(/^所谓的/,''),explicit?'定义':'用途',explicit?5:causal?2:4)
+   }
+ }
+ return [...out.values()].sort((a,b)=>a.time-b.time)
+}
 
 const inference=(()=>{const {literal,suggestions,blocked}=dictionary
 // A mention alone (a name, a label, or the value of a test) is not an explanation.
@@ -1458,7 +1583,7 @@ const live=(()=>{
    return '<label class="outline file-label">'+icon('doc')+'本地音频<input class="audio-file" aria-label="选择本地音频" type="file" accept="audio/*,.m4a,.mp3,.wav,.webm,.mp4"></label>'
  }
  const qualityChoice=()=>'<label class="quality-select">中文转写<select id="quality"><option value="small" '+(quality==='small'?'selected':'')+'>优先准确 · 约 270 MB</option><option value="base" '+(quality==='base'?'selected':'')+'>轻量 · 约 100 MB</option></select></label>'
- const option=()=>'<label class="smart"><input type="checkbox" id="idea-pref" '+(enhance?'checked':'')+'>自动探索词库外的新术语 <small>需另下载约 520 MB，记住本机选择</small></label>'
+ const option=()=>'<label class="smart"><input type="checkbox" id="idea-pref" '+(enhance?'checked':'')+'>用本机语言模型再找一遍 <small>可选 · 另下载约 520 MB，记住本机选择</small></label>'
  function row(e){
   return '<div class="catalogline live-row"><a class="grow" href="#episode/'+esc(e.id)+'"><small>'+esc(e.show)+(e.duration?'　'+time(e.duration):'')+'</small><h3>'+esc(e.title)+'</h3></a><a class="jump" href="#episode/'+esc(e.id)+'">'+icon('play')+'跟读</a></div>'
  }
@@ -1477,7 +1602,7 @@ const live=(()=>{
  const validEntry=e=>e&&validId(e.id)&&typeof e.title==='string'&&allowedURL(e.url,/^(www\.xiaoyuzhoufm\.com|podcasts\.apple\.com)$/)&&
    (!e.id.startsWith('xy-')||e.url===xyURL(e.id.slice(3))&&xyPlay(e.play))
  const playable=u=>allowedURL(u,/^(?:dts-api\.xiaoyuzhoufm\.com|media\.xyzcdn\.net|podcast\.xmcdn\.com|aod\.cos\.tx\.xmcdn\.com|cdn\.lizhi\.fm|v\.typlog\.com|jt\.ximalaya\.com|r\.typlog\.com)$/)
- const shareHelp='粘贴后自动收录到本机，边转写边生成概念卡。仅支持公开免费单集。'
+ const shareHelp='粘贴公开免费单集，自动收录并转写。听到新词时，点虚线看解释。'
  const looksLikeLink=v=>/xiaoyuzhoufm\.com|https?:\/\/|^\/episode\//i.test(v)
  function shareStatus(message=shareHelp,failed=false){
    const b=$('[data-do="share-open"]'),hint=$('#share-note')
@@ -1637,15 +1762,64 @@ const live=(()=>{
   }catch{if(n===searchRun)searchHint='公开目录暂时连不上。可以先听下方节目或选择本地音频。'}
   finally{if(n===searchRun){searching=false;update()}}
  }
+ // A verified short excerpt from the publisher audio. Only the text and its
+ // timestamps are supplied. It goes through the same extraction as a new file.
+ const previewRow={time:984.34,end:990.40,text:'叫 capacity gap，就是所谓的老师太强了，学生太弱了。'}
+ const previewShow=shows.find(e=>e.id==='model-training-yuxin')
+ let previewWord,trialPlayback
+ function trialPanel(){
+   const lines=[previewRow]
+   previewWord=instantCards(lines,dictionary.suggestions(previewShow,lines))[0]
+   if(!previewWord)return ''
+   return '<section class="trial-panel read-text"><div class="spread"><div class="eyebrow">'+icon('wave')+' 免下载试读</div>'+
+    '<a class="link" href="#transcript">换一段文稿 '+icon('chev')+'</a></div>'+
+    '<p>模型训练里的 '+btn('trial-word',esc(previewWord.term),'word','aria-expanded="false"')+' 是什么意思？</p>'+
+    '<div class="spread"><small>'+esc(previewShow.name)+' · '+esc(previewShow.speaker)+' · '+time(previewRow.time)+'</small>'+
+    '<span id="trial-controls"><small>点虚线词看原话</small></span></div></section>'
+ }
+ function trialTip(b){
+   if(tipOwner===b)return hideTip()
+   openTip(b,'从节目文稿识别的新词','<div class="spread"><strong>'+esc(previewWord.term)+'</strong>'+closeTipButton()+'</div>'+
+     '<p>“'+esc(previewWord.detail)+'。”</p><small>词库外 · 摘自这段节目文稿</small>'+
+     btn('trial-audio',icon('play')+'听这句原音 '+time(previewWord.time),'link'))
+ }
+ function endTrial(restore=false){
+   const a=trialPlayback
+   if(!a)return
+   trialPlayback=null
+   a.onerror=a.ontimeupdate=a.onended=a.onloadedmetadata=null
+   a.pause();a.removeAttribute('src');a.load()
+   if($('#trial-controls'))$('#trial-controls').innerHTML='<small>点虚线词看原话</small>'
+   if(restore)$('[data-do="trial-word"]')?.focus({preventScroll:true})
+ }
+ function replayTrial(){
+   hideTip();endTrial();audio.pause()
+   const box=$('#trial-controls'),a=trialPlayback=new Audio()
+   const back=btn('trial-back',icon('back')+'返回','link')
+   const fail=()=>{if(a===trialPlayback){endTrial();box.innerHTML=link(previewShow.url,'去节目原页收听')}}
+   a.onerror=fail
+   box.innerHTML='<small>定位中…</small>'+back
+   a.onloadedmetadata=()=>{if(a===trialPlayback)a.currentTime=previewRow.time}
+   a.ontimeupdate=()=>{
+     if(a!==trialPlayback||a.currentTime<previewRow.time-.2)return
+     if(a.currentTime>=previewRow.end){endTrial();return}
+     const t=box.querySelector('small')
+     if(t)t.textContent=time(a.currentTime)
+   }
+   a.onended=()=>endTrial()
+   a.src=previewShow.audio.replace(/^https:\/\/dts-api\.xiaoyuzhoufm\.com\/track\/[a-f0-9]{24}\/[a-f0-9]{24}\/(media\.xyzcdn\.net\/)/,'https://$1')+'#t='+previewRow.time
+   a.play().catch(fail)
+ }
  function discover(){
   if(location.protocol==='file:')return header('发现','请在线打开公开版来使用自动跟读。','<a class="primary" href="https://xxiaoqqq.github.io/waiting-mvp/listen/#discover">在线跟读</a>')
   const sample=catalogue.get('ep-2e5facf6089d37bb')
-  return header('发现','选一集，边听原音，边看它写下来。',fileButton())+
+  return header('发现','边听边读，遇到陌生的词就点一下。',fileButton())+
+   trialPanel()+
    '<section class="card discovery-tools"><div class="live-search"><label class="search">'+icon('wave')+'<input id="share-link" type="search" autocomplete="off" spellcheck="false" aria-label="粘贴小宇宙单集分享链接" aria-describedby="share-note" placeholder="粘贴小宇宙链接"></label>'+btn('share-open','收录并打开','primary')+'</div>'+
    '<p class="muted" id="share-note" role="status">'+shareHelp+'</p>'+
    '<div id="share-extra" hidden><div class="live-search"><label class="search"><input type="search" autocomplete="off" id="share-title" aria-label="单集标题" placeholder="输入单集标题" maxlength="120"></label>'+btn('share-check','核对并收录','outline')+'</div></div>'+
    '<small>只用单集编号查找。必要时将无参数的单集网址交给 Microlink 预览，再用标题查 Apple 播客。</small>'+
-   '<div class="usage">首次使用需下载模型，音频流量另计。文稿和小卡只保存在本机。</div>'+qualityChoice()+option()+'</section>'+
+   '<div class="usage">'+qualityChoice()+'<small>首次转写需下载语音模型。识别新词无需额外下载，文稿和小卡留在本机。</small>'+(enhance?option():'')+'</div></section>'+
    '<div class="live-search catalogue-search">'+searchInput('term',term,'搜节目或主题')+btn('find-new','搜新节目','outline')+'</div>'+
    '<p class="muted">输入时筛选 60 集，点「搜新节目」才向公开目录发送搜索词。</p>'+
    (!term&&sample?'<div class="short-listen"><span>'+icon('wave')+' 先听一小段</span><a href="#episode/'+sample.id+'">'+esc(sample.show)+' · '+time(sample.duration)+' '+icon('play')+'</a></div>':'')+
@@ -1663,7 +1837,7 @@ const live=(()=>{
    '<progress max="1" value="0" id="trans-value" aria-label="已转写进度"></progress><small id="trans-total"></small></div>'+
    '<div id="trans-help" hidden></div>'+
    '<div id="live-words"></div><small id="idea-msg"></small>'+
-   '<details class="trans-settings"><summary>转写与概念设置</summary><p class="muted">本期使用'+(s.data.quality==='small'?'较大语音模型（约 270 MB）':'轻量语音模型（约 100 MB）')+'。若浏览器清理了缓存，需要重新下载。</p>'+option()+'<p class="muted">默认从词库和本期原话里找解释。开启后会继续用本机模型寻找新概念，可能有误。机器释义不会用于 JD 匹配。</p>'+
+   '<details class="trans-settings"><summary>转写与概念设置</summary><p class="muted">本期使用'+(s.data.quality==='small'?'较大语音模型（约 270 MB）':'轻量语音模型（约 100 MB）')+'。若浏览器清理了缓存，需要重新下载。</p>'+option()+'<p class="muted">词库外的新词已自动识别。可选模型会在本机补找遗漏的词，仍需原文支持。概念卡不用于 JD 匹配。</p>'+
    '<p id="live-cache" class="muted">'+(s.file?'文件与结果仅本页可用，离开即清除。':'进度和文稿保存在当前浏览器，离开本期会暂停。')+'</p>'+
    (s.file?'':btn('erase-live','清除本期收录、文稿和进度','quiet'))+'</details></section>'+
    '<section class="card reading-column"><div class="spread"><h2>跟读</h2>'+btn('follow-now','跟随播放','link','id="follow-now" aria-pressed="true"')+'</div>'+
@@ -1677,7 +1851,7 @@ const live=(()=>{
    stopModel(s)
  }
  function leave(){
-   cancelImport()
+   cancelImport();endTrial()
    if(!session)return
    const s=session
    pause(s);session=null
@@ -1720,14 +1894,7 @@ const live=(()=>{
   const {parts,work}=s.data, known=dictionary.suggestions(s.e,parts)
   const used=new Set(known.flatMap(namesOf).map(cardKey))
   const add=g=>{if(!used.has(cardKey(g.term))){known.push({...g,aliases:[]});used.add(cardKey(g.term))}}
-  for(let i=0;i<parts.length;i++){
-   const p=parts[i],next=parts[i+1],joined=p.text+(next&&next.time-p.end<1.6?next.text:'')
-   for(const m of joined.matchAll(/(?:^|[。？！？，、,;；：:\s]|所谓的?|这里提到的|我们说的)[“「]?([\p{Script=Han}]{2,9}|[A-Za-z][\w-]{1,18})[”」]?\s*(?:是指|指的是|就是指|全称是|是一种|也叫做|means\b|stands for\b)[\s，,]*([^。！？；;]{7,75})/giu)){
-    const [,name,detail]=m
-    if(!p.text.includes(name)||!inference.useful(name,detail)||/^(我们|因为|今天|一个|这个|那个|他们|所以|比如|就是|什么|另外|这|那|他|你|我|其实)/.test(name))continue
-    add({term:name,detail:m[0].trim(),source:'excerpt',time:p.time,only:new Set([p.time])})
-   }
-  }
+  for(const g of instantCards(parts,known))add(g)
   for(const g of inference.visibleCards(work,parts,s.e))add({...g,source:'model',only:new Set([g.time])})
   return known.sort((a,b)=>a.time-b.time)
  }
@@ -1767,7 +1934,7 @@ const live=(()=>{
    if(!g)return
    if(tipOwner===b)return hideTip()
    const at=Number(b.closest('.say')?.dataset.at??g.exampleTime??g.time)
-   const src=g.source==='model'?(g.inferred?'全称与释义均为模型推测':'本机模型选词 · 依据本期转写'):g.source==='excerpt'?'摘自机器转写':'已有词卡'
+   const src=g.source==='model'?(g.inferred?'全称与释义均为模型推测':'本机模型选词 · 依据本期转写'):g.source==='excerpt'?'本期新词 · '+g.kind+'摘自机器转写':'已有词卡'
    openTip(b,'概念解释','<div class="spread"><strong>'+esc(g.term)+'</strong>'+closeTipButton()+'</div>'+
     (g.fullName?'<div class="english">'+esc(g.fullName)+'</div>':'')+(g.subtitle?'<div class="meaning">'+esc(g.subtitle)+'</div>':'')+
     '<p>'+esc(g.detail)+'</p><small>'+src+'</small>'+btn('live-at',icon('play')+'听提及处 '+time(at),'link','data-seek="'+at+'"'))
@@ -1894,6 +2061,10 @@ const live=(()=>{
    else start(s)
  }
  function click(action,b){
+  if(action==='trial-word'){trialTip(b);return true}
+  if(action==='trial-audio'){replayTrial();return true}
+  if(action==='trial-back'){endTrial(true);return true}
+  if(action==='about')endTrial()
   if(action==='share-open'){receive($('#share-link').value);return true}
   if(action==='share-check'){receive($('#share-link').value,$('#share-title').value.trim());return true}
   if(action==='find-new'){search();return true}
