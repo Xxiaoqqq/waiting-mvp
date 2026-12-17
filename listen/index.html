@@ -314,6 +314,8 @@ summary{font-size:15px;font-weight:570}
 .reading-empty{height:min(100%,330px)}
 .quality-select{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--ink);font-size:14px}
 .quality-select select{font:inherit;color:var(--blue);border:1px solid var(--line);border-radius:9px;background:#f6f8ff;padding:6px}
+
+#trans-toggle[hidden],#trans-help[hidden]{display:none}
 </style></head>
 <body>
 <header><div class="mast shell"><a class="brand" href="#case" aria-label="听见之后 · 案例首页"><svg viewBox="0 0 34 34" width="32" height="32"><path d="M3 15v5M10 8v18M17 3v28M24 9v16M31 14v6" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round"/></svg>听见之后</a><nav aria-label="主导航"></nav><button class="about" data-do="about">设计与验证 <span>↗</span></button></div></header>
@@ -1526,7 +1528,7 @@ const live=(()=>{
  }
  function progress(s,msg){
    if(!current(s))return
-   if(msg)$('#trans-state').textContent=msg
+   if(msg)$('#trans-state').textContent=s.data.finished&&s.busy&&!s.data.paused?'文稿已完成 · 正在选词':msg
    const d=s.data,elapsed=d.done.reduce((n,[a,b])=>n+b-a,0)
    $('#trans-value').value=d.duration?Math.min(1,elapsed/d.duration):0
    $('#trans-total').textContent='已处理 '+time(elapsed)+' / '+(d.duration?time(d.duration):'…')+'　·　'+d.parts.length+' 段'
@@ -1616,14 +1618,14 @@ const live=(()=>{
    if(!current(s)||s.data.paused||s.busy||!enhance||s.ideaFailed||(!s.controller&&!s.data.finished))return
    const {parts,work}=s.data
    const batch=inference.nextBatch(s.e,parts,work)
-   if(!batch){if(s.worker){stopModel(s);$('#idea-msg').textContent='本机模型已读完当前文稿'}progress(s);return}
+   if(!batch){if(s.worker){stopModel(s);$('#idea-msg').textContent='本机模型已读完当前文稿'}progress(s,s.data.finished?'整期处理完成':'');return}
    s.busy=true
    const status=msg=>{if(current(s))$('#idea-msg').textContent=msg}
    const fail=()=>{
      if(!current(s))return
      stopModel(s);s.ideaFailed=true
      status('语言模型暂时不可用。仍保留原文和已有解释，重新开启可重试。')
-     progress(s)
+     progress(s,s.data.finished?'整期处理完成':'')
    }
    try{
     const w=s.worker||=new Worker('./idea-worker.js',{type:'module'})
@@ -1756,7 +1758,7 @@ const live=(()=>{
     if(session?.player){
      session.ideaFailed=false
      if(enhance)think(session)
-     else{stopModel(session);$('#idea-msg').textContent='';progress(session)}
+     else{stopModel(session);$('#idea-msg').textContent='';progress(session,session.data.finished?'整期处理完成':'')}
     }
   }
  })
