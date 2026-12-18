@@ -1160,7 +1160,8 @@ function about(){
  const exact=clips.slice(0,12).filter(c=>compact(c.text).includes(compact(sample)))
  const result=rank(sample).filter(x=>x.i<12)
  openSheet('设计与验证',`<p class="cap">听见之后　/　播客知识回听工具</p>
- <h3>起点是一次没搜到</h3><p>以前听过的方法，到了准备面试时却想不起原话。测试时，搜「收集 Agent 的运行轨迹」漏掉了真正有用的一段。回去一看，嘉宾用的词是「抓取」。</p>
+ <h3>怎么找回听过的那一段？</h3><p>我常在运动时听播客，听到有用的内容就把整期节目收藏起来。可真要用的时候，往往只记得大意，得花好一阵子才能找到那一段。</p>
+ <p>比如，我搜「收集 Agent 的运行轨迹」，却没搜到。回去一看，嘉宾说的是「抓取」。</p>
  <div class="play-alert"><b>用同一组 12 段文稿现场对照</b><p>查「${sample}」</p><div class="proof"><b>原文逐字查找</b><span>${exact.length} 段</span><b>加入索引词查找</b><span>${result.length} 段</span></div>${btn('memory','去知识库验证 '+icon('arrow'))}</div>
  <h3>我改了三个地方</h3>
  <div class="reason"><b>先拆清需求</b><p>岗位标题、资格和说明不再混进职责。长 JD 按原行拆分，测试到 31 条职责，末条也保留。</p>
